@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BidCheck — Contractor Job Costing &amp; Bid Profit</title>
+
+  <!-- PWA & Mobile App Meta Tags -->
+  <meta name="theme-color" id="metaThemeColor" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BidCheck" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Detect iOS/iPadOS Home Screen Standalone Mode immediately -->
+  <script>
+    if (window.navigator.standalone === true) {
+      document.documentElement.classList.add('ios-standalone');
+    }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              850: '#151e2e',
+              925: '#0c121e',
+              950: '#070b14',
+            },
+            indigo: {
+              50: 'rgb(var(--brand-50) / <alpha-value>)',
+              100: 'rgb(var(--brand-100) / <alpha-value>)',
+              200: 'rgb(var(--brand-200) / <alpha-value>)',
+              300: 'rgb(var(--brand-300) / <alpha-value>)',
+              400: 'rgb(var(--brand-400) / <alpha-value>)',
+              500: 'rgb(var(--brand-500) / <alpha-value>)',
+              600: 'rgb(var(--brand-600) / <alpha-value>)',
+              700: 'rgb(var(--brand-700) / <alpha-value>)',
+              800: 'rgb(var(--brand-800) / <alpha-value>)',
+              900: 'rgb(var(--brand-900) / <alpha-value>)',
+              950: 'rgb(var(--brand-950) / <alpha-value>)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Theme Variables, Safe Area & Print Layout -->
+  <style>
+    :root,
+    html[data-accent="indigo"] {
+      color-scheme: light;
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-color: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --brand-50: 238 242 255;
+      --brand-100: 224 231 255;
+      --brand-200: 199 210 254;
+      --brand-300: 165 180 252;
+      --brand-400: 129 140 248;
+      --brand-500: 99 102 241;
+      --brand-600: 79 70 229;
+      --brand-700: 67 56 202;
+      --brand-800: 55 48 163;
+      --brand-900: 49 46 129;
+      --brand-950: 30 27 75;
+    }
+
+    html[data-accent="sage"] {
+      --bg-app: #f6faf8;
+      --accent: #059669;
+      --brand-50: 236 253 245;
+      --brand-100: 209 250 229;
+      --brand-200: 167 243 208;
+      --brand-300: 110 231 183;
+      --brand-400: 52 211 153;
+      --brand-500: 16 185 129;
+      --brand-600: 5 150 105;
+      --brand-700: 4 120 87;
+      --brand-800: 6 95 70;
+      --brand-900: 6 78 59;
+      --brand-950: 2 44 34;
+    }
+
+    html[data-accent="sand"] {
+      --bg-app: #faf8f5;
+      --accent: #b45309;
+      --brand-50: 255 251 235;
+      --brand-100: 254 243 199;
+      --brand-200: 253 230 138;
+      --brand-300: 252 211 77;
+      --brand-400: 251 191 36;
+      --brand-500: 217 119 6;
+      --brand-600: 180 83 9;
+      --brand-700: 146 64 14;
+      --brand-800: 120 53 15;
+      --brand-900: 113 63 18;
+      --brand-950: 69 26 3;
+    }
+
+    html[data-accent="rose"] {
+      --bg-app: #fdf7f8;
+      --accent: #e11d48;
+      --brand-50: 255 241 242;
+      --brand-100: 255 228 230;
+      --brand-200: 254 205 211;
+      --brand-300: 253 164 175;
+      --brand-400: 251 113 133;
+      --brand-500: 244 63 94;
+      --brand-600: 225 29 72;
+      --brand-700: 190 18 60;
+      --brand-800: 159 18 57;
+      --brand-900: 136 19 55;
+      --brand-950: 76 5 25;
+    }
+
+    html[data-accent="slate"] {
+      --bg-app: #f8fafc;
+      --accent: #334155;
+      --brand-50: 248 250 252;
+      --brand-100: 241 245 249;
+      --brand-200: 226 232 240;
+      --brand-300: 203 213 225;
+      --brand-400: 148 163 184;
+      --brand-500: 100 116 139;
+      --brand-600: 71 85 105;
+      --brand-700: 51 65 85;
+      --brand-800: 30 41 59;
+      --brand-900: 15 23 42;
+      --brand-950: 2 6 23;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg-app: #070b14;
+      --bg-surface: #0f172a;
+      --bg-subtle: #020617;
+      --border-color: #1e293b;
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+    }
+
+    html.dark[data-accent="sage"] { --bg-app: #06100d; }
+    html.dark[data-accent="sand"] { --bg-app: #110d08; }
+    html.dark[data-accent="rose"] { --bg-app: #12080c; }
+    html.dark[data-accent="slate"] { --bg-app: #090b0f; }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+    }
+
+    header.app-header {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    main {
+      padding-left: max(1rem, env(safe-area-inset-left, 0px));
+      padding-right: max(1rem, env(safe-area-inset-right, 0px));
+      padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (max-width: 767px) {
+      main {
+        padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+
+    nav.mobile-bottom-nav {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    input[type="date"],
+    input[type="number"],
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    select {
+      color-scheme: inherit;
+    }
+
+    /* Printable Client Quote & Job Summary Sheet */
+    #print-sheet {
+      display: none;
+    }
+
+    .bc-sheet,
+    .bc-sheet * {
+      box-sizing: border-box;
+    }
+
+    .bc-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px 22px;
+      width: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .bc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bc-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .bc-head p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .bc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 11.5px;
+    }
+
+    .bc-meta-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 11px;
+      background: #f8fafc;
+    }
+
+    .bc-meta-box h4 {
+      margin: 0 0 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+    }
+
+    .bc-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .bc-kpi {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 9px;
+      background: #f8fafc;
+    }
+
+    .bc-kpi span {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+    }
+
+    .bc-kpi strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .bc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 11px;
+    }
+
+    .bc-table th {
+      text-align: left;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      border-bottom: 1.5px solid #0f172a;
+      padding: 6px 6px;
+      background: #f8fafc;
+    }
+
+    .bc-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #0f172a;
+      vertical-align: top;
+    }
+
+    .bc-table .num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bc-totals {
+      margin-left: auto;
+      width: 260px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 11px;
+      background: #f8fafc;
+      font-size: 11.5px;
+      margin-bottom: 14px;
+    }
+
+    .bc-totals-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+
+    .bc-totals-row.grand {
+      border-top: 1.5px solid #0f172a;
+      margin-top: 4px;
+      padding-top: 6px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .bc-sig-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 10.5px;
+      color: #475569;
+    }
+
+    .bc-sig-line {
+      height: 28px;
+      border-bottom: 1px solid #0f172a;
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.35in;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body > :not(#print-sheet) {
+        display: none !important;
+      }
+      #print-sheet {
+        display: block !important;
+      }
+      .bc-sheet {
+        border: 0 !important;
+        padding: 4px 8px !important;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen overflow-x-hidden transition-colors duration-200 selection:bg-indigo-500/30">
+
+  <!-- Top Navigation Header -->
+  <header class="app-header sticky top-0 z-30 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2 gap-y-2.5 py-3">
+        <!-- Brand + Offline Pill -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 flex-shrink-0 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 text-white">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 5v14h14M4 9h3m-3 4h2m4 6v-3m4 3v-2m-2-6l2.5 2.5L19 7" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-lg font-bold tracking-tight leading-none">BidCheck</h1>
+              <span id="offlineBadge" class="hidden px-1.5 py-0.5 rounded-md text-[10px] leading-none font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25">Offline</span>
+            </div>
+            <p class="hidden lg:block text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Contractor Job Costing &amp; Bid Profit</p>
+          </div>
+        </div>
+
+        <!-- Calendar Month Navigation (Row 2 on mobile, centered inline on lg+) -->
+        <div class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-1">
+          <button id="prevMonthBtn" type="button" aria-label="Previous month" class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button id="currentMonthLabel" type="button" title="Jump to current month" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-bold text-slate-900 dark:text-white min-w-[130px] sm:min-w-[145px] text-center hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+            December 2026
+          </button>
+          <button id="nextMonthBtn" type="button" aria-label="Next month" class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right Header Actions -->
+        <div class="order-2 lg:order-3 flex items-center gap-1.5 flex-shrink-0">
+          <!-- Standalone Print / PDF Button -->
+          <button id="headerPrintBtn" type="button" aria-label="Print or Save PDF" title="Print Job Summary PDF" class="h-9 w-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition">
+            <svg class="w-4 h-4 text-indigo-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span class="hidden sm:inline">Print / PDF</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="themeToggleBtn" type="button" aria-label="Toggle Light/Dark Mode" title="Switch to Light Mode" class="h-9 w-9 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Overflow Menu -->
+          <div class="relative">
+            <button id="moreMenuBtn" type="button" aria-label="More options" title="Settings, Backup & Export" class="relative h-9 w-9 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01" />
+              </svg>
+              <span id="backupReminderDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-500 ring-2 ring-white dark:ring-slate-950" title="Backup recommended"></span>
+            </button>
+            <div id="moreDropdown" class="hidden absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl py-1.5 z-50">
+              <div class="px-4 py-2 flex items-center justify-between gap-2" id="currencyMenuRow">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Currency</span>
+                <select id="currencySelect" aria-label="Select currency" class="text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white px-2 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                  <option value="USD">USD ($)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="CAD">CAD ($)</option>
+                  <option value="AUD">AUD ($)</option>
+                  <option value="NZD">NZD ($)</option>
+                  <option value="MXN">MXN ($)</option>
+                  <option value="SGD">SGD ($)</option>
+                  <option value="PHP">PHP (₱)</option>
+                  <option value="INR">INR (₹)</option>
+                </select>
+              </div>
+              <div class="px-4 py-2 flex items-center justify-between gap-2" id="marginAlertMenuRow">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Min Margin Alert</span>
+                <div class="flex items-center gap-1">
+                  <input id="minMarginInput" type="number" min="1" max="80" step="1" class="w-14 text-xs font-bold text-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white px-1.5 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+                  <span class="text-xs font-bold text-slate-500">%</span>
+                </div>
+              </div>
+              <div class="px-4 py-2 flex items-center justify-between gap-2" id="accentThemeMenuRow">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Theme</span>
+                <div id="accentThemeGroup" class="inline-flex items-center gap-1.5" role="radiogroup" aria-label="Color theme">
+                  <button type="button" data-accent-pick="indigo" title="Midnight Indigo" aria-label="Midnight Indigo" class="w-5 h-5 rounded-full bg-[#4f46e5] ring-offset-2 ring-offset-white dark:ring-offset-slate-900 transition"></button>
+                  <button type="button" data-accent-pick="sage" title="Sage Green" aria-label="Sage Green" class="w-5 h-5 rounded-full bg-[#10b981] ring-offset-2 ring-offset-white dark:ring-offset-slate-900 transition"></button>
+                  <button type="button" data-accent-pick="sand" title="Warm Sand" aria-label="Warm Sand" class="w-5 h-5 rounded-full bg-[#d97706] ring-offset-2 ring-offset-white dark:ring-offset-slate-900 transition"></button>
+                  <button type="button" data-accent-pick="rose" title="Rose Quartz" aria-label="Rose Quartz" class="w-5 h-5 rounded-full bg-[#e11d48] ring-offset-2 ring-offset-white dark:ring-offset-slate-900 transition"></button>
+                  <button type="button" data-accent-pick="slate" title="Minimalist Slate" aria-label="Minimalist Slate" class="w-5 h-5 rounded-full bg-[#475569] ring-offset-2 ring-offset-white dark:ring-offset-slate-900 transition"></button>
+                </div>
+              </div>
+              <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+              <button id="openBizProfileBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                Business Info (Quotes)
+              </button>
+              <button id="exportJsonBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
+                <svg class="w-4 h-4 text-indigo-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span class="flex flex-col leading-tight">
+                  <span>Export JSON Backup</span>
+                  <span id="backupStatusText" class="text-[10px] font-medium text-slate-400 mt-0.5">Not backed up yet</span>
+                </span>
+              </button>
+              <button id="exportCsvBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
+                <svg class="w-4 h-4 text-teal-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Export CSV (Excel)
+              </button>
+              <button id="importJsonBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                Import JSON Backup
+              </button>
+              <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+              <button id="openWelcomeBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Quick Start Guide</button>
+              <button id="loadSampleBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Load Sample Jobs</button>
+              <button id="clearAllBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40">Clear All Data</button>
+            </div>
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+
+          <!-- New Job CTA -->
+          <button id="openNewJobBtn" type="button" class="h-9 px-3 sm:px-3.5 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shadow-lg shadow-indigo-600/20 transition active:scale-[0.98]">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span class="sm:hidden">New</span>
+            <span class="hidden sm:inline">New Job</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-28 sm:pt-8 md:pb-8">
+
+    <!-- Primary View Switcher: Jobs | Calendar | Breakdown (Desktop / Tablet) -->
+    <div class="hidden md:flex items-center justify-between gap-3 flex-wrap mb-6">
+      <div role="tablist" aria-label="Primary views" class="inline-flex items-center p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+        <button id="tabBtnJobs" type="button" role="tab" aria-selected="true" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition inline-flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Jobs
+        </button>
+        <button id="tabBtnCalendar" type="button" role="tab" aria-selected="false" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition inline-flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Calendar
+        </button>
+        <button id="tabBtnBreakdown" type="button" role="tab" aria-selected="false" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition inline-flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+          Breakdown
+        </button>
+      </div>
+      <div id="headerAlertPill" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-400 text-xs font-bold"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: JOBS (MAIN)                                                    -->
+    <!-- ===================================================================== -->
+    <div id="jobsTabView" class="space-y-6">
+      <!-- Top KPI Strip -->
+      <section aria-label="Job Profit KPIs" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 inline-flex items-center justify-center text-xs font-bold">1</span>
+              Job Costing Overview
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Live Estimated vs. Actual costs, Net Profit, and Margin alerts across your jobs.</p>
+          </div>
+          <div id="statusFilterGroup" class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <button type="button" data-status-filter="all" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition">All</button>
+            <button type="button" data-status-filter="bid" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">Bids</button>
+            <button type="button" data-status-filter="in_progress" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">In Progress</button>
+            <button type="button" data-status-filter="completed" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">Completed</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800/70 p-3.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Bid Revenue</span>
+            <div id="kpiRevenue" class="mt-1 text-lg sm:text-xl font-bold text-slate-900 dark:text-white">$0.00</div>
+            <p id="kpiRevenueSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">0 jobs</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800/70 p-3.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Actual Cost</span>
+            <div id="kpiActualCost" class="mt-1 text-lg sm:text-xl font-bold text-slate-900 dark:text-white">$0.00</div>
+            <p id="kpiEstCostSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Est: $0.00</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800/70 p-3.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Net Profit</span>
+            <div id="kpiNetProfit" class="mt-1 text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400">$0.00</div>
+            <p id="kpiProfitSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Est profit: $0.00</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800/70 p-3.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Avg Profit Margin</span>
+            <div id="kpiAvgMargin" class="mt-1 text-lg sm:text-xl font-bold text-indigo-600 dark:text-indigo-400">0.0%</div>
+            <p id="kpiMarginSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Target &ge; 20%</p>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="relative flex-1 min-w-[200px]">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="jobSearchInput" type="text" placeholder="Search client, job title, or address..." class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+          <button id="openNewJobBtn2" type="button" class="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
+            + Add Job
+          </button>
+        </div>
+      </section>
+
+      <!-- Jobs Grid -->
+      <section aria-label="Active Jobs">
+        <div id="jobsCardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        <div id="jobsEmptyState" class="hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-12 text-center shadow-sm">
+          <p class="text-base font-bold text-slate-700 dark:text-slate-200">No jobs found</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Click "+ New Job" to create a bid, track costs, and monitor profit margins.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: CALENDAR & COMPLIANCE                                          -->
+    <!-- ===================================================================== -->
+    <section id="calendarTabView" aria-label="Contractor Schedule Calendar" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="calendarTabTitle" class="text-lg font-bold text-slate-900 dark:text-white">Job &amp; Payment Calendar</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tap any day to inspect job start/due dates, deposits, final payments, and COI expirations.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>Job Start/Due</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Deposit / Final Pay</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>COI / License Exp</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div id="calendarGridHost" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
+      </div>
+
+      <!-- Selected Day Details -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 id="calendarDayDetailTitle" class="text-sm font-bold text-slate-900 dark:text-white">Select a day</h3>
+          <span id="calendarDayDetailCount" class="text-xs font-bold text-slate-500 dark:text-slate-400"></span>
+        </div>
+        <div id="calendarDayDetailList" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300"></div>
+      </div>
+
+      <!-- Subcontractor COI & License Expiration Tracker -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 inline-flex items-center justify-center text-xs font-bold">!</span>
+              Subcontractor COI &amp; License Reminders
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Track General Liability COIs, Workers Comp, and trade licenses before they lapse.</p>
+          </div>
+          <button id="openComplianceModalBtn" type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-500 text-white transition">
+            + Add Reminder
+          </button>
+        </div>
+        <div id="complianceListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: BREAKDOWN & ANALYTICS                                          -->
+    <!-- ===================================================================== -->
+    <section id="breakdownTabView" aria-label="Cost and Profit Breakdown" class="hidden space-y-5">
+      <!-- Top KPI Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="breakdownKpiGrid"></div>
+
+      <!-- Donut Chart + Job Margin Comparison -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Costs by Category Donut -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Costs by Category</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Materials, Labor, Subcontractors, Equipment, and Permits.</p>
+            </div>
+            <div id="breakdownCostModeGroup" class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex-shrink-0">
+              <button type="button" data-cmode="actual" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition">Actual</button>
+              <button type="button" data-cmode="estimated" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">Estimated</button>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-6 pt-1">
+            <div id="breakdownDonutHost" class="relative w-48 h-48 flex-shrink-0 flex items-center justify-center"></div>
+            <div id="breakdownLegendHost" class="w-full flex-1 space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Job Profitability Bars -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Job Margin Health</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Profit margin % by job (red flags jobs below target).</p>
+          </div>
+          <div id="breakdownJobMargins" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Estimated vs Actual Variance by Category -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Estimated vs. Actual Cost Variance</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Spot which cost categories are creeping over your original bids.</p>
+        </div>
+        <div id="breakdownVarianceGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: CREATE / EDIT JOB                                              -->
+  <!-- ======================================================================= -->
+  <div id="jobModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="w-full max-w-3xl max-h-[92vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
+        <div>
+          <h3 id="jobModalTitle" class="text-base font-bold text-slate-900 dark:text-white">New Contractor Job</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Track bid price, estimated vs. actual costs, labor hours, and change orders.</p>
+        </div>
+        <button id="closeJobModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- Live Profit Preview Strip inside Modal -->
+      <div id="modalLiveProfitBar" class="px-5 py-2.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 grid grid-cols-4 gap-2 text-xs flex-shrink-0">
+        <div>
+          <span class="text-[10px] uppercase font-bold text-slate-400 block">Total Bid</span>
+          <strong id="mLiveBid" class="text-slate-900 dark:text-white">$0.00</strong>
+        </div>
+        <div>
+          <span class="text-[10px] uppercase font-bold text-slate-400 block">Est / Actual</span>
+          <strong id="mLiveCost" class="text-slate-900 dark:text-white">$0 / $0</strong>
+        </div>
+        <div>
+          <span class="text-[10px] uppercase font-bold text-slate-400 block">Net Profit</span>
+          <strong id="mLiveProfit" class="text-emerald-600 dark:text-emerald-400">$0.00</strong>
+        </div>
+        <div class="text-right">
+          <span class="text-[10px] uppercase font-bold text-slate-400 block">Margin %</span>
+          <strong id="mLiveMargin" class="text-indigo-600 dark:text-indigo-400">0.0%</strong>
+        </div>
+      </div>
+
+      <!-- Scrollable Form Body -->
+      <form id="jobForm" class="p-5 overflow-y-auto space-y-5 flex-1">
+        <input type="hidden" id="jobId" />
+
+        <!-- Section A: Client & Bid Details -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Client &amp; Bid Details</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-6">
+              <label for="jobTitle" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Job Title *</label>
+              <input id="jobTitle" type="text" required maxlength="80" placeholder="e.g., Kitchen Remodel — Cabinets & Tile" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <div class="sm:col-span-6">
+              <label for="jobClient" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Client Name *</label>
+              <input id="jobClient" type="text" required maxlength="60" placeholder="e.g., Marcus & Elena Vance" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <div class="sm:col-span-4">
+              <label for="jobBidPrice" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Base Bid / Quote Price *</label>
+              <input id="jobBidPrice" type="number" step="0.01" min="0" required placeholder="12000" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <div class="sm:col-span-4">
+              <label for="jobStatus" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Status</label>
+              <select id="jobStatus" class="w-full px-3 py-2 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
+                <option value="bid">Bid / Proposal</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label for="jobClientPhone" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Client Phone / Email</label>
+              <input id="jobClientPhone" type="text" maxlength="60" placeholder="(555) 234-5678" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <div class="sm:col-span-12">
+              <label for="jobAddress" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Job Site Address &amp; Scope Notes (shown on Client Quote PDF)</label>
+              <input id="jobAddress" type="text" maxlength="160" placeholder="742 Oakridge Dr — Demo existing cabinets, install shaker uppers/lowers, tile backsplash" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section B: Schedule & Payment Milestones -->
+        <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Schedule &amp; Payment Dates</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="jobStartDate" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Start Date</label>
+              <input id="jobStartDate" type="date" class="w-full px-2.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label for="jobDueDate" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Due / Finish Date</label>
+              <input id="jobDueDate" type="date" class="w-full px-2.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label for="jobDepositDate" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Deposit Date</label>
+              <input id="jobDepositDate" type="date" class="w-full px-2.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label for="jobFinalPayDate" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Final Pay Date</label>
+              <input id="jobFinalPayDate" type="date" class="w-full px-2.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-2">
+              <label for="jobDepositAmount" class="text-xs font-semibold text-slate-600 dark:text-slate-400">Deposit Amount:</label>
+              <input id="jobDepositAmount" type="number" step="0.01" min="0" placeholder="0" class="w-28 px-2.5 py-1.5 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+              <input id="jobDepositPaid" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+              Deposit Paid
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+              <input id="jobFinalPaid" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+              Final Paid
+            </label>
+          </div>
+        </div>
+
+        <!-- Section C: Materials -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Materials (Estimated vs. Actual)</h4>
+            <button type="button" id="addMaterialRowBtn" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 transition">+ Add Material</button>
+          </div>
+          <div id="materialsRowsHost" class="space-y-2"></div>
+        </div>
+
+        <!-- Section D: Labor (Hours x Rate) -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Labor (Hours &times; Rate)</h4>
+            <button type="button" id="addLaborRowBtn" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 transition">+ Add Labor</button>
+          </div>
+          <div id="laborRowsHost" class="space-y-2"></div>
+        </div>
+
+        <!-- Section E: Subcontractors -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">Subcontractors</h4>
+            <button type="button" id="addSubRowBtn" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 hover:bg-violet-500/20 transition">+ Add Subcontractor</button>
+          </div>
+          <div id="subRowsHost" class="space-y-2"></div>
+        </div>
+
+        <!-- Section F: Equipment & Permits -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Equipment &amp; Permits</h4>
+            <button type="button" id="addOtherCostRowBtn" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/20 transition">+ Add Equipment / Permit</button>
+          </div>
+          <div id="otherCostRowsHost" class="space-y-2"></div>
+        </div>
+
+        <!-- Section G: Change Orders -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Change Orders (+Client Price / +Cost)</h4>
+            <button type="button" id="addCoRowBtn" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition">+ Add Change Order</button>
+          </div>
+          <div id="coRowsHost" class="space-y-2"></div>
+        </div>
+      </form>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5 flex-shrink-0 bg-slate-50/60 dark:bg-slate-950/60">
+        <button type="button" id="cancelJobModalBtn" class="px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">Cancel</button>
+        <button type="button" id="saveJobBtn" class="px-5 py-2 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition">Save Job</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: SUBCONTRACTOR COI / LICENSE REMINDER                           -->
+  <!-- ======================================================================= -->
+  <div id="complianceModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="complianceModalTitle" class="text-base font-bold text-slate-900 dark:text-white">Add COI / License Reminder</h3>
+        <button id="closeComplianceModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="complianceForm" class="p-5 space-y-3.5">
+        <input type="hidden" id="compId" />
+        <div>
+          <label for="compSubName" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Subcontractor / Company *</label>
+          <input id="compSubName" type="text" required maxlength="60" placeholder="e.g., VoltPro Electric LLC" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="compTrade" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Trade</label>
+            <input id="compTrade" type="text" maxlength="40" placeholder="Electrical, Plumbing..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="compDocType" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Document Type</label>
+            <select id="compDocType" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
+              <option value="COI (Gen. Liability)">COI (Gen. Liability)</option>
+              <option value="Workers Comp COI">Workers Comp COI</option>
+              <option value="Trade License">Trade License</option>
+              <option value="Surety Bond">Surety Bond</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="compPolicy" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Policy / License #</label>
+            <input id="compPolicy" type="text" maxlength="40" placeholder="GL-904821" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="compExpDate" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Expiration Date *</label>
+            <input id="compExpDate" type="date" required class="w-full px-3 py-2 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+          </div>
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" id="cancelComplianceModalBtn" class="px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-500 text-white">Save Reminder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: BUSINESS PROFILE (FOR PRINTABLE QUOTES)                        -->
+  <!-- ======================================================================= -->
+  <div id="bizProfileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Your Business Info (Client Quotes)</h3>
+        <button id="closeBizProfileBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="bizProfileForm" class="p-5 space-y-3.5">
+        <div>
+          <label for="bizName" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Company / Contractor Name</label>
+          <input id="bizName" type="text" maxlength="60" placeholder="Apex Craft Contracting LLC" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="bizPhone" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Phone</label>
+            <input id="bizPhone" type="text" maxlength="40" placeholder="(555) 890-1234" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="bizLicense" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">License #</label>
+            <input id="bizLicense" type="text" maxlength="40" placeholder="LIC #GC-40921" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+          </div>
+        </div>
+        <div>
+          <label for="bizEmail" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Email / Website</label>
+          <input id="bizEmail" type="text" maxlength="80" placeholder="estimates@apexcraft.co" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+        </div>
+        <div>
+          <label for="bizTerms" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Default Quote Terms</label>
+          <textarea id="bizTerms" rows="2" maxlength="240" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"></textarea>
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" id="cancelBizProfileBtn" class="px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 4: CONFIRM DIALOG                                                 -->
+  <!-- ======================================================================= -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900 dark:text-white">Confirm</h3>
+      <p id="confirmMessage" class="mt-2 text-sm text-slate-600 dark:text-slate-400">Are you sure?</p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-500 text-white transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 5: PRINT PREVIEW & QUOTE / JOB SUMMARY SWITCHER                   -->
+  <!-- ======================================================================= -->
+  <div id="printModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-4xl max-h-[92vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 id="printModalTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Printable PDF Preview</h3>
+          <div id="printModeToggle" class="hidden inline-flex p-0.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <button type="button" data-pmode="quote" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white transition">Client Quote</button>
+            <button type="button" data-pmode="summary" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">Internal P&amp;L</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="triggerPrintBtn" type="button" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">Print / Save PDF</button>
+          <button id="closePrintModalBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Close</button>
+        </div>
+      </div>
+      <div id="printModalHost" class="p-4 overflow-y-auto bg-slate-100 dark:bg-slate-950"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 6: WELCOME / QUICK START                                          -->
+  <!-- ======================================================================= -->
+  <div id="welcomeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-6 pt-6 pb-4 bg-gradient-to-br from-indigo-600 to-emerald-600 text-white">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5v14h14M4 9h3m-3 4h2m4 6v-3m4 3v-2m-2-6l2.5 2.5L19 7" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold leading-tight">Welcome to BidCheck</h3>
+              <p class="text-xs text-indigo-100">Offline Contractor Job Costing &amp; Bid Profit</p>
+            </div>
+          </div>
+          <button id="closeWelcomeBtn" type="button" aria-label="Close welcome" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+            <p><strong class="text-slate-900 dark:text-white">Protect your profit margins:</strong> Enter Bid Price, Materials, Labor (hrs &times; rate), Subs, and Change Orders. Red warnings trigger automatically if margin drops.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+            <p><strong class="text-slate-900 dark:text-white">1-click Client Quotes &amp; Job PDFs:</strong> Print clean client-facing quotes (with signature lines) or internal P&amp;L sheets from any job card.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+            <p><strong class="text-slate-900 dark:text-white">100% offline &amp; no subscriptions:</strong> Everything saves locally on your phone or laptop. Export JSON backups or Excel CSVs anytime from <strong class="text-slate-900 dark:text-white">⋮</strong>.</p>
+          </div>
+        </div>
+
+        <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+          <button id="welcomeExploreBtn" type="button" class="flex-1 px-4 py-2.5 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition">
+            Explore Sample Jobs
+          </button>
+          <button id="welcomeFreshBtn" type="button" class="flex-1 px-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            Start Fresh (Blank)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Fixed Bottom Navigation Bar -->
+  <nav aria-label="Mobile navigation" class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800/90 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="grid grid-cols-3 gap-1 h-16 max-w-lg mx-auto px-2 py-1.5">
+      <button id="mobTabJobs" type="button" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-1 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-white font-bold transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span class="text-[11px] leading-none">Jobs</span>
+      </button>
+      <button id="mobTabCalendar" type="button" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[11px] leading-none">Calendar</span>
+      </button>
+      <button id="mobTabBreakdown" type="button" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+        <span class="text-[11px] leading-none">Breakdown</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Print-Only Sheet Host -->
+  <div id="print-sheet" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-5 right-4 md:right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'bidcheck_state_v1';
+      const THEME_KEY = 'bidcheck_theme';
+      const ACCENT_KEY = 'bidcheck_accent_theme';
+      const BACKUP_TS_KEY = 'bidcheck_last_backup_at';
+      const BACKUP_EDITS_KEY = 'bidcheck_edits_since_backup';
+      const WELCOME_KEY = 'bidcheck_seen_welcome_v1';
+
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      const CURRENCIES = {
+        USD: { locale: 'en-US', code: 'USD', symbol: '$' },
+        GBP: { locale: 'en-GB', code: 'GBP', symbol: '£' },
+        EUR: { locale: 'en-IE', code: 'EUR', symbol: '€' },
+        CAD: { locale: 'en-CA', code: 'CAD', symbol: '$' },
+        AUD: { locale: 'en-AU', code: 'AUD', symbol: '$' },
+        NZD: { locale: 'en-NZ', code: 'NZD', symbol: '$' },
+        MXN: { locale: 'es-MX', code: 'MXN', symbol: '$' },
+        SGD: { locale: 'en-SG', code: 'SGD', symbol: '$' },
+        PHP: { locale: 'en-PH', code: 'PHP', symbol: '₱' },
+        INR: { locale: 'en-IN', code: 'INR', symbol: '₹' },
+      };
+
+      const COST_CATS = [
+        { key: 'materials', label: 'Materials', color: 'rgb(var(--brand-500))', dotClass: 'bg-indigo-500' },
+        { key: 'labor', label: 'Labor', color: '#f59e0b', dotClass: 'bg-amber-500' },
+        { key: 'subcontractors', label: 'Subcontractors', color: '#8b5cf6', dotClass: 'bg-violet-500' },
+        { key: 'equipment', label: 'Equipment', color: '#06b6d4', dotClass: 'bg-cyan-500' },
+        { key: 'permits', label: 'Permits', color: '#f43f5e', dotClass: 'bg-rose-500' },
+      ];
+
+      function isoDateOffset(daysFromToday) {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() + daysFromToday);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso) return '—';
+        const parts = iso.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return iso;
+        return `${SHORT_MONTHS[parts[1] - 1]} ${parts[2]}, ${parts[0]}`;
+      }
+
+      function getSampleState() {
+        return {
+          currency: 'USD',
+          accentTheme: 'indigo',
+          minMarginPct: 20,
+          business: {
+            name: 'Apex Craft Contracting LLC',
+            phone: '(555) 890-1234',
+            email: 'estimates@apexcraft.co',
+            license: 'LIC #GC-40921',
+            terms: '50% deposit due upon acceptance; remaining balance due upon substantial completion. Quote valid for 30 days.'
+          },
+          jobs: [
+            {
+              id: 'job_1',
+              title: 'Kitchen Remodel — Cabinets & Tile',
+              client: 'Marcus & Elena Vance',
+              clientPhone: '(555) 241-8890',
+              address: '742 Oakridge Dr — Demo uppers/lowers, install shaker cabinets, quartz backsplash',
+              status: 'in_progress',
+              bidPrice: 18500,
+              startDate: isoDateOffset(-5),
+              dueDate: isoDateOffset(9),
+              depositDate: isoDateOffset(-7),
+              depositAmount: 9250,
+              depositPaid: true,
+              finalPayDate: isoDateOffset(10),
+              finalPaid: false,
+              materials: [
+                { id: 'm1', name: 'Shaker Cabinets & Hardware', est: 5200, actual: 5380 },
+                { id: 'm2', name: 'Tile, Thinset & Grout', est: 950, actual: 890 }
+              ],
+              labor: [
+                { id: 'l1', role: 'Lead Carpenter', estHrs: 42, estRate: 65, actHrs: 44, actRate: 65 },
+                { id: 'l2', role: 'Helper / Demo', estHrs: 24, estRate: 35, actHrs: 22, actRate: 35 }
+              ],
+              subcontractors: [
+                { id: 's1', name: 'VoltPro Electric (Under-cab & Outlets)', est: 1450, actual: 1450 },
+                { id: 's2', name: 'FlowRight Plumbing (Sink & Disposal)', est: 850, actual: 900 }
+              ],
+              otherCosts: [
+                { id: 'o1', category: 'equipment', name: 'Wet Tile Saw & Dumpster Rental', est: 420, actual: 420 },
+                { id: 'o2', category: 'permits', name: 'City Electrical & Plumbing Permit', est: 280, actual: 280 }
+              ],
+              changeOrders: [
+                { id: 'co1', name: 'Add under-cabinet LED strip & dimmer', price: 1850, cost: 640, approved: true }
+              ]
+            },
+            {
+              id: 'job_2',
+              title: 'Master Bath Walk-In Shower Conversion',
+              client: 'Sandra & Ray Ortiz',
+              clientPhone: '(555) 392-4410',
+              address: '118 Maplewood Ct — Tub removal, waterproofing membrane, frameless glass & tile',
+              status: 'in_progress',
+              bidPrice: 9800,
+              startDate: isoDateOffset(-3),
+              dueDate: isoDateOffset(5),
+              depositDate: isoDateOffset(-4),
+              depositAmount: 4900,
+              depositPaid: true,
+              finalPayDate: isoDateOffset(6),
+              finalPaid: false,
+              materials: [
+                { id: 'm3', name: 'Porcelain Tile, Kerdi Board & Valve Kit', est: 2400, actual: 2980 },
+                { id: 'm4', name: 'Frameless Glass Door Panel', est: 1150, actual: 1290 }
+              ],
+              labor: [
+                { id: 'l3', role: 'Tile Setter & Waterproofing', estHrs: 32, estRate: 70, actHrs: 40, actRate: 70 }
+              ],
+              subcontractors: [
+                { id: 's3', name: 'FlowRight Plumbing (Rough-In Move)', est: 950, actual: 1150 }
+              ],
+              otherCosts: [
+                { id: 'o3', category: 'equipment', name: 'Jackhammer & Debris Disposal', est: 220, actual: 260 },
+                { id: 'o4', category: 'permits', name: 'Plumbing Inspection Fee', est: 140, actual: 140 }
+              ],
+              changeOrders: []
+            },
+            {
+              id: 'job_3',
+              title: 'Cedar Privacy Fence (185 LF)',
+              client: 'Devon Brooks',
+              clientPhone: '(555) 617-9023',
+              address: '409 Meadow Ln — 6ft western red cedar pickets, steel posts set in concrete, 1 double gate',
+              status: 'completed',
+              bidPrice: 7400,
+              startDate: isoDateOffset(-14),
+              dueDate: isoDateOffset(-10),
+              depositDate: isoDateOffset(-16),
+              depositAmount: 3700,
+              depositPaid: true,
+              finalPayDate: isoDateOffset(-10),
+              finalPaid: true,
+              materials: [
+                { id: 'm5', name: 'Cedar Pickets, Rails & Steel Posts', est: 2850, actual: 2790 },
+                { id: 'm6', name: 'Concrete Bags, Screws & Gate Hinges', est: 420, actual: 445 }
+              ],
+              labor: [
+                { id: 'l4', role: '2-Man Fence Crew', estHrs: 24, estRate: 55, actHrs: 22, actRate: 55 }
+              ],
+              subcontractors: [],
+              otherCosts: [
+                { id: 'o5', category: 'equipment', name: '2-Man Auger Rental (2 days)', est: 190, actual: 190 },
+                { id: 'o6', category: 'permits', name: 'HOA / City Fence Permit', est: 95, actual: 95 }
+              ],
+              changeOrders: [
+                { id: 'co2', name: 'Upgrade to heavy-duty steel gate frame', price: 450, cost: 165, approved: true }
+              ]
+            },
+            {
+              id: 'job_4',
+              title: 'Commercial Office Drywall & Paint',
+              client: 'Summit Dental Group',
+              clientPhone: '(555) 774-3319',
+              address: '2200 Commerce Pkwy Ste 104 — Hang/finish 2 partition walls, prime & 2 coats Sherwin-Williams',
+              status: 'bid',
+              bidPrice: 12200,
+              startDate: isoDateOffset(12),
+              dueDate: isoDateOffset(20),
+              depositDate: isoDateOffset(10),
+              depositAmount: 4000,
+              depositPaid: false,
+              finalPayDate: isoDateOffset(22),
+              finalPaid: false,
+              materials: [
+                { id: 'm7', name: '5/8" Type-X Drywall, Metal Studs & Mud', est: 1850, actual: 0 },
+                { id: 'm8', name: 'Primer, Scuff-X Paint & Masking', est: 820, actual: 0 }
+              ],
+              labor: [
+                { id: 'l5', role: 'Drywall & Paint Crew', estHrs: 48, estRate: 60, actHrs: 0, actRate: 60 }
+              ],
+              subcontractors: [
+                { id: 's4', name: 'ClearAir HVAC (Relocate Supply Vent)', est: 1100, actual: 0 }
+              ],
+              otherCosts: [
+                { id: 'o7', category: 'equipment', name: 'Scissor Lift & Sprayer Rental', est: 460, actual: 0 },
+                { id: 'o8', category: 'permits', name: 'Commercial Tenant Buildout Permit', est: 350, actual: 0 }
+              ],
+              changeOrders: []
+            }
+          ],
+          compliance: [
+            {
+              id: 'cmp_1',
+              subName: 'VoltPro Electric LLC',
+              trade: 'Electrical',
+              docType: 'COI (Gen. Liability)',
+              policy: 'GL-884120',
+              expDate: isoDateOffset(11)
+            },
+            {
+              id: 'cmp_2',
+              subName: 'FlowRight Plumbing',
+              trade: 'Plumbing',
+              docType: 'Trade License',
+              policy: 'PLM-44902',
+              expDate: isoDateOffset(24)
+            },
+            {
+              id: 'cmp_3',
+              subName: 'ClearAir HVAC Services',
+              trade: 'HVAC',
+              docType: 'Workers Comp COI',
+              policy: 'WC-310994',
+              expDate: isoDateOffset(45)
+            }
+          ]
+        };
+      }
+
+      let state = getSampleState();
+      let activeYear = new Date().getFullYear();
+      let activeMonth = new Date().getMonth();
+      let activeMainTab = 'jobs';
+      let statusFilter = 'all';
+      let searchQuery = '';
+      let selectedCalendarDay = null;
+      let breakdownCostMode = 'actual';
+      let confirmCallback = null;
+      let activePrintContext = { type: 'portfolio', jobId: null, mode: 'quote' };
+
+      // Draft arrays while Job Modal is open
+      let draftJob = null;
+
+      function getCurrencyCfg() {
+        return CURRENCIES[state.currency] || CURRENCIES.USD;
+      }
+
+      function formatCurrency(val) {
+        const num = Number(val) || 0;
+        const cfg = getCurrencyCfg();
+        const abs = Math.abs(num).toLocaleString(cfg.locale, {
+          style: 'currency',
+          currency: cfg.code,
+          currencyDisplay: 'narrowSymbol',
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+        return num < 0 ? `-${abs}` : abs;
+      }
+
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800 dark:bg-slate-700' : 'bg-emerald-600';
+        el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white shadow-lg transition-all duration-300 translate-y-2 opacity-0 ${bg}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+        setTimeout(() => {
+          el.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => el.remove(), 300);
+        }, 2600);
+      }
+
+      function openConfirm(title, message, onConfirm, isDanger = true) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        const okBtn = document.getElementById('confirmOkBtn');
+        okBtn.className = isDanger
+          ? 'px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-500 text-white transition'
+          : 'px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition';
+        confirmCallback = onConfirm;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        document.getElementById('confirmModal').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      // =========================================================================
+      // CORE JOB COSTING & PROFIT ENGINE
+      // =========================================================================
+      function calcJobMetrics(job) {
+        const baseBid = Number(job.bidPrice) || 0;
+        const approvedCOs = (job.changeOrders || []).filter(co => co.approved !== false);
+        const coRevenue = approvedCOs.reduce((s, co) => s + (Number(co.price) || 0), 0);
+        const coCost = approvedCOs.reduce((s, co) => s + (Number(co.cost) || 0), 0);
+        const totalRevenue = baseBid + coRevenue;
+
+        const matEst = (job.materials || []).reduce((s, m) => s + (Number(m.est) || 0), 0);
+        const matAct = (job.materials || []).reduce((s, m) => s + (Number(m.actual) || 0), 0);
+
+        const labEst = (job.labor || []).reduce((s, l) => s + ((Number(l.estHrs) || 0) * (Number(l.estRate) || 0)), 0);
+        const labAct = (job.labor || []).reduce((s, l) => s + ((Number(l.actHrs) || 0) * (Number(l.actRate) || 0)), 0);
+        const labEstHrs = (job.labor || []).reduce((s, l) => s + (Number(l.estHrs) || 0), 0);
+        const labActHrs = (job.labor || []).reduce((s, l) => s + (Number(l.actHrs) || 0), 0);
+
+        const subEst = (job.subcontractors || []).reduce((s, x) => s + (Number(x.est) || 0), 0);
+        const subAct = (job.subcontractors || []).reduce((s, x) => s + (Number(x.actual) || 0), 0);
+
+        const equipEst = (job.otherCosts || []).filter(o => o.category === 'equipment').reduce((s, o) => s + (Number(o.est) || 0), 0);
+        const equipAct = (job.otherCosts || []).filter(o => o.category === 'equipment').reduce((s, o) => s + (Number(o.actual) || 0), 0);
+
+        const permEst = (job.otherCosts || []).filter(o => o.category === 'permits').reduce((s, o) => s + (Number(o.est) || 0), 0);
+        const permAct = (job.otherCosts || []).filter(o => o.category === 'permits').reduce((s, o) => s + (Number(o.actual) || 0), 0);
+
+        const estCost = matEst + labEst + subEst + equipEst + permEst + coCost;
+        const rawActCost = matAct + labAct + subAct + equipAct + permAct + (job.status === 'bid' ? 0 : coCost);
+
+        // For bids with no actuals logged yet, evaluate profit/margin against estimated cost
+        const hasActuals = (matAct + labAct + subAct + equipAct + permAct) > 0.005;
+        const effectiveCost = hasActuals ? rawActCost : estCost;
+
+        const estProfit = totalRevenue - estCost;
+        const netProfit = totalRevenue - effectiveCost;
+        const estMarginPct = totalRevenue > 0 ? (estProfit / totalRevenue) * 100 : 0;
+        const marginPct = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+        const costVariance = hasActuals ? (rawActCost - estCost) : 0;
+        const minMargin = Number(state.minMarginPct) || 20;
+        const isLowMargin = totalRevenue > 0 && marginPct < minMargin;
+        const isOverEst = hasActuals && rawActCost > estCost + 0.01;
+
+        return {
+          baseBid,
+          coRevenue,
+          coCost,
+          approvedCOCount: approvedCOs.length,
+          totalRevenue,
+          catsEst: { materials: matEst + coCost, labor: labEst, subcontractors: subEst, equipment: equipEst, permits: permEst },
+          catsAct: { materials: matAct + (hasActuals ? coCost : 0), labor: labAct, subcontractors: subAct, equipment: equipAct, permits: permAct },
+          labEstHrs,
+          labActHrs,
+          estCost,
+          actualCost: rawActCost,
+          effectiveCost,
+          hasActuals,
+          estProfit,
+          netProfit,
+          estMarginPct,
+          marginPct,
+          costVariance,
+          isLowMargin,
+          isOverEst
+        };
+      }
+
+      // =========================================================================
+      // THEME, ACCENT & STORAGE
+      // =========================================================================
+      function applyThemeUI(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        const meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', isDark ? '#070b14' : '#f8fafc');
+      }
+
+      const VALID_ACCENTS = ['indigo', 'sage', 'sand', 'rose', 'slate'];
+      function applyAccentTheme(accent, persist = true) {
+        const clean = VALID_ACCENTS.includes(accent) ? accent : 'indigo';
+        document.documentElement.setAttribute('data-accent', clean);
+        if (persist) {
+          try { localStorage.setItem(ACCENT_KEY, clean); } catch (_) {}
+          if (state) state.accentTheme = clean;
+        }
+        document.querySelectorAll('#accentThemeGroup [data-accent-pick]').forEach(btn => {
+          const isSel = btn.getAttribute('data-accent-pick') === clean;
+          btn.classList.toggle('ring-2', isSel);
+          btn.classList.toggle('ring-slate-900', isSel);
+          btn.classList.toggle('dark:ring-white', isSel);
+          btn.classList.toggle('scale-110', isSel);
+          btn.setAttribute('aria-checked', String(isSel));
+        });
+      }
+
+      function markBackupCompleted() {
+        try {
+          localStorage.setItem(BACKUP_TS_KEY, String(Date.now()));
+          localStorage.setItem(BACKUP_EDITS_KEY, '0');
+        } catch (_) {}
+        updateBackupReminderUI();
+      }
+
+      function updateBackupReminderUI() {
+        const dot = document.getElementById('backupReminderDot');
+        const txt = document.getElementById('backupStatusText');
+        let lastTs = 0;
+        let edits = 0;
+        try {
+          lastTs = Number(localStorage.getItem(BACKUP_TS_KEY) || 0);
+          edits = Number(localStorage.getItem(BACKUP_EDITS_KEY) || 0);
+        } catch (_) {}
+        const daysAgo = lastTs ? Math.floor((Date.now() - lastTs) / 86400000) : null;
+        const needsReminder = (edits >= 12) || (daysAgo !== null && daysAgo >= 14 && edits > 0);
+        if (dot) dot.classList.toggle('hidden', !needsReminder);
+        if (txt) {
+          if (daysAgo === null) txt.textContent = needsReminder ? `${edits} unsaved edits — backup suggested` : 'Not backed up yet';
+          else if (daysAgo === 0) txt.textContent = 'Backed up today';
+          else if (daysAgo === 1) txt.textContent = 'Last backup: Yesterday';
+          else txt.textContent = `Last backup: ${daysAgo}d ago`;
+          txt.className = needsReminder
+            ? 'text-[10px] font-semibold text-amber-600 dark:text-amber-400 mt-0.5'
+            : 'text-[10px] font-medium text-slate-400 mt-0.5';
+        }
+      }
+
+      function loadState() {
+        try {
+          const savedTheme = localStorage.getItem(THEME_KEY);
+          applyThemeUI(savedTheme !== 'light');
+          const savedAccent = localStorage.getItem(ACCENT_KEY) || 'indigo';
+          applyAccentTheme(savedAccent, false);
+
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.jobs)) {
+              state = {
+                ...getSampleState(),
+                ...parsed,
+                business: { ...getSampleState().business, ...(parsed.business || {}) },
+                jobs: parsed.jobs,
+                compliance: Array.isArray(parsed.compliance) ? parsed.compliance : [],
+                currency: CURRENCIES[parsed.currency] ? parsed.currency : 'USD',
+                minMarginPct: Number(parsed.minMarginPct) > 0 ? Number(parsed.minMarginPct) : 20,
+              };
+              return;
+            }
+          }
+          state = getSampleState();
+          saveState();
+        } catch (err) {
+          console.error('Load state error:', err);
+          state = getSampleState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const edits = Number(localStorage.getItem(BACKUP_EDITS_KEY) || 0) + 1;
+          localStorage.setItem(BACKUP_EDITS_KEY, String(edits));
+          updateBackupReminderUI();
+        } catch (err) {
+          console.error('Save state error:', err);
+        }
+      }
+
+      // =========================================================================
+      // PRINTABLE PDF BUILDERS (CLIENT QUOTE / INTERNAL JOB P&L / PORTFOLIO)
+      // =========================================================================
+      function buildClientQuoteHtml(job) {
+        const m = calcJobMetrics(job);
+        const biz = state.business || {};
+        const approvedCOs = (job.changeOrders || []).filter(co => co.approved !== false);
+
+        const scopeRows = [];
+        if ((job.materials || []).length) {
+          scopeRows.push(`<tr><td><strong>Materials &amp; Supplies</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.materials.map(x => escapeHtml(x.name)).join(' · ')}</div></td><td class="num">Included</td></tr>`);
+        }
+        if ((job.labor || []).length) {
+          scopeRows.push(`<tr><td><strong>Skilled Labor &amp; Installation</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.labor.map(x => escapeHtml(x.role)).join(' · ')}</div></td><td class="num">Included</td></tr>`);
+        }
+        if ((job.subcontractors || []).length) {
+          scopeRows.push(`<tr><td><strong>Licensed Subcontractor Trades</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.subcontractors.map(x => escapeHtml(x.name)).join(' · ')}</div></td><td class="num">Included</td></tr>`);
+        }
+        if ((job.otherCosts || []).length) {
+          scopeRows.push(`<tr><td><strong>Equipment, Disposal &amp; Permits</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.otherCosts.map(x => escapeHtml(x.name)).join(' · ')}</div></td><td class="num">Included</td></tr>`);
+        }
+        scopeRows.push(`<tr><td><strong>Base Project Bid</strong></td><td class="num"><strong>${formatCurrency(m.baseBid)}</strong></td></tr>`);
+
+        approvedCOs.forEach((co, i) => {
+          scopeRows.push(`<tr><td><strong>Change Order #${i + 1}:</strong> ${escapeHtml(co.name)}</td><td class="num"><strong>+${formatCurrency(co.price)}</strong></td></tr>`);
+        });
+
+        const depAmt = Number(job.depositAmount) || 0;
+        const balDue = Math.max(0, m.totalRevenue - (job.depositPaid ? depAmt : 0));
+
+        return `
+          <div class="bc-sheet">
+            <div class="bc-head">
+              <div>
+                <h2>${escapeHtml(biz.name || 'BidCheck Contractor')}</h2>
+                <p>${escapeHtml([biz.phone, biz.email, biz.license].filter(Boolean).join(' · '))}</p>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:15px;font-weight:800;color:#4f46e5;">CLIENT QUOTE / PROPOSAL</div>
+                <p>Date: ${new Date().toLocaleDateString()} · Ref #${escapeHtml(job.id.toUpperCase())}</p>
+              </div>
+            </div>
+
+            <div class="bc-meta-grid">
+              <div class="bc-meta-box">
+                <h4>Prepared For</h4>
+                <div><strong>${escapeHtml(job.client)}</strong></div>
+                ${job.clientPhone ? `<div>${escapeHtml(job.clientPhone)}</div>` : ''}
+                ${job.address ? `<div style="color:#475569;margin-top:3px;">${escapeHtml(job.address)}</div>` : ''}
+              </div>
+              <div class="bc-meta-box">
+                <h4>Project Schedule &amp; Payment Terms</h4>
+                <div><strong>Project:</strong> ${escapeHtml(job.title)}</div>
+                <div><strong>Target Dates:</strong> ${formatDisplayDate(job.startDate)} &rarr; ${formatDisplayDate(job.dueDate)}</div>
+                <div><strong>Deposit:</strong> ${formatCurrency(depAmt)} ${job.depositPaid ? '(Paid)' : `(Due ${formatDisplayDate(job.depositDate)})`}</div>
+              </div>
+            </div>
+
+            <table class="bc-table">
+              <thead>
+                <tr>
+                  <th>Scope of Work &amp; Line Items</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${scopeRows.join('')}
+              </tbody>
+            </table>
+
+            <div class="bc-totals">
+              <div class="bc-totals-row"><span>Base Bid</span><strong>${formatCurrency(m.baseBid)}</strong></div>
+              ${m.coRevenue > 0 ? `<div class="bc-totals-row"><span>Approved Change Orders</span><strong>+${formatCurrency(m.coRevenue)}</strong></div>` : ''}
+              <div class="bc-totals-row grand"><span>Total Contract Price</span><span>${formatCurrency(m.totalRevenue)}</span></div>
+              ${depAmt > 0 ? `<div class="bc-totals-row" style="color:#475569;"><span>Deposit ${job.depositPaid ? '(Received)' : '(Due)'}</span><span>${formatCurrency(depAmt)}</span></div>` : ''}
+              <div class="bc-totals-row" style="color:#059669;font-weight:700;"><span>Remaining Balance</span><span>${formatCurrency(balDue)}</span></div>
+            </div>
+
+            <div style="font-size:10.5px;color:#475569;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;background:#f8fafc;">
+              <strong style="color:#0f172a;">Terms &amp; Acceptance:</strong> ${escapeHtml(biz.terms || '50% deposit due upon acceptance; remaining balance due upon completion.')}
+            </div>
+
+            <div class="bc-sig-grid">
+              <div>
+                <div class="bc-sig-line"></div>
+                <div>Client Signature &amp; Date (${escapeHtml(job.client)})</div>
+              </div>
+              <div>
+                <div class="bc-sig-line"></div>
+                <div>Contractor Signature &amp; Date (${escapeHtml(biz.name || 'Contractor')})</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildInternalJobSummaryHtml(job) {
+        const m = calcJobMetrics(job);
+        const rows = [];
+
+        (job.materials || []).forEach(x => {
+          rows.push(`<tr><td>Materials</td><td>${escapeHtml(x.name)}</td><td class="num">${formatCurrency(x.est)}</td><td class="num">${formatCurrency(x.actual)}</td><td class="num">${formatCurrency((Number(x.actual)||0) - (Number(x.est)||0))}</td></tr>`);
+        });
+        (job.labor || []).forEach(x => {
+          const est = (Number(x.estHrs)||0) * (Number(x.estRate)||0);
+          const act = (Number(x.actHrs)||0) * (Number(x.actRate)||0);
+          rows.push(`<tr><td>Labor</td><td>${escapeHtml(x.role)} (${x.estHrs}h est / ${x.actHrs}h act @ ${formatCurrency(x.actRate || x.estRate)}/hr)</td><td class="num">${formatCurrency(est)}</td><td class="num">${formatCurrency(act)}</td><td class="num">${formatCurrency(act - est)}</td></tr>`);
+        });
+        (job.subcontractors || []).forEach(x => {
+          rows.push(`<tr><td>Subcontractor</td><td>${escapeHtml(x.name)}</td><td class="num">${formatCurrency(x.est)}</td><td class="num">${formatCurrency(x.actual)}</td><td class="num">${formatCurrency((Number(x.actual)||0) - (Number(x.est)||0))}</td></tr>`);
+        });
+        (job.otherCosts || []).forEach(x => {
+          const catLabel = x.category === 'permits' ? 'Permits' : 'Equipment';
+          rows.push(`<tr><td>${catLabel}</td><td>${escapeHtml(x.name)}</td><td class="num">${formatCurrency(x.est)}</td><td class="num">${formatCurrency(x.actual)}</td><td class="num">${formatCurrency((Number(x.actual)||0) - (Number(x.est)||0))}</td></tr>`);
+        });
+        (job.changeOrders || []).filter(c => c.approved !== false).forEach(c => {
+          rows.push(`<tr><td>Change Order</td><td>${escapeHtml(c.name)} (Client +${formatCurrency(c.price)})</td><td class="num">${formatCurrency(c.cost)}</td><td class="num">${formatCurrency(c.cost)}</td><td class="num">$0.00</td></tr>`);
+        });
+
+        return `
+          <div class="bc-sheet">
+            <div class="bc-head">
+              <div>
+                <h2>Job Costing &amp; Profit Summary (Internal)</h2>
+                <p>${escapeHtml(job.title)} · Client: ${escapeHtml(job.client)}</p>
+              </div>
+              <div style="text-align:right;font-size:10.5px;color:#475569;">
+                <div>Printed ${new Date().toLocaleDateString()}</div>
+                <div>Target Margin: &ge;${state.minMarginPct}%</div>
+              </div>
+            </div>
+
+            <div class="bc-kpis">
+              <div class="bc-kpi"><span>Total Bid Revenue</span><strong>${formatCurrency(m.totalRevenue)}</strong></div>
+              <div class="bc-kpi"><span>Est / Actual Cost</span><strong>${formatCurrency(m.estCost)} / ${formatCurrency(m.effectiveCost)}</strong></div>
+              <div class="bc-kpi"><span>Net Profit</span><strong style="color:${m.netProfit >= 0 ? '#059669' : '#e11d48'};">${formatCurrency(m.netProfit)}</strong></div>
+              <div class="bc-kpi"><span>Profit Margin</span><strong style="color:${m.isLowMargin ? '#e11d48' : '#059669'};">${m.marginPct.toFixed(1)}%</strong></div>
+            </div>
+
+            <table class="bc-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th class="num">Estimated</th>
+                  <th class="num">Actual</th>
+                  <th class="num">Variance</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">No cost line items entered.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function buildPortfolioSummaryHtml() {
+        const jobs = state.jobs || [];
+        let totRev = 0, totEst = 0, totAct = 0;
+        const rows = jobs.map(j => {
+          const m = calcJobMetrics(j);
+          totRev += m.totalRevenue;
+          totEst += m.estCost;
+          totAct += m.effectiveCost;
+          return `
+            <tr>
+              <td><strong>${escapeHtml(j.title)}</strong><div style="font-size:10px;color:#64748b;">${escapeHtml(j.client)}</div></td>
+              <td>${escapeHtml(j.status.replace('_', ' '))}</td>
+              <td class="num">${formatCurrency(m.totalRevenue)}</td>
+              <td class="num">${formatCurrency(m.estCost)}</td>
+              <td class="num">${formatCurrency(m.effectiveCost)}</td>
+              <td class="num" style="font-weight:700;color:${m.netProfit >= 0 ? '#059669' : '#e11d48'};">${formatCurrency(m.netProfit)}</td>
+              <td class="num" style="font-weight:700;color:${m.isLowMargin ? '#e11d48' : '#0f172a'};">${m.marginPct.toFixed(1)}%</td>
+            </tr>
+          `;
+        });
+        const totProfit = totRev - totAct;
+        const avgMargin = totRev > 0 ? (totProfit / totRev) * 100 : 0;
+
+        return `
+          <div class="bc-sheet">
+            <div class="bc-head">
+              <div>
+                <h2>BidCheck Portfolio Job Costing Report</h2>
+                <p>${escapeHtml(state.business?.name || 'Contractor Summary')} · ${jobs.length} jobs tracked</p>
+              </div>
+              <div style="font-size:10.5px;color:#475569;">Printed ${new Date().toLocaleDateString()}</div>
+            </div>
+            <div class="bc-kpis">
+              <div class="bc-kpi"><span>Total Revenue</span><strong>${formatCurrency(totRev)}</strong></div>
+              <div class="bc-kpi"><span>Total Costs</span><strong>${formatCurrency(totAct)}</strong></div>
+              <div class="bc-kpi"><span>Total Net Profit</span><strong style="color:${totProfit >= 0 ? '#059669' : '#e11d48'};">${formatCurrency(totProfit)}</strong></div>
+              <div class="bc-kpi"><span>Avg Profit Margin</span><strong>${avgMargin.toFixed(1)}%</strong></div>
+            </div>
+            <table class="bc-table">
+              <thead>
+                <tr>
+                  <th>Job / Client</th>
+                  <th>Status</th>
+                  <th class="num">Total Bid</th>
+                  <th class="num">Est. Cost</th>
+                  <th class="num">Actual Cost</th>
+                  <th class="num">Net Profit</th>
+                  <th class="num">Margin %</th>
+                </tr>
+              </thead>
+              <tbody>${rows.join('')}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function openPrintPreview(type = 'portfolio', jobId = null, mode = 'quote') {
+        activePrintContext = { type, jobId, mode };
+        const toggleEl = document.getElementById('printModeToggle');
+        const titleEl = document.getElementById('printModalTitle');
+
+        let html = '';
+        if (type === 'job' && jobId) {
+          const job = state.jobs.find(j => j.id === jobId);
+          if (!job) return;
+          toggleEl.classList.remove('hidden');
+          titleEl.textContent = mode === 'quote' ? `Client Quote — ${job.client}` : `Internal Job P&L — ${job.title}`;
+          html = mode === 'quote' ? buildClientQuoteHtml(job) : buildInternalJobSummaryHtml(job);
+          toggleEl.querySelectorAll('[data-pmode]').forEach(btn => {
+            const act = btn.getAttribute('data-pmode') === mode;
+            btn.className = act
+              ? 'px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white transition'
+              : 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition';
+          });
+        } else {
+          toggleEl.classList.add('hidden');
+          titleEl.textContent = 'Portfolio Job Costing Summary PDF';
+          html = buildPortfolioSummaryHtml();
+        }
+
+        document.getElementById('print-sheet').innerHTML = html;
+        document.getElementById('printModalHost').innerHTML = html;
+        document.getElementById('printModal').classList.remove('hidden');
+      }
+
+      // =========================================================================
+      // RENDER FUNCTIONS
+      // =========================================================================
+      function renderAll() {
+        document.getElementById('currentMonthLabel').textContent = `${MONTH_NAMES[activeMonth]} ${activeYear}`;
+        const curSel = document.getElementById('currencySelect');
+        if (curSel) curSel.value = CURRENCIES[state.currency] ? state.currency : 'USD';
+        const minM = document.getElementById('minMarginInput');
+        if (minM && document.activeElement !== minM) minM.value = state.minMarginPct || 20;
+        if (state.accentTheme && VALID_ACCENTS.includes(state.accentTheme)) {
+          applyAccentTheme(state.accentTheme, false);
+        }
+        updateBackupReminderUI();
+        renderHeaderAlerts();
+        renderJobsTab();
+        renderCalendarTab();
+        renderBreakdownTab();
+      }
+
+      function renderHeaderAlerts() {
+        const pill = document.getElementById('headerAlertPill');
+        if (!pill) return;
+        const lowCount = (state.jobs || []).filter(j => calcJobMetrics(j).isLowMargin).length;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const soonCoi = (state.compliance || []).filter(c => {
+          if (!c.expDate) return false;
+          const d = new Date(c.expDate + 'T12:00:00');
+          return Math.ceil((d - today) / 86400000) <= 30;
+        }).length;
+
+        const parts = [];
+        if (lowCount > 0) parts.push(`${lowCount} Low-Margin Job${lowCount > 1 ? 's' : ''}`);
+        if (soonCoi > 0) parts.push(`${soonCoi} COI/Lic Expiring`);
+
+        if (parts.length) {
+          pill.textContent = `⚠ ${parts.join(' · ')}`;
+          pill.classList.remove('hidden');
+        } else {
+          pill.classList.add('hidden');
+        }
+      }
+
+      function switchMainTab(tab) {
+        activeMainTab = (tab === 'calendar' || tab === 'breakdown') ? tab : 'jobs';
+        document.getElementById('jobsTabView').classList.toggle('hidden', activeMainTab !== 'jobs');
+        document.getElementById('calendarTabView').classList.toggle('hidden', activeMainTab !== 'calendar');
+        document.getElementById('breakdownTabView').classList.toggle('hidden', activeMainTab !== 'breakdown');
+
+        const activeCls = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition inline-flex items-center gap-2';
+        const idleCls = 'px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition inline-flex items-center gap-2';
+
+        document.getElementById('tabBtnJobs').className = activeMainTab === 'jobs' ? activeCls : idleCls;
+        document.getElementById('tabBtnCalendar').className = activeMainTab === 'calendar' ? activeCls : idleCls;
+        document.getElementById('tabBtnBreakdown').className = activeMainTab === 'breakdown' ? activeCls : idleCls;
+
+        const mobActive = 'flex flex-col items-center justify-center gap-1 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-white font-bold transition';
+        const mobIdle = 'flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 dark:text-slate-400 font-medium transition';
+        document.getElementById('mobTabJobs').className = activeMainTab === 'jobs' ? mobActive : mobIdle;
+        document.getElementById('mobTabCalendar').className = activeMainTab === 'calendar' ? mobActive : mobIdle;
+        document.getElementById('mobTabBreakdown').className = activeMainTab === 'breakdown' ? mobActive : mobIdle;
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function renderJobsTab() {
+        document.querySelectorAll('#statusFilterGroup button').forEach(btn => {
+          const f = btn.getAttribute('data-status-filter');
+          btn.className = f === statusFilter
+            ? 'px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition'
+            : 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+        });
+
+        const allJobs = state.jobs || [];
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = allJobs.filter(j => {
+          if (statusFilter !== 'all' && j.status !== statusFilter) return false;
+          if (q) {
+            const hay = `${j.title} ${j.client} ${j.address || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        // KPI Summary (across filtered jobs)
+        let totRev = 0, totEst = 0, totEff = 0;
+        filtered.forEach(j => {
+          const m = calcJobMetrics(j);
+          totRev += m.totalRevenue;
+          totEst += m.estCost;
+          totEff += m.effectiveCost;
+        });
+        const netProf = totRev - totEff;
+        const estProf = totRev - totEst;
+        const avgMargin = totRev > 0 ? (netProf / totRev) * 100 : 0;
+        const minM = Number(state.minMarginPct) || 20;
+
+        document.getElementById('kpiRevenue').textContent = formatCurrency(totRev);
+        document.getElementById('kpiRevenueSub').textContent = `${filtered.length} ${filtered.length === 1 ? 'job' : 'jobs'} shown`;
+        document.getElementById('kpiActualCost').textContent = formatCurrency(totEff);
+        document.getElementById('kpiEstCostSub').textContent = `Est: ${formatCurrency(totEst)}`;
+        const profEl = document.getElementById('kpiNetProfit');
+        profEl.textContent = formatCurrency(netProf);
+        profEl.className = `mt-1 text-lg sm:text-xl font-bold ${netProf >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+        document.getElementById('kpiProfitSub').textContent = `Est profit: ${formatCurrency(estProf)}`;
+
+        const margEl = document.getElementById('kpiAvgMargin');
+        margEl.textContent = `${avgMargin.toFixed(1)}%`;
+        margEl.className = `mt-1 text-lg sm:text-xl font-bold ${avgMargin < minM && totRev > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400'}`;
+        document.getElementById('kpiMarginSub').textContent = `Alert below ${minM}%`;
+
+        const grid = document.getElementById('jobsCardsGrid');
+        const empty = document.getElementById('jobsEmptyState');
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered.map(job => {
+          const m = calcJobMetrics(job);
+          const statusBadge = job.status === 'completed'
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Completed</span>'
+            : job.status === 'in_progress'
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">In Progress</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">Bid / Quote</span>';
+
+          const costBarPct = m.totalRevenue > 0 ? Math.min(100, Math.round((m.effectiveCost / m.totalRevenue) * 100)) : 0;
+          const borderCls = m.isLowMargin
+            ? 'border-rose-400 dark:border-rose-500/60 ring-1 ring-rose-500/20'
+            : 'border-slate-200/80 dark:border-slate-800/80';
+
+          const warningBanner = m.isLowMargin ? `
+            <div class="flex items-center gap-2 text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-500/30 px-3 py-2 rounded-xl">
+              <svg class="w-4 h-4 flex-shrink-0 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              <span>Margin Alert: ${m.marginPct.toFixed(1)}% (below ${minM}% target)${m.isOverEst ? ` · Over estimate by ${formatCurrency(m.costVariance)}` : ''}</span>
+            </div>
+          ` : '';
+
+          const catsSummary = [
+            { lbl: 'Materials', val: m.hasActuals ? m.catsAct.materials : m.catsEst.materials },
+            { lbl: `Labor (${m.hasActuals ? m.labActHrs : m.labEstHrs}h)`, val: m.hasActuals ? m.catsAct.labor : m.catsEst.labor },
+            { lbl: 'Subs', val: m.hasActuals ? m.catsAct.subcontractors : m.catsEst.subcontractors },
+            { lbl: 'Equip/Permits', val: m.hasActuals ? (m.catsAct.equipment + m.catsAct.permits) : (m.catsEst.equipment + m.catsEst.permits) },
+          ];
+
+          return `
+            <article class="bg-white dark:bg-slate-900 border ${borderCls} rounded-2xl shadow-sm overflow-hidden flex flex-col">
+              <!-- Card Header -->
+              <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/40 flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    ${statusBadge}
+                    ${m.approvedCOCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">+${m.approvedCOCount} CO (${formatCurrency(m.coRevenue)})</span>` : ''}
+                  </div>
+                  <h3 class="text-base font-bold text-slate-900 dark:text-white mt-1.5 truncate">${escapeHtml(job.title)}</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(job.client)} · ${formatDisplayDate(job.startDate)} &rarr; ${formatDisplayDate(job.dueDate)}</p>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Profit Margin</span>
+                  <span class="text-xl font-extrabold ${m.isLowMargin ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${m.marginPct.toFixed(1)}%</span>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 space-y-4 flex-1">
+                ${warningBanner}
+
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                  <div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/60 p-2.5">
+                    <span class="text-[10px] font-semibold text-slate-400 block">Total Bid</span>
+                    <strong class="text-sm text-slate-900 dark:text-white">${formatCurrency(m.totalRevenue)}</strong>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/60 p-2.5">
+                    <span class="text-[10px] font-semibold text-slate-400 block">${m.hasActuals ? 'Actual Cost' : 'Est. Cost'}</span>
+                    <strong class="text-sm ${m.isOverEst ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'}">${formatCurrency(m.effectiveCost)}</strong>
+                    <span class="block text-[10px] text-slate-400">Est: ${formatCurrency(m.estCost)}</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/60 p-2.5 text-right">
+                    <span class="text-[10px] font-semibold text-slate-400 block">Net Profit</span>
+                    <strong class="text-sm ${m.netProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${formatCurrency(m.netProfit)}</strong>
+                    <span class="block text-[10px] text-slate-400">${m.hasActuals ? 'Live' : 'Projected'}</span>
+                  </div>
+                </div>
+
+                <!-- Cost vs Revenue Bar -->
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    <span>Cost Ratio (${costBarPct}% of Bid)</span>
+                    <span>${m.isOverEst ? `+${formatCurrency(m.costVariance)} over est` : (m.hasActuals && m.costVariance < -0.01 ? `${formatCurrency(Math.abs(m.costVariance))} under est` : 'On estimate')}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-300 ${m.isLowMargin ? 'bg-rose-500' : 'bg-indigo-500'}" style="width:${costBarPct}%"></div>
+                  </div>
+                </div>
+
+                <!-- Mini Category Breakdown -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px]">
+                  ${catsSummary.map(c => `
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-800">
+                      <span class="text-slate-400 block truncate">${c.lbl}</span>
+                      <strong class="text-slate-800 dark:text-slate-100">${formatCurrency(c.val)}</strong>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Card Footer Actions -->
+              <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/40 dark:bg-slate-950/30 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-edit-job="${escapeHtml(job.id)}" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">Edit / Log Costs</button>
+                  <button type="button" data-print-quote="${escapeHtml(job.id)}" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Quote / PDF</button>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-dup-job="${escapeHtml(job.id)}" title="Duplicate job" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  </button>
+                  <button type="button" data-del-job="${escapeHtml(job.id)}" title="Delete job" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-edit-job]').forEach(btn => {
+          btn.addEventListener('click', () => openJobModal(btn.getAttribute('data-edit-job')));
+        });
+        grid.querySelectorAll('[data-print-quote]').forEach(btn => {
+          btn.addEventListener('click', () => openPrintPreview('job', btn.getAttribute('data-print-quote'), 'quote'));
+        });
+        grid.querySelectorAll('[data-dup-job]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const orig = state.jobs.find(j => j.id === btn.getAttribute('data-dup-job'));
+            if (!orig) return;
+            const copy = JSON.parse(JSON.stringify(orig));
+            copy.id = 'job_' + Date.now();
+            copy.title = `${orig.title} (Copy)`;
+            copy.status = 'bid';
+            state.jobs.unshift(copy);
+            saveState();
+            renderAll();
+            showToast('Job duplicated as new Bid');
+          });
+        });
+        grid.querySelectorAll('[data-del-job]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-job');
+            const job = state.jobs.find(j => j.id === id);
+            openConfirm('Delete Job?', `Remove "${job?.title || 'this job'}" permanently?`, () => {
+              state.jobs = state.jobs.filter(j => j.id !== id);
+              saveState();
+              renderAll();
+              showToast('Job deleted', 'info');
+            }, true);
+          });
+        });
+      }
+
+      // =========================================================================
+      // TAB 2: CALENDAR & COMPLIANCE RENDERER
+      // =========================================================================
+      function renderCalendarTab() {
+        const gridHost = document.getElementById('calendarGridHost');
+        const titleEl = document.getElementById('calendarTabTitle');
+        if (!gridHost) return;
+
+        titleEl.textContent = `${MONTH_NAMES[activeMonth]} ${activeYear} — Job & Compliance Calendar`;
+        const firstDow = new Date(activeYear, activeMonth, 1).getDay();
+        const daysInMonth = new Date(activeYear, activeMonth + 1, 0).getDate();
+        const today = new Date();
+        const isThisMonth = today.getFullYear() === activeYear && today.getMonth() === activeMonth;
+        const todayDate = today.getDate();
+
+        const eventsByDay = {};
+        const addEv = (iso, ev) => {
+          if (!iso) return;
+          const p = iso.split('-').map(Number);
+          if (p.length !== 3 || p[0] !== activeYear || (p[1] - 1) !== activeMonth) return;
+          const d = p[2];
+          if (!eventsByDay[d]) eventsByDay[d] = [];
+          eventsByDay[d].push(ev);
+        };
+
+        (state.jobs || []).forEach(job => {
+          const m = calcJobMetrics(job);
+          addEv(job.startDate, { kind: 'job', tag: 'Start', title: job.title, sub: job.client, amt: null });
+          addEv(job.dueDate, { kind: 'job', tag: 'Due', title: job.title, sub: job.client, amt: null });
+          if (job.depositDate) {
+            addEv(job.depositDate, {
+              kind: 'payment',
+              tag: job.depositPaid ? 'Deposit Paid' : 'Deposit Due',
+              title: job.client,
+              sub: job.title,
+              amt: Number(job.depositAmount) || 0
+            });
+          }
+          if (job.finalPayDate) {
+            const bal = Math.max(0, m.totalRevenue - (Number(job.depositAmount) || 0));
+            addEv(job.finalPayDate, {
+              kind: 'payment',
+              tag: job.finalPaid ? 'Final Paid' : 'Final Pay',
+              title: job.client,
+              sub: job.title,
+              amt: bal
+            });
+          }
+        });
+
+        (state.compliance || []).forEach(c => {
+          addEv(c.expDate, {
+            kind: 'coi',
+            tag: 'COI / Lic Exp',
+            title: c.subName,
+            sub: `${c.docType}${c.policy ? ` (#${c.policy})` : ''}`,
+            amt: null
+          });
+        });
+
+        if (!selectedCalendarDay || selectedCalendarDay > daysInMonth) {
+          selectedCalendarDay = isThisMonth ? todayDate : 1;
+        }
+
+        const cells = [];
+        for (let i = 0; i < firstDow; i++) {
+          cells.push('<div class="min-h-[62px] sm:min-h-[96px] rounded-xl bg-slate-50/50 dark:bg-slate-950/30"></div>');
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const evs = eventsByDay[d] || [];
+          const isToday = isThisMonth && d === todayDate;
+          const isSel = d === selectedCalendarDay;
+
+          const pills = evs.slice(0, 2).map(ev => {
+            const cls = ev.kind === 'coi'
+              ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+              : ev.kind === 'payment'
+                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                : 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300';
+            return `<div class="hidden sm:block px-1.5 py-0.5 rounded text-[10px] font-semibold truncate ${cls}">${escapeHtml(ev.tag)}: ${escapeHtml(ev.title)}</div>`;
+          }).join('');
+
+          const dots = evs.length > 0
+            ? `<div class="flex sm:hidden flex-wrap gap-1 mt-1">${evs.slice(0, 4).map(ev =>
+                `<span class="w-1.5 h-1.5 rounded-full ${ev.kind === 'coi' ? 'bg-rose-500' : ev.kind === 'payment' ? 'bg-emerald-500' : 'bg-indigo-500'}"></span>`
+              ).join('')}</div>`
+            : '';
+
+          const more = evs.length > 2
+            ? `<div class="hidden sm:block text-[10px] font-semibold text-slate-400 px-1">+${evs.length - 2} more</div>`
+            : '';
+
+          const borderCls = isSel
+            ? 'border-indigo-500 ring-2 ring-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-500/10'
+            : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700';
+
+          cells.push(`
+            <button type="button" data-cal-day="${d}" class="text-left min-w-0 overflow-hidden min-h-[62px] sm:min-h-[96px] p-1 sm:p-2 rounded-xl border ${borderCls} transition flex flex-col justify-start gap-1">
+              <span class="text-[11px] sm:text-xs font-bold leading-none ${isToday ? 'w-5 h-5 rounded-full bg-indigo-600 text-white inline-flex items-center justify-center' : 'text-slate-700 dark:text-slate-200'}">${d}</span>
+              <div class="space-y-0.5 w-full min-w-0">${pills}${more}${dots}</div>
+            </button>
+          `);
+        }
+
+        gridHost.innerHTML = cells.join('');
+
+        // Day Detail Panel
+        const dTitle = document.getElementById('calendarDayDetailTitle');
+        const dCount = document.getElementById('calendarDayDetailCount');
+        const dList = document.getElementById('calendarDayDetailList');
+        const dayEvs = eventsByDay[selectedCalendarDay] || [];
+        dTitle.textContent = `${MONTH_NAMES[activeMonth]} ${selectedCalendarDay}, ${activeYear}`;
+        dCount.textContent = dayEvs.length ? `${dayEvs.length} event${dayEvs.length > 1 ? 's' : ''}` : 'No events';
+
+        if (!dayEvs.length) {
+          dList.innerHTML = '<p class="text-xs text-slate-400">No job dates, payments, or COI reminders scheduled on this day.</p>';
+        } else {
+          dList.innerHTML = dayEvs.map(ev => {
+            const badgeCls = ev.kind === 'coi'
+              ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+              : ev.kind === 'payment'
+                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400';
+            return `
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeCls}">${escapeHtml(ev.tag)}</span>
+                    <span class="font-semibold text-slate-900 dark:text-white truncate">${escapeHtml(ev.title)}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-0.5 truncate">${escapeHtml(ev.sub)}</p>
+                </div>
+                ${ev.amt !== null ? `<strong class="text-emerald-600 dark:text-emerald-400 flex-shrink-0">${formatCurrency(ev.amt)}</strong>` : ''}
+              </div>
+            `;
+          }).join('');
+        }
+
+        gridHost.querySelectorAll('[data-cal-day]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedCalendarDay = Number(btn.getAttribute('data-cal-day'));
+            renderCalendarTab();
+          });
+        });
+
+        // Compliance Cards
+        const compGrid = document.getElementById('complianceListGrid');
+        const comps = [...(state.compliance || [])].sort((a, b) => (a.expDate || '').localeCompare(b.expDate || ''));
+        if (!comps.length) {
+          compGrid.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-2">No subcontractor COI or license reminders yet.</p>';
+          return;
+        }
+        const nowDay = new Date();
+        nowDay.setHours(0, 0, 0, 0);
+
+        compGrid.innerHTML = comps.map(c => {
+          const expD = c.expDate ? new Date(c.expDate + 'T12:00:00') : null;
+          const daysLeft = expD ? Math.ceil((expD - nowDay) / 86400000) : 999;
+          let badge = '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Active</span>';
+          let border = 'border-slate-200 dark:border-slate-800';
+          if (daysLeft < 0) {
+            badge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-600 text-white">Expired ${Math.abs(daysLeft)}d ago</span>`;
+            border = 'border-rose-400 dark:border-rose-500/50';
+          } else if (daysLeft <= 30) {
+            badge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300">Expires in ${daysLeft}d</span>`;
+            border = 'border-amber-300 dark:border-amber-500/40';
+          }
+          return `
+            <div class="rounded-xl border ${border} bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${badge}
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(c.trade || 'Sub')}</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-slate-900 dark:text-white truncate mt-1.5">${escapeHtml(c.subName)}</h4>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(c.docType)}${c.policy ? ` · #${escapeHtml(c.policy)}` : ''}</p>
+                </div>
+                <button type="button" data-del-comp="${escapeHtml(c.id)}" class="p-1 text-slate-400 hover:text-rose-500" title="Delete reminder">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </div>
+              <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                Expires: ${formatDisplayDate(c.expDate)}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        compGrid.querySelectorAll('[data-del-comp]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.compliance = (state.compliance || []).filter(x => x.id !== btn.getAttribute('data-del-comp'));
+            saveState();
+            renderAll();
+            showToast('Reminder removed', 'info');
+          });
+        });
+      }
+
+      // =========================================================================
+      // TAB 3: BREAKDOWN & DONUT CHART RENDERER
+      // =========================================================================
+      function renderBreakdownTab() {
+        const kpiHost = document.getElementById('breakdownKpiGrid');
+        const donutHost = document.getElementById('breakdownDonutHost');
+        const legendHost = document.getElementById('breakdownLegendHost');
+        const marginsHost = document.getElementById('breakdownJobMargins');
+        const varGrid = document.getElementById('breakdownVarianceGrid');
+        if (!kpiHost || !donutHost) return;
+
+        const jobs = state.jobs || [];
+        let totRev = 0, totCost = 0;
+        const catTotalsAct = { materials: 0, labor: 0, subcontractors: 0, equipment: 0, permits: 0 };
+        const catTotalsEst = { materials: 0, labor: 0, subcontractors: 0, equipment: 0, permits: 0 };
+
+        jobs.forEach(j => {
+          const m = calcJobMetrics(j);
+          totRev += m.totalRevenue;
+          totCost += m.effectiveCost;
+          COST_CATS.forEach(c => {
+            catTotalsEst[c.key] += m.catsEst[c.key] || 0;
+            catTotalsAct[c.key] += (m.hasActuals ? m.catsAct[c.key] : m.catsEst[c.key]) || 0;
+          });
+        });
+
+        const netProfit = totRev - totCost;
+        const avgMargin = totRev > 0 ? (netProfit / totRev) * 100 : 0;
+        const minM = Number(state.minMarginPct) || 20;
+
+        kpiHost.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 shadow-sm">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Revenue</span>
+            <p class="mt-1 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${formatCurrency(totRev)}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${jobs.length} total jobs</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 shadow-sm">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Costs</span>
+            <p class="mt-1 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${formatCurrency(totCost)}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${totRev > 0 ? Math.round((totCost / totRev) * 100) : 0}% of revenue</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 shadow-sm">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Net Profit</span>
+            <p class="mt-1 text-lg sm:text-xl font-extrabold ${netProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${formatCurrency(netProfit)}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Across all jobs</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 shadow-sm">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Average Margin</span>
+            <p class="mt-1 text-lg sm:text-xl font-extrabold ${avgMargin < minM && totRev > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400'}">${avgMargin.toFixed(1)}%</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Target &ge; ${minM}%</p>
+          </div>
+        `;
+
+        // Sync Actual / Estimated toggle
+        document.querySelectorAll('#breakdownCostModeGroup [data-cmode]').forEach(btn => {
+          const act = btn.getAttribute('data-cmode') === breakdownCostMode;
+          btn.className = act
+            ? 'px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition'
+            : 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition';
+        });
+
+        const srcTotals = breakdownCostMode === 'estimated' ? catTotalsEst : catTotalsAct;
+        const segments = COST_CATS.map(c => ({ ...c, value: srcTotals[c.key] || 0 })).filter(s => s.value > 0.005);
+        const chartTotal = segments.reduce((s, x) => s + x.value, 0);
+        const r = 70;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+
+        const svgSlices = chartTotal > 0
+          ? segments.map(seg => {
+              const dash = (seg.value / chartTotal) * circ;
+              const slice = `<circle cx="96" cy="96" r="${r}" fill="none" stroke="${seg.color}" stroke-width="24" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" class="transition-all duration-500" />`;
+              offset += dash;
+              return slice;
+            }).join('')
+          : `<circle cx="96" cy="96" r="${r}" fill="none" stroke="currentColor" stroke-width="24" class="text-slate-200 dark:text-slate-800" />`;
+
+        donutHost.innerHTML = `
+          <svg viewBox="0 0 192 192" class="w-48 h-48 -rotate-90" aria-label="Costs by category donut chart">
+            <circle cx="96" cy="96" r="${r}" fill="none" stroke="currentColor" stroke-width="24" class="text-slate-100 dark:text-slate-800/70" />
+            ${svgSlices}
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">${breakdownCostMode === 'estimated' ? 'Est. Costs' : 'Total Costs'}</span>
+            <span class="text-base font-extrabold text-slate-900 dark:text-white">${formatCurrency(chartTotal)}</span>
+          </div>
+        `;
+
+        if (!segments.length) {
+          legendHost.innerHTML = '<p class="text-xs text-slate-400">Add jobs with costs to see your category breakdown.</p>';
+        } else {
+          legendHost.innerHTML = COST_CATS.map(c => {
+            const val = srcTotals[c.key] || 0;
+            const pct = chartTotal > 0 ? Math.round((val / chartTotal) * 100) : 0;
+            return `
+              <div class="flex items-center justify-between gap-3 text-xs sm:text-sm">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-3 h-3 rounded-full flex-shrink-0 ${c.dotClass}"></span>
+                  <span class="font-semibold text-slate-700 dark:text-slate-200 truncate">${c.label}</span>
+                </div>
+                <div class="flex items-center gap-2.5 flex-shrink-0">
+                  <span class="text-xs font-semibold text-slate-400">${pct}%</span>
+                  <strong class="text-slate-900 dark:text-white min-w-[78px] text-right">${formatCurrency(val)}</strong>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Job Profitability Bars
+        if (!jobs.length) {
+          marginsHost.innerHTML = '<p class="text-xs text-slate-400">No jobs yet.</p>';
+        } else {
+          marginsHost.innerHTML = jobs.map(j => {
+            const m = calcJobMetrics(j);
+            const barW = Math.min(100, Math.max(4, Math.round(Math.max(0, m.marginPct))));
+            return `
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(j.title)}</span>
+                  <span class="font-bold flex-shrink-0 ${m.isLowMargin ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${m.marginPct.toFixed(1)}% (${formatCurrency(m.netProfit)})</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full ${m.isLowMargin ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${barW}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Variance Cards
+        varGrid.innerHTML = COST_CATS.map(c => {
+          const est = catTotalsEst[c.key] || 0;
+          const act = catTotalsAct[c.key] || 0;
+          const diff = act - est;
+          const over = diff > 0.01;
+          return `
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-1">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full ${c.dotClass}"></span>
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${c.label}</span>
+              </div>
+              <div class="text-sm font-extrabold text-slate-900 dark:text-white">${formatCurrency(act)}</div>
+              <div class="text-[11px] text-slate-400">Est: ${formatCurrency(est)}</div>
+              <div class="text-[11px] font-bold ${over ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">
+                ${over ? `+${formatCurrency(diff)} over` : (diff < -0.01 ? `${formatCurrency(Math.abs(diff))} under` : 'On budget')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // JOB EDITOR MODAL (DYNAMIC LINE ITEMS + LIVE PROFIT PREVIEW)
+      // =========================================================================
+      function updateModalLiveProfit() {
+        if (!draftJob) return;
+        draftJob.bidPrice = parseFloat(document.getElementById('jobBidPrice').value) || 0;
+        draftJob.status = document.getElementById('jobStatus').value;
+        const m = calcJobMetrics(draftJob);
+        document.getElementById('mLiveBid').textContent = formatCurrency(m.totalRevenue);
+        document.getElementById('mLiveCost').textContent = `${formatCurrency(m.estCost)} / ${formatCurrency(m.effectiveCost)}`;
+        const pEl = document.getElementById('mLiveProfit');
+        pEl.textContent = formatCurrency(m.netProfit);
+        pEl.className = m.netProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+        const mEl = document.getElementById('mLiveMargin');
+        mEl.textContent = `${m.marginPct.toFixed(1)}%${m.isLowMargin ? ' ⚠' : ''}`;
+        mEl.className = m.isLowMargin ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400';
+      }
+
+      function renderModalLineItems() {
+        if (!draftJob) return;
+
+        // 1. Materials
+        const matHost = document.getElementById('materialsRowsHost');
+        matHost.innerHTML = draftJob.materials.length
+          ? draftJob.materials.map((m, i) => `
+              <div class="grid grid-cols-12 gap-2 items-center">
+                <input type="text" data-arr="materials" data-idx="${i}" data-field="name" value="${escapeHtml(m.name)}" placeholder="Material item" class="col-span-6 px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <input type="number" step="0.01" min="0" data-arr="materials" data-idx="${i}" data-field="est" value="${m.est}" placeholder="Est $" class="col-span-2 px-2 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" title="Estimated Cost" />
+                <input type="number" step="0.01" min="0" data-arr="materials" data-idx="${i}" data-field="actual" value="${m.actual}" placeholder="Act $" class="col-span-3 px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" title="Actual Cost" />
+                <button type="button" data-rm-arr="materials" data-rm-idx="${i}" class="col-span-1 text-slate-400 hover:text-rose-500 text-base font-bold">&times;</button>
+              </div>
+            `).join('')
+          : '<p class="text-[11px] text-slate-400">No materials added yet.</p>';
+
+        // 2. Labor (Hours x Rate)
+        const labHost = document.getElementById('laborRowsHost');
+        labHost.innerHTML = draftJob.labor.length
+          ? draftJob.labor.map((l, i) => `
+              <div class="grid grid-cols-12 gap-1.5 items-center">
+                <input type="text" data-arr="labor" data-idx="${i}" data-field="role" value="${escapeHtml(l.role)}" placeholder="Role / Task" class="col-span-4 px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <input type="number" step="0.5" min="0" data-arr="labor" data-idx="${i}" data-field="estHrs" value="${l.estHrs}" placeholder="Est h" title="Estimated Hours" class="col-span-2 px-1.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <input type="number" step="0.5" min="0" data-arr="labor" data-idx="${i}" data-field="actHrs" value="${l.actHrs}" placeholder="Act h" title="Actual Hours" class="col-span-2 px-1.5 py-1.5 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <input type="number" step="1" min="0" data-arr="labor" data-idx="${i}" data-field="estRate" value="${l.estRate}" placeholder="$/hr" title="Hourly Rate" class="col-span-3 px-2 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <button type="button" data-rm-arr="labor" data-rm-idx="${i}" class="col-span-1 text-slate-400 hover:text-rose-500 text-base font-bold">&times;</button>
+              </div>
+            `).join('')
+          : '<p class="text-[11px] text-slate-400">No labor rows added yet (Est hrs · Act hrs · $/hr).</p>';
+
+        // 3. Subcontractors
+        const subHost = document.getElementById('subRowsHost');
+        subHost.innerHTML = draftJob.subcontractors.length
+          ? draftJob.subcontractors.map((s, i) => `
+              <div class="grid grid-cols-12 gap-2 items-center">
+                <input type="text" data-arr="subcontractors" data-idx="${i}" data-field="name" value="${escapeHtml(s.name)}" placeholder="Subcontractor / Trade" class="col-span-6 px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <input type="number" step="0.01" min="0" data-arr="subcontractors" data-idx="${i}" data-field="est" value="${s.est}" placeholder="Est $" class="col-span-2 px-2 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <input type="number" step="0.01" min="0" data-arr="subcontractors" data-idx="${i}" data-field="actual" value="${s.actual}" placeholder="Act $" class="col-span-3 px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <button type="button" data-rm-arr="subcontractors" data-rm-idx="${i}" class="col-span-1 text-slate-400 hover:text-rose-500 text-base font-bold">&times;</button>
+              </div>
+            `).join('')
+          : '<p class="text-[11px] text-slate-400">No subcontractors added yet.</p>';
+
+        // 4. Equipment & Permits
+        const othHost = document.getElementById('otherCostRowsHost');
+        othHost.innerHTML = draftJob.otherCosts.length
+          ? draftJob.otherCosts.map((o, i) => `
+              <div class="grid grid-cols-12 gap-1.5 items-center">
+                <select data-arr="otherCosts" data-idx="${i}" data-field="category" class="col-span-3 px-2 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
+                  <option value="equipment" ${o.category === 'equipment' ? 'selected' : ''}>Equipment</option>
+                  <option value="permits" ${o.category === 'permits' ? 'selected' : ''}>Permits</option>
+                </select>
+                <input type="text" data-arr="otherCosts" data-idx="${i}" data-field="name" value="${escapeHtml(o.name)}" placeholder="Description" class="col-span-4 px-2 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <input type="number" step="0.01" min="0" data-arr="otherCosts" data-idx="${i}" data-field="est" value="${o.est}" placeholder="Est $" class="col-span-2 px-1.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <input type="number" step="0.01" min="0" data-arr="otherCosts" data-idx="${i}" data-field="actual" value="${o.actual}" placeholder="Act $" class="col-span-2 px-1.5 py-1.5 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <button type="button" data-rm-arr="otherCosts" data-rm-idx="${i}" class="col-span-1 text-slate-400 hover:text-rose-500 text-base font-bold">&times;</button>
+              </div>
+            `).join('')
+          : '<p class="text-[11px] text-slate-400">No equipment rentals or permit fees added yet.</p>';
+
+        // 5. Change Orders
+        const coHost = document.getElementById('coRowsHost');
+        coHost.innerHTML = draftJob.changeOrders.length
+          ? draftJob.changeOrders.map((co, i) => `
+              <div class="grid grid-cols-12 gap-1.5 items-center">
+                <input type="text" data-arr="changeOrders" data-idx="${i}" data-field="name" value="${escapeHtml(co.name)}" placeholder="Change order scope" class="col-span-5 px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <input type="number" step="0.01" min="0" data-arr="changeOrders" data-idx="${i}" data-field="price" value="${co.price}" placeholder="+Client $" title="Client Charge" class="col-span-3 px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-emerald-600 dark:text-emerald-400" />
+                <input type="number" step="0.01" min="0" data-arr="changeOrders" data-idx="${i}" data-field="cost" value="${co.cost}" placeholder="+Cost $" title="Contractor Cost" class="col-span-3 px-2 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                <button type="button" data-rm-arr="changeOrders" data-rm-idx="${i}" class="col-span-1 text-slate-400 hover:text-rose-500 text-base font-bold">&times;</button>
+              </div>
+            `).join('')
+          : '<p class="text-[11px] text-slate-400">No change orders added yet.</p>';
+
+        // Bind input updates
+        document.getElementById('jobForm').querySelectorAll('[data-arr]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const arrName = inp.getAttribute('data-arr');
+            const idx = Number(inp.getAttribute('data-idx'));
+            const field = inp.getAttribute('data-field');
+            const val = inp.type === 'number' ? (parseFloat(inp.value) || 0) : inp.value;
+            draftJob[arrName][idx][field] = val;
+            if (arrName === 'labor' && field === 'estRate') {
+              draftJob.labor[idx].actRate = val;
+            }
+            updateModalLiveProfit();
+          });
+        });
+
+        document.getElementById('jobForm').querySelectorAll('[data-rm-arr]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const arrName = btn.getAttribute('data-rm-arr');
+            const idx = Number(btn.getAttribute('data-rm-idx'));
+            draftJob[arrName].splice(idx, 1);
+            renderModalLineItems();
+            updateModalLiveProfit();
+          });
+        });
+
+        updateModalLiveProfit();
+      }
+
+      function openJobModal(editId = null) {
+        if (editId) {
+          const found = state.jobs.find(j => j.id === editId);
+          if (!found) return;
+          draftJob = JSON.parse(JSON.stringify(found));
+          document.getElementById('jobModalTitle').textContent = 'Edit Job & Costs';
+        } else {
+          draftJob = {
+            id: '',
+            title: '',
+            client: '',
+            clientPhone: '',
+            address: '',
+            status: 'bid',
+            bidPrice: 0,
+            startDate: isoDateOffset(2),
+            dueDate: isoDateOffset(10),
+            depositDate: isoDateOffset(0),
+            depositAmount: 0,
+            depositPaid: false,
+            finalPayDate: isoDateOffset(10),
+            finalPaid: false,
+            materials: [{ id: 'm_' + Date.now(), name: '', est: 0, actual: 0 }],
+            labor: [{ id: 'l_' + Date.now(), role: 'Lead Crew', estHrs: 0, estRate: 65, actHrs: 0, actRate: 65 }],
+            subcontractors: [],
+            otherCosts: [],
+            changeOrders: []
+          };
+          document.getElementById('jobModalTitle').textContent = 'New Contractor Job';
+        }
+
+        document.getElementById('jobId').value = draftJob.id;
+        document.getElementById('jobTitle').value = draftJob.title;
+        document.getElementById('jobClient').value = draftJob.client;
+        document.getElementById('jobBidPrice').value = draftJob.bidPrice || '';
+        document.getElementById('jobStatus').value = draftJob.status;
+        document.getElementById('jobClientPhone').value = draftJob.clientPhone || '';
+        document.getElementById('jobAddress').value = draftJob.address || '';
+        document.getElementById('jobStartDate').value = draftJob.startDate || '';
+        document.getElementById('jobDueDate').value = draftJob.dueDate || '';
+        document.getElementById('jobDepositDate').value = draftJob.depositDate || '';
+        document.getElementById('jobFinalPayDate').value = draftJob.finalPayDate || '';
+        document.getElementById('jobDepositAmount').value = draftJob.depositAmount || '';
+        document.getElementById('jobDepositPaid').checked = Boolean(draftJob.depositPaid);
+        document.getElementById('jobFinalPaid').checked = Boolean(draftJob.finalPaid);
+
+        renderModalLineItems();
+        document.getElementById('jobModal').classList.remove('hidden');
+        document.getElementById('jobTitle').focus();
+      }
+
+      function closeJobModal() {
+        document.getElementById('jobModal').classList.add('hidden');
+        draftJob = null;
+      }
+
+      function saveJobFromModal() {
+        if (!draftJob) return;
+        const title = document.getElementById('jobTitle').value.trim();
+        const client = document.getElementById('jobClient').value.trim();
+        const bidPrice = parseFloat(document.getElementById('jobBidPrice').value) || 0;
+        if (!title || !client) {
+          showToast('Please enter a Job Title and Client Name.', 'error');
+          return;
+        }
+
+        draftJob.title = title;
+        draftJob.client = client;
+        draftJob.bidPrice = bidPrice;
+        draftJob.status = document.getElementById('jobStatus').value;
+        draftJob.clientPhone = document.getElementById('jobClientPhone').value.trim();
+        draftJob.address = document.getElementById('jobAddress').value.trim();
+        draftJob.startDate = document.getElementById('jobStartDate').value;
+        draftJob.dueDate = document.getElementById('jobDueDate').value;
+        draftJob.depositDate = document.getElementById('jobDepositDate').value;
+        draftJob.finalPayDate = document.getElementById('jobFinalPayDate').value;
+        draftJob.depositAmount = parseFloat(document.getElementById('jobDepositAmount').value) || 0;
+        draftJob.depositPaid = document.getElementById('jobDepositPaid').checked;
+        draftJob.finalPaid = document.getElementById('jobFinalPaid').checked;
+
+        // Clean empty rows
+        draftJob.materials = draftJob.materials.filter(x => x.name.trim() || x.est > 0 || x.actual > 0);
+        draftJob.labor = draftJob.labor.filter(x => x.role.trim() || x.estHrs > 0 || x.actHrs > 0);
+        draftJob.subcontractors = draftJob.subcontractors.filter(x => x.name.trim() || x.est > 0 || x.actual > 0);
+        draftJob.otherCosts = draftJob.otherCosts.filter(x => x.name.trim() || x.est > 0 || x.actual > 0);
+        draftJob.changeOrders = draftJob.changeOrders.filter(x => x.name.trim() || x.price > 0 || x.cost > 0);
+
+        if (draftJob.id) {
+          const idx = state.jobs.findIndex(j => j.id === draftJob.id);
+          if (idx !== -1) state.jobs[idx] = draftJob;
+          showToast('Job updated');
+        } else {
+          draftJob.id = 'job_' + Date.now();
+          state.jobs.unshift(draftJob);
+          showToast('New job created');
+        }
+        saveState();
+        closeJobModal();
+        renderAll();
+      }
+
+      // =========================================================================
+      // OFFLINE & SERVICE WORKER
+      // =========================================================================
+      function updateOnlineStatus(notify = false) {
+        const badge = document.getElementById('offlineBadge');
+        const offline = !navigator.onLine;
+        if (badge) badge.classList.toggle('hidden', !offline);
+        if (notify) showToast(offline ? 'Offline mode — changes save locally' : 'Back online', offline ? 'info' : 'success');
+      }
+
+      function registerServiceWorker() {
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+      }
+
+      // =========================================================================
+      // EVENT BINDINGS
+      // =========================================================================
+      function bindEvents() {
+        // Month navigation
+        document.getElementById('prevMonthBtn').addEventListener('click', () => {
+          activeMonth--;
+          if (activeMonth < 0) { activeMonth = 11; activeYear--; }
+          renderAll();
+        });
+        document.getElementById('nextMonthBtn').addEventListener('click', () => {
+          activeMonth++;
+          if (activeMonth > 11) { activeMonth = 0; activeYear++; }
+          renderAll();
+        });
+        document.getElementById('currentMonthLabel').addEventListener('click', () => {
+          const now = new Date();
+          activeYear = now.getFullYear();
+          activeMonth = now.getMonth();
+          renderAll();
+        });
+
+        // Tabs (Desktop + Mobile)
+        ['Jobs', 'Calendar', 'Breakdown'].forEach(name => {
+          const key = name.toLowerCase();
+          document.getElementById(`tabBtn${name}`).addEventListener('click', () => switchMainTab(key));
+          document.getElementById(`mobTab${name}`).addEventListener('click', () => switchMainTab(key));
+        });
+
+        // Status filter & Search
+        document.querySelectorAll('#statusFilterGroup button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            statusFilter = btn.getAttribute('data-status-filter');
+            renderJobsTab();
+          });
+        });
+        document.getElementById('jobSearchInput').addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderJobsTab();
+        });
+
+        // Breakdown Actual / Estimated toggle
+        document.querySelectorAll('#breakdownCostModeGroup [data-cmode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            breakdownCostMode = btn.getAttribute('data-cmode');
+            renderBreakdownTab();
+          });
+        });
+
+        // New Job Modal
+        document.getElementById('openNewJobBtn').addEventListener('click', () => openJobModal());
+        document.getElementById('openNewJobBtn2').addEventListener('click', () => openJobModal());
+        document.getElementById('closeJobModalBtn').addEventListener('click', closeJobModal);
+        document.getElementById('cancelJobModalBtn').addEventListener('click', closeJobModal);
+        document.getElementById('saveJobBtn').addEventListener('click', saveJobFromModal);
+        document.getElementById('jobBidPrice').addEventListener('input', updateModalLiveProfit);
+        document.getElementById('jobStatus').addEventListener('change', updateModalLiveProfit);
+
+        document.getElementById('addMaterialRowBtn').addEventListener('click', () => {
+          draftJob.materials.push({ id: 'm_' + Date.now(), name: '', est: 0, actual: 0 });
+          renderModalLineItems();
+        });
+        document.getElementById('addLaborRowBtn').addEventListener('click', () => {
+          draftJob.labor.push({ id: 'l_' + Date.now(), role: '', estHrs: 0, estRate: 65, actHrs: 0, actRate: 65 });
+          renderModalLineItems();
+        });
+        document.getElementById('addSubRowBtn').addEventListener('click', () => {
+          draftJob.subcontractors.push({ id: 's_' + Date.now(), name: '', est: 0, actual: 0 });
+          renderModalLineItems();
+        });
+        document.getElementById('addOtherCostRowBtn').addEventListener('click', () => {
+          draftJob.otherCosts.push({ id: 'o_' + Date.now(), category: 'equipment', name: '', est: 0, actual: 0 });
+          renderModalLineItems();
+        });
+        document.getElementById('addCoRowBtn').addEventListener('click', () => {
+          draftJob.changeOrders.push({ id: 'co_' + Date.now(), name: '', price: 0, cost: 0, approved: true });
+          renderModalLineItems();
+        });
+
+        // Compliance Modal
+        document.getElementById('openComplianceModalBtn').addEventListener('click', () => {
+          document.getElementById('complianceForm').reset();
+          document.getElementById('compExpDate').value = isoDateOffset(30);
+          document.getElementById('complianceModal').classList.remove('hidden');
+          document.getElementById('compSubName').focus();
+        });
+        document.getElementById('closeComplianceModalBtn').addEventListener('click', () => document.getElementById('complianceModal').classList.add('hidden'));
+        document.getElementById('cancelComplianceModalBtn').addEventListener('click', () => document.getElementById('complianceModal').classList.add('hidden'));
+        document.getElementById('complianceForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const subName = document.getElementById('compSubName').value.trim();
+          const expDate = document.getElementById('compExpDate').value;
+          if (!subName || !expDate) return;
+          state.compliance.push({
+            id: 'cmp_' + Date.now(),
+            subName,
+            trade: document.getElementById('compTrade').value.trim() || 'Trade',
+            docType: document.getElementById('compDocType').value,
+            policy: document.getElementById('compPolicy').value.trim(),
+            expDate
+          });
+          saveState();
+          document.getElementById('complianceModal').classList.add('hidden');
+          renderAll();
+          showToast('COI / License reminder saved');
+        });
+
+        // Business Profile Modal
+        document.getElementById('openBizProfileBtn').addEventListener('click', () => {
+          document.getElementById('moreDropdown').classList.add('hidden');
+          const b = state.business || {};
+          document.getElementById('bizName').value = b.name || '';
+          document.getElementById('bizPhone').value = b.phone || '';
+          document.getElementById('bizEmail').value = b.email || '';
+          document.getElementById('bizLicense').value = b.license || '';
+          document.getElementById('bizTerms').value = b.terms || '';
+          document.getElementById('bizProfileModal').classList.remove('hidden');
+        });
+        document.getElementById('closeBizProfileBtn').addEventListener('click', () => document.getElementById('bizProfileModal').classList.add('hidden'));
+        document.getElementById('cancelBizProfileBtn').addEventListener('click', () => document.getElementById('bizProfileModal').classList.add('hidden'));
+        document.getElementById('bizProfileForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.business = {
+            name: document.getElementById('bizName').value.trim(),
+            phone: document.getElementById('bizPhone').value.trim(),
+            email: document.getElementById('bizEmail').value.trim(),
+            license: document.getElementById('bizLicense').value.trim(),
+            terms: document.getElementById('bizTerms').value.trim()
+          };
+          saveState();
+          document.getElementById('bizProfileModal').classList.add('hidden');
+          showToast('Business profile saved for quotes');
+        });
+
+        // Print Modal
+        document.getElementById('headerPrintBtn').addEventListener('click', () => openPrintPreview('portfolio'));
+        document.getElementById('triggerPrintBtn').addEventListener('click', () => window.print());
+        document.getElementById('closePrintModalBtn').addEventListener('click', () => document.getElementById('printModal').classList.add('hidden'));
+        document.querySelectorAll('#printModeToggle [data-pmode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openPrintPreview('job', activePrintContext.jobId, btn.getAttribute('data-pmode'));
+          });
+        });
+
+        // Theme & Accent
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          const isDark = !document.documentElement.classList.contains('dark');
+          applyThemeUI(isDark);
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        });
+
+        document.querySelectorAll('#accentThemeGroup [data-accent-pick]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            applyAccentTheme(btn.getAttribute('data-accent-pick'), true);
+            saveState();
+            showToast(`Theme: ${btn.getAttribute('title')}`);
+          });
+        });
+
+        // Overflow Menu
+        const moreBtn = document.getElementById('moreMenuBtn');
+        const moreDrop = document.getElementById('moreDropdown');
+        moreBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          moreDrop.classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => moreDrop.classList.add('hidden'));
+        ['currencyMenuRow', 'marginAlertMenuRow', 'accentThemeMenuRow'].forEach(id => {
+          document.getElementById(id).addEventListener('click', (e) => e.stopPropagation());
+        });
+
+        document.getElementById('currencySelect').addEventListener('change', (e) => {
+          state.currency = CURRENCIES[e.target.value] ? e.target.value : 'USD';
+          saveState();
+          renderAll();
+          showToast(`Currency: ${state.currency}`, 'info');
+        });
+
+        document.getElementById('minMarginInput').addEventListener('change', (e) => {
+          state.minMarginPct = Math.max(1, Math.min(80, Number(e.target.value) || 20));
+          saveState();
+          renderAll();
+          showToast(`Margin warning set to < ${state.minMarginPct}%`, 'info');
+        });
+
+        // Export JSON
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          moreDrop.classList.add('hidden');
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `bidcheck-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          markBackupCompleted();
+          showToast('JSON backup exported');
+        });
+
+        // Export CSV (Excel)
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+          moreDrop.classList.add('hidden');
+          const csvEsc = v => {
+            const s = String(v === null || v === undefined ? '' : v);
+            return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+          };
+          const rows = [[
+            'Job Title', 'Client', 'Status', 'Start Date', 'Due Date', 'Base Bid', 'Change Orders', 'Total Revenue',
+            'Est Cost', 'Actual Cost', 'Materials', 'Labor', 'Subcontractors', 'Equipment', 'Permits', 'Net Profit', 'Margin %'
+          ]];
+          (state.jobs || []).forEach(j => {
+            const m = calcJobMetrics(j);
+            const c = m.hasActuals ? m.catsAct : m.catsEst;
+            rows.push([
+              j.title, j.client, j.status, j.startDate || '', j.dueDate || '',
+              m.baseBid.toFixed(2), m.coRevenue.toFixed(2), m.totalRevenue.toFixed(2),
+              m.estCost.toFixed(2), m.effectiveCost.toFixed(2),
+              c.materials.toFixed(2), c.labor.toFixed(2), c.subcontractors.toFixed(2), c.equipment.toFixed(2), c.permits.toFixed(2),
+              m.netProfit.toFixed(2), m.marginPct.toFixed(1) + '%'
+            ]);
+          });
+          const csvStr = '\uFEFF' + rows.map(r => r.map(csvEsc).join(',')).join('\r\n');
+          const blob = new Blob([csvStr], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `bidcheck-jobs-${new Date().toISOString().slice(0, 10)}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('CSV exported for Excel / Sheets');
+        });
+
+        // Import JSON
+        const impInput = document.getElementById('importJsonInput');
+        document.getElementById('importJsonBtn').addEventListener('click', () => {
+          moreDrop.classList.add('hidden');
+          impInput.value = '';
+          impInput.click();
+        });
+        impInput.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || ''));
+              if (!parsed || !Array.isArray(parsed.jobs)) throw new Error('Invalid');
+              state = { ...getSampleState(), ...parsed };
+              saveState();
+              renderAll();
+              showToast('Backup restored successfully');
+            } catch (_) {
+              showToast('Invalid BidCheck JSON backup', 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        // Sample Data & Clear All
+        document.getElementById('loadSampleBtn').addEventListener('click', () => {
+          moreDrop.classList.add('hidden');
+          openConfirm('Load Sample Jobs?', 'Replaces current jobs and reminders with sample contractor data.', () => {
+            state = getSampleState();
+            saveState();
+            renderAll();
+            showToast('Sample contractor jobs loaded');
+          }, false);
+        });
+
+        document.getElementById('clearAllBtn').addEventListener('click', () => {
+          moreDrop.classList.add('hidden');
+          openConfirm('Clear All Data?', 'Removes all jobs and compliance reminders from this device.', () => {
+            state.jobs = [];
+            state.compliance = [];
+            saveState();
+            renderAll();
+            showToast('All data cleared', 'info');
+          }, true);
+        });
+
+        // Confirm Modal
+        document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+        document.getElementById('confirmOkBtn').addEventListener('click', () => {
+          if (typeof confirmCallback === 'function') confirmCallback();
+          closeConfirm();
+        });
+
+        // Welcome Modal
+        const dismissWelcome = () => {
+          document.getElementById('welcomeModal').classList.add('hidden');
+          try { localStorage.setItem(WELCOME_KEY, '1'); } catch (_) {}
+        };
+        document.getElementById('openWelcomeBtn').addEventListener('click', () => {
+          moreDrop.classList.add('hidden');
+          document.getElementById('welcomeModal').classList.remove('hidden');
+        });
+        document.getElementById('closeWelcomeBtn').addEventListener('click', dismissWelcome);
+        document.getElementById('welcomeExploreBtn').addEventListener('click', dismissWelcome);
+        document.getElementById('welcomeFreshBtn').addEventListener('click', () => {
+          state.jobs = [];
+          state.compliance = [];
+          saveState();
+          dismissWelcome();
+          renderAll();
+          showToast('Started fresh — click + New Job!', 'info');
+        });
+
+        window.addEventListener('online', () => updateOnlineStatus(true));
+        window.addEventListener('offline', () => updateOnlineStatus(true));
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeJobModal();
+            closeConfirm();
+            document.getElementById('complianceModal').classList.add('hidden');
+            document.getElementById('bizProfileModal').classList.add('hidden');
+            document.getElementById('printModal').classList.add('hidden');
+            document.getElementById('welcomeModal').classList.add('hidden');
+            moreDrop.classList.add('hidden');
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        bindEvents();
+        renderAll();
+        updateOnlineStatus(false);
+        registerServiceWorker();
+        try {
+          if (!localStorage.getItem(WELCOME_KEY)) {
+            document.getElementById('welcomeModal').classList.remove('hidden');
+          }
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
