@@ -521,11 +521,6 @@
             <span class="hidden sm:inline">Print / PDF</span>
           </button>
 
-          <!-- Bilingual EN / ES Toggle -->
-          <button id="langToggleBtn" type="button" aria-label="Switch Language (English / Español)" title="Switch Language (EN / ES)" class="h-9 px-2.5 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-extrabold tracking-wide transition">
-            EN
-          </button>
-
           <!-- Theme Toggle -->
           <button id="themeToggleBtn" type="button" aria-label="Toggle Light/Dark Mode" title="Switch to Light Mode" class="h-9 w-9 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
             <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1274,6 +1269,10 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <div id="pdfLangToggle" class="inline-flex p-0.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800" title="PDF Printout Language">
+            <button type="button" data-pdflang="en" class="px-2 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white transition">EN</button>
+            <button type="button" data-pdflang="es" class="px-2 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">ES</button>
+          </div>
           <button id="openSigPadBtn" type="button" class="hidden px-3 py-1.5 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
             <span id="openSigPadBtnText">Sign on Screen</span>
@@ -1673,20 +1672,29 @@
       };
 
       function getLang() {
-        return state && state.lang === 'es' ? 'es' : 'en';
+        return 'en';
+      }
+
+      function getPdfLang() {
+        return state && state.pdfLang === 'es' ? 'es' : 'en';
       }
 
       function t(key) {
-        const lang = getLang();
+        return (I18N.en && I18N.en[key]) || key;
+      }
+
+      function tp(key) {
+        const lang = getPdfLang();
         return (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || key;
       }
 
       function getMonthName(mIdx) {
-        return (MONTH_NAMES_BY_LANG[getLang()] || MONTH_NAMES_BY_LANG.en)[mIdx] || '';
+        return MONTH_NAMES_BY_LANG.en[mIdx] || '';
       }
 
-      function getShortMonth(mIdx) {
-        return (SHORT_MONTHS_BY_LANG[getLang()] || SHORT_MONTHS_BY_LANG.en)[mIdx] || '';
+      function getShortMonth(mIdx, forPdf = false) {
+        const lang = forPdf ? getPdfLang() : 'en';
+        return (SHORT_MONTHS_BY_LANG[lang] || SHORT_MONTHS_BY_LANG.en)[mIdx] || '';
       }
 
       const CURRENCIES = {
@@ -1717,16 +1725,16 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
-      function formatDisplayDate(iso) {
+      function formatDisplayDate(iso, forPdf = false) {
         if (!iso) return '—';
         const parts = iso.split('-').map(Number);
         if (parts.length !== 3 || parts.some(isNaN)) return iso;
-        return `${getShortMonth(parts[1] - 1)} ${parts[2]}, ${parts[0]}`;
+        return `${getShortMonth(parts[1] - 1, forPdf)} ${parts[2]}, ${parts[0]}`;
       }
 
       function getSampleState() {
         return {
-          lang: 'en',
+          pdfLang: 'en',
           currency: 'USD',
           accentTheme: 'indigo',
           minMarginPct: 20,
@@ -2252,7 +2260,7 @@
                 templates: Array.isArray(parsed.templates) ? parsed.templates : sample.templates,
                 jobs: parsed.jobs.map(normalizeJob),
                 compliance: Array.isArray(parsed.compliance) ? parsed.compliance : [],
-                lang: (parsed.lang === 'es' || savedLang === 'es') ? 'es' : 'en',
+                pdfLang: (parsed.pdfLang === 'es' || savedLang === 'es') ? 'es' : 'en',
                 currency: CURRENCIES[parsed.currency] ? parsed.currency : 'USD',
                 minMarginPct: Number(parsed.minMarginPct) > 0 ? Number(parsed.minMarginPct) : 20,
                 mileageRate: parsed.mileageRate !== undefined ? (Number(parsed.mileageRate) || 0) : 0.70,
@@ -2287,7 +2295,7 @@
           ? `<img src="${sigDataUrl}" alt="Signature" class="bc-sig-img" />`
           : '';
         const dateNote = (sigDataUrl && signedDateStr)
-          ? ` <span style="color:#059669;font-weight:700;">(${escapeHtml(t('pdfSignedOn'))} ${escapeHtml(signedDateStr)})</span>`
+          ? ` <span style="color:#059669;font-weight:700;">(${escapeHtml(tp('pdfSignedOn'))} ${escapeHtml(signedDateStr)})</span>`
           : '';
         return `<div><div class="bc-sig-line">${imgTag}</div><div>${captionText}${dateNote}</div></div>`;
       }
@@ -2299,34 +2307,34 @@
 
         const scopeRows = [];
         if ((job.materials || []).length) {
-          scopeRows.push(`<tr><td><strong>${escapeHtml(t('catMaterials'))}</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.materials.map(x => escapeHtml(x.name)).join(' · ')}</div></td><td class="num">${escapeHtml(t('pdfIncluded'))}</td></tr>`);
+          scopeRows.push(`<tr><td><strong>${escapeHtml(tp('catMaterials'))}</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.materials.map(x => escapeHtml(x.name)).join(' · ')}</div></td><td class="num">${escapeHtml(tp('pdfIncluded'))}</td></tr>`);
         }
         if ((job.labor || []).length) {
-          scopeRows.push(`<tr><td><strong>${escapeHtml(t('catLabor'))}</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.labor.map(x => escapeHtml(x.role)).join(' · ')}</div></td><td class="num">${escapeHtml(t('pdfIncluded'))}</td></tr>`);
+          scopeRows.push(`<tr><td><strong>${escapeHtml(tp('catLabor'))}</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.labor.map(x => escapeHtml(x.role)).join(' · ')}</div></td><td class="num">${escapeHtml(tp('pdfIncluded'))}</td></tr>`);
         }
         if ((job.subcontractors || []).length) {
-          scopeRows.push(`<tr><td><strong>${escapeHtml(t('catSubcontractors'))}</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.subcontractors.map(x => escapeHtml(x.name)).join(' · ')}</div></td><td class="num">${escapeHtml(t('pdfIncluded'))}</td></tr>`);
+          scopeRows.push(`<tr><td><strong>${escapeHtml(tp('catSubcontractors'))}</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.subcontractors.map(x => escapeHtml(x.name)).join(' · ')}</div></td><td class="num">${escapeHtml(tp('pdfIncluded'))}</td></tr>`);
         }
         if ((job.otherCosts || []).length) {
-          scopeRows.push(`<tr><td><strong>${escapeHtml(t('catEquipment'))} &amp; ${escapeHtml(t('catPermits'))}</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.otherCosts.map(x => escapeHtml(x.name)).join(' · ')}</div></td><td class="num">${escapeHtml(t('pdfIncluded'))}</td></tr>`);
+          scopeRows.push(`<tr><td><strong>${escapeHtml(tp('catEquipment'))} &amp; ${escapeHtml(tp('catPermits'))}</strong><div style="color:#64748b;font-size:10px;margin-top:2px;">${job.otherCosts.map(x => escapeHtml(x.name)).join(' · ')}</div></td><td class="num">${escapeHtml(tp('pdfIncluded'))}</td></tr>`);
         }
-        scopeRows.push(`<tr><td><strong>${escapeHtml(t('pdfBaseContract'))}</strong></td><td class="num"><strong>${formatCurrency(m.baseBid)}</strong></td></tr>`);
+        scopeRows.push(`<tr><td><strong>${escapeHtml(tp('pdfBaseContract'))}</strong></td><td class="num"><strong>${formatCurrency(m.baseBid)}</strong></td></tr>`);
 
         approvedCOs.forEach((co, i) => {
-          scopeRows.push(`<tr><td><strong>${escapeHtml(t('changeOrderTab'))} #${i + 1}:</strong> ${escapeHtml(co.name)}</td><td class="num"><strong>+${formatCurrency(co.price)}</strong></td></tr>`);
+          scopeRows.push(`<tr><td><strong>${escapeHtml(tp('changeOrderTab'))} #${i + 1}:</strong> ${escapeHtml(co.name)}</td><td class="num"><strong>+${formatCurrency(co.price)}</strong></td></tr>`);
         });
 
         const drawsHtml = (job.draws || []).length ? `
           <div style="margin-bottom:12px;">
-            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#475569;margin-bottom:5px;">${escapeHtml(t('pdfDrawSched'))}</div>
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#475569;margin-bottom:5px;">${escapeHtml(tp('pdfDrawSched'))}</div>
             <div class="bc-table-wrap"><table class="bc-table" style="margin-bottom:0;">
-              <thead><tr><th>${escapeHtml(t('pdfMilestone'))}</th><th>${escapeHtml(t('pdfDueDate'))}</th><th>${escapeHtml(t('pdfStatus'))}</th><th class="num">${escapeHtml(t('pdfAmount'))}</th></tr></thead>
+              <thead><tr><th>${escapeHtml(tp('pdfMilestone'))}</th><th>${escapeHtml(tp('pdfDueDate'))}</th><th>${escapeHtml(tp('pdfStatus'))}</th><th class="num">${escapeHtml(tp('pdfAmount'))}</th></tr></thead>
               <tbody>
                 ${job.draws.map(d => `
                   <tr>
                     <td><strong>${escapeHtml(d.label || 'Draw')}</strong></td>
-                    <td>${formatDisplayDate(d.dueDate)}</td>
-                    <td style="font-weight:700;color:${d.paid ? '#059669' : '#b45309'};">${d.paid ? escapeHtml(t('pdfPaid')) : escapeHtml(t('pdfDue'))}</td>
+                    <td>${formatDisplayDate(d.dueDate, true)}</td>
+                    <td style="font-weight:700;color:${d.paid ? '#059669' : '#b45309'};">${d.paid ? escapeHtml(tp('pdfPaid')) : escapeHtml(tp('pdfDue'))}</td>
                     <td class="num"><strong>${formatCurrency(d.amount)}</strong></td>
                   </tr>
                 `).join('')}
@@ -2343,50 +2351,50 @@
                 <p>${escapeHtml([biz.phone, biz.email, biz.license].filter(Boolean).join(' · '))}</p>
               </div>
               <div style="text-align:right;">
-                <div style="font-size:15px;font-weight:800;color:${isInvoice ? '#059669' : '#4f46e5'};">${escapeHtml(isInvoice ? t('pdfInvoiceTitle') : t('pdfQuoteTitle'))}</div>
+                <div style="font-size:15px;font-weight:800;color:${isInvoice ? '#059669' : '#4f46e5'};">${escapeHtml(isInvoice ? tp('pdfInvoiceTitle') : tp('pdfQuoteTitle'))}</div>
                 <p>${new Date().toLocaleDateString()} · Ref #${escapeHtml(job.id.toUpperCase())}</p>
               </div>
             </div>
 
             <div class="bc-meta-grid">
               <div class="bc-meta-box">
-                <h4>${escapeHtml(isInvoice ? t('pdfBillTo') : t('pdfPreparedFor'))}</h4>
+                <h4>${escapeHtml(isInvoice ? tp('pdfBillTo') : tp('pdfPreparedFor'))}</h4>
                 <div><strong>${escapeHtml(job.client)}</strong></div>
                 ${job.clientPhone ? `<div>${escapeHtml(job.clientPhone)}</div>` : ''}
                 ${job.address ? `<div style="color:#475569;margin-top:3px;">${escapeHtml(job.address)}</div>` : ''}
               </div>
               <div class="bc-meta-box">
-                <h4>${escapeHtml(t('pdfProjectDetails'))}</h4>
-                <div><strong>${escapeHtml(t('pdfProject'))}:</strong> ${escapeHtml(job.title)}</div>
-                <div><strong>${escapeHtml(t('pdfSchedule'))}:</strong> ${formatDisplayDate(job.startDate)} &rarr; ${formatDisplayDate(job.dueDate)}</div>
-                <div><strong>${escapeHtml(t('pdfStatus'))}:</strong> ${escapeHtml(job.status.replace('_', ' ').toUpperCase())}</div>
+                <h4>${escapeHtml(tp('pdfProjectDetails'))}</h4>
+                <div><strong>${escapeHtml(tp('pdfProject'))}:</strong> ${escapeHtml(job.title)}</div>
+                <div><strong>${escapeHtml(tp('pdfSchedule'))}:</strong> ${formatDisplayDate(job.startDate, true)} &rarr; ${formatDisplayDate(job.dueDate, true)}</div>
+                <div><strong>${escapeHtml(tp('pdfStatus'))}:</strong> ${escapeHtml(job.status.replace('_', ' ').toUpperCase())}</div>
               </div>
             </div>
 
             <div class="bc-table-wrap"><table class="bc-table">
-              <thead><tr><th>${escapeHtml(t('pdfScopeHeader'))}</th><th class="num">${escapeHtml(t('pdfAmount'))}</th></tr></thead>
+              <thead><tr><th>${escapeHtml(tp('pdfScopeHeader'))}</th><th class="num">${escapeHtml(tp('pdfAmount'))}</th></tr></thead>
               <tbody>${scopeRows.join('')}</tbody>
             </table></div>
 
             ${drawsHtml}
 
             <div class="bc-totals">
-              <div class="bc-totals-row"><span>${escapeHtml(t('pdfBaseBid'))}</span><strong>${formatCurrency(m.baseBid)}</strong></div>
-              ${m.coRevenue > 0 ? `<div class="bc-totals-row"><span>${escapeHtml(t('pdfApprovedCos'))}</span><strong>+${formatCurrency(m.coRevenue)}</strong></div>` : ''}
-              ${m.salesTax > 0 ? `<div class="bc-totals-row"><span>${escapeHtml(t('pdfSalesTax'))} (${job.taxPct}% ${job.taxMode === 'materials' ? 'Mat.' : ''})</span><strong>+${formatCurrency(m.salesTax)}</strong></div>` : ''}
-              <div class="bc-totals-row grand"><span>${escapeHtml(t('pdfTotalContract'))}</span><span>${formatCurrency(m.grandClientTotal)}</span></div>
-              ${m.paidDrawsTotal > 0 ? `<div class="bc-totals-row" style="color:#059669;"><span>${escapeHtml(t('pdfPaymentsRec'))}</span><strong>-${formatCurrency(m.paidDrawsTotal)}</strong></div>` : ''}
-              <div class="bc-totals-row" style="color:${m.balanceDue > 0.01 ? '#0f172a' : '#059669'};font-weight:800;font-size:13px;"><span>${escapeHtml(t('pdfBalanceDue'))}</span><span>${formatCurrency(m.balanceDue)}</span></div>
+              <div class="bc-totals-row"><span>${escapeHtml(tp('pdfBaseBid'))}</span><strong>${formatCurrency(m.baseBid)}</strong></div>
+              ${m.coRevenue > 0 ? `<div class="bc-totals-row"><span>${escapeHtml(tp('pdfApprovedCos'))}</span><strong>+${formatCurrency(m.coRevenue)}</strong></div>` : ''}
+              ${m.salesTax > 0 ? `<div class="bc-totals-row"><span>${escapeHtml(tp('pdfSalesTax'))} (${job.taxPct}% ${job.taxMode === 'materials' ? 'Mat.' : ''})</span><strong>+${formatCurrency(m.salesTax)}</strong></div>` : ''}
+              <div class="bc-totals-row grand"><span>${escapeHtml(tp('pdfTotalContract'))}</span><span>${formatCurrency(m.grandClientTotal)}</span></div>
+              ${m.paidDrawsTotal > 0 ? `<div class="bc-totals-row" style="color:#059669;"><span>${escapeHtml(tp('pdfPaymentsRec'))}</span><strong>-${formatCurrency(m.paidDrawsTotal)}</strong></div>` : ''}
+              <div class="bc-totals-row" style="color:${m.balanceDue > 0.01 ? '#0f172a' : '#059669'};font-weight:800;font-size:13px;"><span>${escapeHtml(tp('pdfBalanceDue'))}</span><span>${formatCurrency(m.balanceDue)}</span></div>
             </div>
 
             <div style="font-size:10.5px;color:#475569;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;background:#f8fafc;">
-              <strong style="color:#0f172a;">${escapeHtml(t('pdfTerms'))}:</strong> ${escapeHtml(biz.terms || 'Payment due per draw schedule.')}
+              <strong style="color:#0f172a;">${escapeHtml(tp('pdfTerms'))}:</strong> ${escapeHtml(biz.terms || 'Payment due per draw schedule.')}
             </div>
 
             ${!isInvoice ? `
               <div class="bc-sig-grid">
-                ${renderSigLineHtml(job.clientSignature, job.clientSignedAt, `${escapeHtml(t('pdfClientSig'))} (${escapeHtml(job.client)})`)}
-                ${renderSigLineHtml(biz.signature, biz.signedAt, `${escapeHtml(t('pdfContractorSig'))} (${escapeHtml(biz.name || 'Contractor')})`)}
+                ${renderSigLineHtml(job.clientSignature, job.clientSignedAt, `${escapeHtml(tp('pdfClientSig'))} (${escapeHtml(job.client)})`)}
+                ${renderSigLineHtml(biz.signature, biz.signedAt, `${escapeHtml(tp('pdfContractorSig'))} (${escapeHtml(biz.name || 'Contractor')})`)}
               </div>
             ` : ''}
           </div>
@@ -2409,38 +2417,38 @@
                 <p>${escapeHtml([biz.phone, biz.email, biz.license].filter(Boolean).join(' · '))}</p>
               </div>
               <div style="text-align:right;">
-                <div style="font-size:15px;font-weight:800;color:#b45309;">${escapeHtml(t('pdfCoTitle'))}</div>
+                <div style="font-size:15px;font-weight:800;color:#b45309;">${escapeHtml(tp('pdfCoTitle'))}</div>
                 <p>${new Date().toLocaleDateString()} · Ref #${escapeHtml(job.id.toUpperCase())}</p>
               </div>
             </div>
             <div class="bc-meta-grid">
               <div class="bc-meta-box">
-                <h4>${escapeHtml(t('pdfPreparedFor'))}</h4>
+                <h4>${escapeHtml(tp('pdfPreparedFor'))}</h4>
                 <div><strong>${escapeHtml(job.client)}</strong></div>
                 ${job.address ? `<div style="color:#475569;margin-top:3px;">${escapeHtml(job.address)}</div>` : ''}
               </div>
               <div class="bc-meta-box">
-                <h4>${escapeHtml(t('pdfProjectDetails'))}</h4>
-                <div><strong>${escapeHtml(t('pdfProject'))}:</strong> ${escapeHtml(job.title)}</div>
-                <div><strong>${escapeHtml(t('pdfOriginalBid'))}:</strong> ${formatCurrency(m.baseBid)}</div>
-                <div><strong>${escapeHtml(t('pdfNewTotal'))}:</strong> <strong>${formatCurrency(m.totalRevenue)}</strong></div>
+                <h4>${escapeHtml(tp('pdfProjectDetails'))}</h4>
+                <div><strong>${escapeHtml(tp('pdfProject'))}:</strong> ${escapeHtml(job.title)}</div>
+                <div><strong>${escapeHtml(tp('pdfOriginalBid'))}:</strong> ${formatCurrency(m.baseBid)}</div>
+                <div><strong>${escapeHtml(tp('pdfNewTotal'))}:</strong> <strong>${formatCurrency(m.totalRevenue)}</strong></div>
               </div>
             </div>
             <div class="bc-table-wrap"><table class="bc-table">
-              <thead><tr><th style="width:70px;">#</th><th>${escapeHtml(t('pdfScopeHeader'))}</th><th class="num">${escapeHtml(t('pdfAmount'))}</th></tr></thead>
+              <thead><tr><th style="width:70px;">#</th><th>${escapeHtml(tp('pdfScopeHeader'))}</th><th class="num">${escapeHtml(tp('pdfAmount'))}</th></tr></thead>
               <tbody>${rows}</tbody>
             </table></div>
             <div class="bc-totals">
-              <div class="bc-totals-row"><span>${escapeHtml(t('pdfOriginalBid'))}</span><strong>${formatCurrency(m.baseBid)}</strong></div>
-              <div class="bc-totals-row"><span>${escapeHtml(t('pdfTotalCos'))}</span><strong>+${formatCurrency(m.coRevenue)}</strong></div>
-              <div class="bc-totals-row grand"><span>${escapeHtml(t('pdfNewTotal'))}</span><span>${formatCurrency(m.totalRevenue)}</span></div>
+              <div class="bc-totals-row"><span>${escapeHtml(tp('pdfOriginalBid'))}</span><strong>${formatCurrency(m.baseBid)}</strong></div>
+              <div class="bc-totals-row"><span>${escapeHtml(tp('pdfTotalCos'))}</span><strong>+${formatCurrency(m.coRevenue)}</strong></div>
+              <div class="bc-totals-row grand"><span>${escapeHtml(tp('pdfNewTotal'))}</span><span>${formatCurrency(m.totalRevenue)}</span></div>
             </div>
             <div style="font-size:10.5px;color:#475569;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;background:#f8fafc;">
-              ${escapeHtml(t('pdfCoLegal'))}
+              ${escapeHtml(tp('pdfCoLegal'))}
             </div>
             <div class="bc-sig-grid">
-              ${renderSigLineHtml(job.coSignature || job.clientSignature, job.coSignedAt || job.clientSignedAt, escapeHtml(t('pdfCoAuthSig')))}
-              ${renderSigLineHtml(biz.signature, biz.signedAt, escapeHtml(t('pdfContractorSig')))}
+              ${renderSigLineHtml(job.coSignature || job.clientSignature, job.coSignedAt || job.clientSignedAt, escapeHtml(tp('pdfCoAuthSig')))}
+              ${renderSigLineHtml(biz.signature, biz.signedAt, escapeHtml(tp('pdfContractorSig')))}
             </div>
           </div>
         `;
@@ -2567,6 +2575,12 @@
           html = buildPortfolioSummaryHtml();
         }
 
+        document.querySelectorAll('#pdfLangToggle [data-pdflang]').forEach(btn => {
+          const act = btn.getAttribute('data-pdflang') === getPdfLang();
+          btn.className = act
+            ? 'px-2 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white transition'
+            : 'px-2 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition';
+        });
         const sigBtn = document.getElementById('openSigPadBtn');
         const sigBtnTxt = document.getElementById('openSigPadBtnText');
         if (sigBtn) {
@@ -2892,7 +2906,6 @@
         if (state.accentTheme && VALID_ACCENTS.includes(state.accentTheme)) {
           applyAccentTheme(state.accentTheme, false);
         }
-        applyLanguageUI();
         updateBackupReminderUI();
         renderHeaderAlerts();
         renderJobsTab();
@@ -4208,16 +4221,15 @@
           btn.addEventListener('click', () => openPrintPreview('job', activePrintContext.jobId, btn.getAttribute('data-pmode')));
         });
 
-        // Bilingual EN / ES Toggle
-        document.getElementById('langToggleBtn').addEventListener('click', () => {
-          state.lang = getLang() === 'es' ? 'en' : 'es';
-          try { localStorage.setItem(LANG_KEY, state.lang); } catch (_) {}
-          saveState();
-          renderAll();
-          if (!document.getElementById('printModal').classList.contains('hidden')) {
+        // Printout EN / ES Toggle (PDFs only)
+        document.querySelectorAll('#pdfLangToggle [data-pdflang]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.pdfLang = btn.getAttribute('data-pdflang') === 'es' ? 'es' : 'en';
+            try { localStorage.setItem(LANG_KEY, state.pdfLang); } catch (_) {}
+            saveState();
             openPrintPreview(activePrintContext.type, activePrintContext.jobId, activePrintContext.mode);
-          }
-          showToast(state.lang === 'es' ? 'Idioma: Español' : 'Language: English', 'info');
+            showToast(state.pdfLang === 'es' ? 'PDF Language: Español' : 'PDF Language: English', 'info');
+          });
         });
 
         // Touch Signature Pad
