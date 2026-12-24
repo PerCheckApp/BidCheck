@@ -1,7 +1,7 @@
 {
   "name": "BidCheck \u2014 Contractor Job Costing & Bid Profit",
   "short_name": "BidCheck",
-  "description": "Offline, no-subscription contractor job costing, bid profit, calendar, and printable quote PWA.",
+  "description": "Offline, no-subscription contractor job costing, reverse bid calculator, draw schedules, punch lists, 1099 tracker, and printable quotes/invoices PWA.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
