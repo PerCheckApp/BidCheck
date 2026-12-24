@@ -301,11 +301,61 @@
       color: #0f172a;
     }
 
+    .bc-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 12px;
+    }
+
     .bc-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 12px;
+      margin-bottom: 0;
       font-size: 11px;
+    }
+
+    @media screen and (max-width: 640px) {
+      .bc-sheet {
+        padding: 14px 12px;
+      }
+      .bc-head {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .bc-head > div:last-child {
+        text-align: left !important;
+      }
+      .bc-head h2 {
+        font-size: 17px;
+      }
+      .bc-meta-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .bc-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .bc-kpi strong {
+        font-size: 13px;
+        word-break: break-word;
+      }
+      .bc-totals {
+        width: 100%;
+        margin-left: 0;
+      }
+      .bc-sig-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .bc-table {
+        font-size: 10.5px;
+      }
+      .bc-table th,
+      .bc-table td {
+        padding: 5px 4px;
+      }
     }
 
     .bc-table th {
@@ -423,7 +473,6 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <h1 class="text-lg font-bold tracking-tight leading-none">BidCheck</h1>
-              <span class="px-1.5 py-0.5 rounded-md text-[10px] leading-none font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">v1.1</span>
               <span id="offlineBadge" class="hidden px-1.5 py-0.5 rounded-md text-[10px] leading-none font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25">Offline</span>
             </div>
             <p class="hidden lg:block text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Contractor Job Costing &amp; Bid Profit</p>
@@ -1044,17 +1093,19 @@
         <!-- Labor Rate Book -->
         <div class="space-y-3">
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Saved Labor Rates</h4>
-          <form id="addRateForm" class="flex gap-2">
-            <input id="rbRoleInput" type="text" required maxlength="40" placeholder="Role (e.g., Master Plumber)" class="flex-1 px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
-            <input id="rbRateInput" type="number" step="1" min="1" required placeholder="$/hr" class="w-24 px-3 py-2 text-xs sm:text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
-            <button type="submit" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-amber-500 hover:bg-amber-400 text-white transition whitespace-nowrap">+ Add</button>
+          <form id="addRateForm" class="flex flex-col sm:flex-row gap-2">
+            <input id="rbRoleInput" type="text" required maxlength="40" placeholder="Role (e.g., Master Plumber)" class="w-full sm:flex-1 min-w-0 px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            <div class="flex gap-2 flex-shrink-0">
+              <input id="rbRateInput" type="number" step="1" min="1" required placeholder="$/hr" class="flex-1 sm:w-24 min-w-0 px-3 py-2 text-xs sm:text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              <button type="submit" class="px-4 py-2 text-xs font-bold rounded-xl bg-amber-500 hover:bg-amber-400 text-white transition whitespace-nowrap">+ Add</button>
+            </div>
           </form>
           <div id="rateBookListHost" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
         </div>
 
         <!-- Job Templates -->
         <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Reusable Job Templates</h4>
             <span class="text-[11px] text-slate-400">Tip: Save any job as a template from the Job Editor</span>
           </div>
@@ -1188,7 +1239,7 @@
   <!-- ======================================================================= -->
   <div id="printModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
     <div class="w-full max-w-4xl max-h-[92vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
-      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
         <div class="flex items-center gap-2 flex-wrap">
           <h3 id="printModalTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Printable PDF Preview</h3>
           <div id="printModeToggle" class="hidden inline-flex flex-wrap p-0.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
@@ -1203,7 +1254,7 @@
           <button id="closePrintModalBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Close</button>
         </div>
       </div>
-      <div id="printModalHost" class="p-4 overflow-y-auto bg-slate-100 dark:bg-slate-950"></div>
+      <div id="printModalHost" class="flex-1 min-h-0 p-2.5 sm:p-4 overflow-y-auto bg-slate-100 dark:bg-slate-950"></div>
     </div>
   </div>
 
@@ -1221,7 +1272,7 @@
               </svg>
             </div>
             <div>
-              <h3 class="text-lg font-extrabold leading-tight">Welcome to BidCheck v1.1</h3>
+              <h3 class="text-lg font-extrabold leading-tight">Welcome to BidCheck</h3>
               <p class="text-xs text-indigo-100">Offline Contractor Job Costing &amp; Bid Profit</p>
             </div>
           </div>
@@ -1918,7 +1969,7 @@
         const drawsHtml = (job.draws || []).length ? `
           <div style="margin-bottom:12px;">
             <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#475569;margin-bottom:5px;">Payment Draw Schedule</div>
-            <table class="bc-table" style="margin-bottom:0;">
+            <div class="bc-table-wrap"><table class="bc-table" style="margin-bottom:0;">
               <thead><tr><th>Milestone</th><th>Due Date</th><th>Status</th><th class="num">Amount</th></tr></thead>
               <tbody>
                 ${job.draws.map(d => `
@@ -1930,7 +1981,7 @@
                   </tr>
                 `).join('')}
               </tbody>
-            </table>
+            </table></div>
           </div>
         ` : '';
 
@@ -1962,10 +2013,10 @@
               </div>
             </div>
 
-            <table class="bc-table">
+            <div class="bc-table-wrap"><table class="bc-table">
               <thead><tr><th>Scope of Work &amp; Line Items</th><th class="num">Amount</th></tr></thead>
               <tbody>${scopeRows.join('')}</tbody>
-            </table>
+            </table></div>
 
             ${drawsHtml}
 
@@ -2025,10 +2076,10 @@
                 <div><strong>Revised Contract:</strong> <strong>${formatCurrency(m.totalRevenue)}</strong></div>
               </div>
             </div>
-            <table class="bc-table">
+            <div class="bc-table-wrap"><table class="bc-table">
               <thead><tr><th style="width:70px;">Item</th><th>Additional / Modified Scope of Work</th><th class="num">Price Adjustment</th></tr></thead>
               <tbody>${rows}</tbody>
-            </table>
+            </table></div>
             <div class="bc-totals">
               <div class="bc-totals-row"><span>Original Base Bid</span><strong>${formatCurrency(m.baseBid)}</strong></div>
               <div class="bc-totals-row"><span>Total Change Orders</span><strong>+${formatCurrency(m.coRevenue)}</strong></div>
@@ -2074,14 +2125,14 @@
             </div>
             <div class="bc-kpis">
               <div class="bc-kpi"><span>Total Bid Revenue</span><strong>${formatCurrency(m.totalRevenue)}</strong></div>
-              <div class="bc-kpi"><span>Est / Actual Cost</span><strong>${formatCurrency(m.estCost)} / ${formatCurrency(m.effectiveCost)}</strong></div>
+              <div class="bc-kpi"><span>Actual Cost</span><strong>${formatCurrency(m.effectiveCost)}</strong><span style="font-size:9px;margin-top:2px;font-weight:600;">Est: ${formatCurrency(m.estCost)}</span></div>
               <div class="bc-kpi"><span>Net Profit</span><strong style="color:${m.netProfit >= 0 ? '#059669' : '#e11d48'};">${formatCurrency(m.netProfit)}</strong></div>
               <div class="bc-kpi"><span>Profit Margin</span><strong style="color:${m.isLowMargin ? '#e11d48' : '#059669'};">${m.marginPct.toFixed(1)}%</strong></div>
             </div>
-            <table class="bc-table">
+            <div class="bc-table-wrap"><table class="bc-table">
               <thead><tr><th>Category</th><th>Description</th><th class="num">Estimated</th><th class="num">Actual</th><th class="num">Variance</th></tr></thead>
               <tbody>${rows.length ? rows.join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">No cost line items entered.</td></tr>'}</tbody>
-            </table>
+            </table></div>
           </div>
         `;
       }
@@ -2124,10 +2175,10 @@
               <div class="bc-kpi"><span>Total Net Profit</span><strong style="color:${totProfit >= 0 ? '#059669' : '#e11d48'};">${formatCurrency(totProfit)}</strong></div>
               <div class="bc-kpi"><span>Avg Margin</span><strong>${avgMargin.toFixed(1)}%</strong></div>
             </div>
-            <table class="bc-table">
+            <div class="bc-table-wrap"><table class="bc-table">
               <thead><tr><th>Job / Client</th><th>Status</th><th class="num">Total Bid</th><th class="num">Est. Cost</th><th class="num">Actual Cost</th><th class="num">Net Profit</th><th class="num">Margin %</th></tr></thead>
               <tbody>${rows.join('')}</tbody>
-            </table>
+            </table></div>
           </div>
         `;
       }
@@ -2167,7 +2218,9 @@
         }
 
         document.getElementById('print-sheet').innerHTML = html;
-        document.getElementById('printModalHost').innerHTML = html;
+        const pmHost = document.getElementById('printModalHost');
+        pmHost.innerHTML = html;
+        pmHost.scrollTop = 0;
         document.getElementById('printModal').classList.remove('hidden');
       }
 
