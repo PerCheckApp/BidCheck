@@ -1414,7 +1414,16 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'bidcheck_state_v1_1';
+      const TRADE_ALIASES = {
+        gc: 'gc', general: 'gc', contractor: 'gc',
+        handyman: 'handyman', repair: 'handyman',
+        electrician: 'electrician', electrical: 'electrician', electric: 'electrician',
+        plumber: 'plumber', plumbing: 'plumber',
+        hvac: 'hvac', ac: 'hvac', cooling: 'hvac', heating: 'hvac'
+      };
+      const rawTradeParam = (new URLSearchParams(window.location.search).get('trade') || '').trim().toLowerCase();
+      const ACTIVE_TRADE = TRADE_ALIASES[rawTradeParam] || 'gc';
+      const STORAGE_KEY = ACTIVE_TRADE === 'gc' ? 'bidcheck_state_v1_1' : `bidcheck_state_${ACTIVE_TRADE}_v2`;
       const LEGACY_KEY = 'bidcheck_state_v1';
       const THEME_KEY = 'bidcheck_theme';
       const ACCENT_KEY = 'bidcheck_accent_theme';
@@ -2011,7 +2020,659 @@
         };
       }
 
-      let state = getSampleState();
+
+      function getTradePresetState(tradeKey) {
+        const base = getSampleState();
+        if (tradeKey === 'handyman') {
+          return {
+            ...base,
+            trade: 'handyman',
+            accentTheme: 'sand',
+            business: {
+              name: 'ProFix Handyman Services',
+              phone: '(555) 412-7780',
+              email: 'quotes@profixhandyman.co',
+              license: 'INSURED · REG #HM-2041',
+              signature: '',
+              terms: 'Payment due upon completion for jobs under $1,000. 50% deposit required for multi-day repairs. Quote valid 30 days.'
+            },
+            rateBook: [
+              { id: 'rb_1', role: 'Lead Handyman', rate: 85 },
+              { id: 'rb_2', role: 'Helper / Prep', rate: 40 },
+              { id: 'rb_3', role: 'Drywall & Patch Tech', rate: 75 },
+              { id: 'rb_4', role: 'Trim & Door Installer', rate: 80 }
+            ],
+            templates: [
+              {
+                id: 'tpl_hm_1',
+                name: 'Drywall Patch, Texture & Paint (3 Rooms)',
+                bidPrice: 950,
+                overheadPct: 6,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                materials: [
+                  { id: 'tm1', name: 'Drywall Sheet, Hot Mud, Tape & Primer', est: 110, actual: 0 },
+                  { id: 'tm2', name: 'Color-Matched Paint & Drop Cloths', est: 95, actual: 0 }
+                ],
+                labor: [{ id: 'tl1', role: 'Lead Handyman', estHrs: 6, estRate: 85, actHrs: 0, actRate: 85 }],
+                subcontractors: [],
+                otherCosts: [],
+                punchList: [
+                  { id: 'tp1', text: 'Mask floors & furniture', done: false },
+                  { id: 'tp2', text: 'Match orange-peel texture & prime', done: false },
+                  { id: 'tp3', text: '2 finish coats & vacuum dust', done: false }
+                ]
+              },
+              {
+                id: 'tpl_hm_2',
+                name: 'Pre-Hung Interior Door Replacement (x3)',
+                bidPrice: 1250,
+                overheadPct: 6,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                materials: [
+                  { id: 'tm3', name: '3x Pre-Hung Doors, Shims & Casing', est: 480, actual: 0 },
+                  { id: 'tm4', name: 'Brushed Nickel Hinges & Handles', est: 110, actual: 0 }
+                ],
+                labor: [{ id: 'tl2', role: 'Trim & Door Installer', estHrs: 5, estRate: 80, actHrs: 0, actRate: 80 }],
+                subcontractors: [],
+                otherCosts: [],
+                punchList: [
+                  { id: 'tp4', text: 'Check plumb/reveal & latch alignment', done: false },
+                  { id: 'tp5', text: 'Caulk casing & haul away old doors', done: false }
+                ]
+              }
+            ],
+            jobs: [
+              {
+                id: 'job_hm_1',
+                title: 'Rental Turnover Punch List (12 Items)',
+                client: 'Oak Creek Property Mgmt',
+                clientPhone: '(555) 301-4490',
+                address: '512 Birchwood Apt 4B — Patch drywall, replace 2 faucets, hang blinds, re-caulk tub',
+                status: 'in_progress',
+                bidPrice: 1650,
+                overheadPct: 6,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                mileage: 44,
+                startDate: isoDateOffset(-2),
+                dueDate: isoDateOffset(2),
+                draws: [
+                  { id: 'd1', label: 'Deposit (50%)', amount: 825, dueDate: isoDateOffset(-2), paid: true },
+                  { id: 'd2', label: 'Completion (50%)', amount: 825, dueDate: isoDateOffset(2), paid: false }
+                ],
+                materials: [
+                  { id: 'm1', name: '2x Bath Faucets, Supply Lines & Silicone', est: 240, actual: 265 },
+                  { id: 'm2', name: 'Drywall Mud, Blinds & Hardware', est: 190, actual: 180 }
+                ],
+                labor: [{ id: 'l1', role: 'Lead Handyman', estHrs: 9, estRate: 85, actHrs: 8.5, actRate: 85 }],
+                subcontractors: [],
+                otherCosts: [{ id: 'o1', category: 'equipment', name: 'Dump Run / Old Blinds Disposal', est: 35, actual: 35 }],
+                changeOrders: [{ id: 'co1', name: 'Replace broken garbage disposal', price: 280, cost: 135, approved: true }],
+                punchList: [
+                  { id: 'p1', text: 'Install kitchen & bath faucets (leak test)', done: true },
+                  { id: 'p2', text: 'Patch & paint hallway scuff holes', done: true },
+                  { id: 'p3', text: 'Re-caulk master tub surround', done: false }
+                ]
+              },
+              {
+                id: 'job_hm_2',
+                title: 'Deck Board Replacement & Rail Tightening',
+                client: 'Karen & Tom Miller',
+                clientPhone: '(555) 682-1194',
+                address: '904 Pinecrest Ct — Swap 14 rotted cedar deck boards & reinforce stair stringer',
+                status: 'completed',
+                bidPrice: 1380,
+                overheadPct: 6,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                mileage: 28,
+                startDate: isoDateOffset(-8),
+                dueDate: isoDateOffset(-7),
+                draws: [{ id: 'd3', label: 'Paid in Full', amount: 1380, dueDate: isoDateOffset(-7), paid: true }],
+                materials: [{ id: 'm3', name: 'Cedar Deck Boards & Deck Screws', est: 420, actual: 405 }],
+                labor: [{ id: 'l2', role: 'Lead Handyman', estHrs: 6, estRate: 85, actHrs: 5.5, actRate: 85 }],
+                subcontractors: [],
+                otherCosts: [],
+                changeOrders: [],
+                punchList: [
+                  { id: 'p4', text: 'Demo rotted boards & inspect joists', done: true },
+                  { id: 'p5', text: 'Sweep nails with magnet roller', done: true }
+                ]
+              },
+              {
+                id: 'job_hm_3',
+                title: 'TV Mounting (x2) & Floating Shelves',
+                client: 'Daniela Reyes',
+                clientPhone: '(555) 890-3321',
+                address: '215 Sunset Blvd — Mount 75" & 55" TVs with in-wall cord kit + 4 oak shelves',
+                status: 'bid',
+                bidPrice: 680,
+                overheadPct: 5,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                mileage: 0,
+                startDate: isoDateOffset(5),
+                dueDate: isoDateOffset(5),
+                draws: [{ id: 'd4', label: 'Due on Completion', amount: 680, dueDate: isoDateOffset(5), paid: false }],
+                materials: [{ id: 'm4', name: 'In-Wall Cord Kits, Toggle Bolts & Anchors', est: 110, actual: 0 }],
+                labor: [{ id: 'l3', role: 'Lead Handyman', estHrs: 4, estRate: 85, actHrs: 0, actRate: 85 }],
+                subcontractors: [],
+                otherCosts: [],
+                changeOrders: [],
+                punchList: [{ id: 'p6', text: 'Stud-find & laser level brackets', done: false }]
+              }
+            ],
+            compliance: [
+              { id: 'cmp_hm_1', subName: 'ProFix General Liability COI', trade: 'Handyman', docType: 'COI (Gen. Liability)', policy: 'GL-551902', expDate: isoDateOffset(22) }
+            ]
+          };
+        }
+
+        if (tradeKey === 'electrician') {
+          return {
+            ...base,
+            trade: 'electrician',
+            accentTheme: 'indigo',
+            business: {
+              name: 'VoltLine Electrical Services LLC',
+              phone: '(555) 734-9012',
+              email: 'bids@voltlineelectric.co',
+              license: 'MASTER ELEC #TECL-88410',
+              signature: '',
+              terms: '50% deposit upon permit approval. Balance due upon passing city electrical inspection. Quote valid 30 days.'
+            },
+            rateBook: [
+              { id: 'rb_1', role: 'Master Electrician', rate: 115 },
+              { id: 'rb_2', role: 'Journeyman Electrician', rate: 90 },
+              { id: 'rb_3', role: 'Electrical Apprentice', rate: 48 },
+              { id: 'rb_4', role: 'Service Call Tech', rate: 105 }
+            ],
+            templates: [
+              {
+                id: 'tpl_el_1',
+                name: '200A Main Panel Upgrade',
+                bidPrice: 3650,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                materials: [
+                  { id: 'tm1', name: '200A Main Breaker Panel, Breakers & Ground Rods', est: 1050, actual: 0 },
+                  { id: 'tm2', name: '2/0 SER Cable, Weatherhead & Lugs', est: 320, actual: 0 }
+                ],
+                labor: [
+                  { id: 'tl1', role: 'Master Electrician', estHrs: 8, estRate: 115, actHrs: 0, actRate: 115 },
+                  { id: 'tl2', role: 'Electrical Apprentice', estHrs: 8, estRate: 48, actHrs: 0, actRate: 48 }
+                ],
+                subcontractors: [],
+                otherCosts: [{ id: 'to1', category: 'permits', name: 'City Electrical Permit & Utility Disconnect', est: 185, actual: 0 }],
+                punchList: [
+                  { id: 'tp1', text: 'Coordinate utility meter pull', done: false },
+                  { id: 'tp2', text: 'Drive 2x 8ft copper ground rods', done: false },
+                  { id: 'tp3', text: 'Label all circuits & pass city inspection', done: false }
+                ]
+              },
+              {
+                id: 'tpl_el_2',
+                name: 'Level 2 EV Charger (60A Hardwired)',
+                bidPrice: 1290,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                materials: [{ id: 'tm3', name: '60A Breaker, 6 AWG THHN/Romex & EMT Conduit', est: 280, actual: 0 }],
+                labor: [{ id: 'tl3', role: 'Journeyman Electrician', estHrs: 4, estRate: 90, actHrs: 0, actRate: 90 }],
+                subcontractors: [],
+                otherCosts: [{ id: 'to2', category: 'permits', name: 'EV Charger Permit', est: 95, actual: 0 }],
+                punchList: [
+                  { id: 'tp4', text: 'Verify panel load calculation', done: false },
+                  { id: 'tp5', text: 'Torque lugs to spec & test 48A charge', done: false }
+                ]
+              }
+            ],
+            jobs: [
+              {
+                id: 'job_el_1',
+                title: '200A Panel Upgrade + Whole-Home Surge',
+                client: 'Marcus & Elena Vance',
+                clientPhone: '(555) 241-8890',
+                address: '742 Oakridge Dr — Replace 100A FPE panel with Square D QO 200A + SPD',
+                status: 'in_progress',
+                bidPrice: 4100,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                mileage: 62,
+                startDate: isoDateOffset(-1),
+                dueDate: isoDateOffset(2),
+                draws: [
+                  { id: 'd1', label: 'Deposit (50%)', amount: 2050, dueDate: isoDateOffset(-2), paid: true },
+                  { id: 'd2', label: 'Post-Inspection (50%)', amount: 2050, dueDate: isoDateOffset(3), paid: false }
+                ],
+                materials: [
+                  { id: 'm1', name: 'Square D QO 200A Panel, AFCI/GFCI Breakers', est: 1180, actual: 1240 },
+                  { id: 'm2', name: 'Whole-Home Surge Protector & Grounding Kit', est: 240, actual: 240 }
+                ],
+                labor: [
+                  { id: 'l1', role: 'Master Electrician', estHrs: 8, estRate: 115, actHrs: 8.5, actRate: 115 },
+                  { id: 'l2', role: 'Electrical Apprentice', estHrs: 8, estRate: 48, actHrs: 8.5, actRate: 48 }
+                ],
+                subcontractors: [],
+                otherCosts: [{ id: 'o1', category: 'permits', name: 'City Electrical Permit', est: 185, actual: 185 }],
+                changeOrders: [{ id: 'co1', name: 'Add 50A generator inlet box & interlock kit', price: 850, cost: 260, approved: true }],
+                punchList: [
+                  { id: 'p1', text: 'Utility disconnect & meter base inspection', done: true },
+                  { id: 'p2', text: 'Torque panel lugs & label directory', done: false },
+                  { id: 'p3', text: 'City final inspection sign-off', done: false }
+                ]
+              },
+              {
+                id: 'job_el_2',
+                title: 'Tesla Wall Connector (60A Hardwired)',
+                client: 'Devon Brooks',
+                clientPhone: '(555) 617-9023',
+                address: '409 Meadow Ln — 35ft EMT conduit run from garage panel to EV bay',
+                status: 'completed',
+                bidPrice: 1350,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                mileage: 34,
+                startDate: isoDateOffset(-9),
+                dueDate: isoDateOffset(-9),
+                draws: [{ id: 'd3', label: 'Paid in Full', amount: 1350, dueDate: isoDateOffset(-9), paid: true }],
+                materials: [{ id: 'm3', name: '60A Breaker, 6 AWG THHN & 3/4" EMT', est: 290, actual: 275 }],
+                labor: [{ id: 'l3', role: 'Journeyman Electrician', estHrs: 4, estRate: 90, actHrs: 3.5, actRate: 90 }],
+                subcontractors: [],
+                otherCosts: [{ id: 'o2', category: 'permits', name: 'EV Permit', est: 95, actual: 95 }],
+                changeOrders: [],
+                punchList: [
+                  { id: 'p4', text: 'Load calc verified', done: true },
+                  { id: 'p5', text: 'Commissioned @ 48A', done: true }
+                ]
+              },
+              {
+                id: 'job_el_3',
+                title: 'Recessed LED Can Lights (16 Fixtures)',
+                client: 'Summit Dental Group',
+                clientPhone: '(555) 774-3319',
+                address: '2200 Commerce Pkwy — Install 16x 6" wafer LEDs + 3 Lutron dimmers',
+                status: 'bid',
+                bidPrice: 2850,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'full',
+                mileage: 0,
+                startDate: isoDateOffset(7),
+                dueDate: isoDateOffset(8),
+                draws: [
+                  { id: 'd4', label: 'Deposit (40%)', amount: 1140, dueDate: isoDateOffset(6), paid: false },
+                  { id: 'd5', label: 'Final (60%)', amount: 1710, dueDate: isoDateOffset(8), paid: false }
+                ],
+                materials: [{ id: 'm4', name: '16x 6" Wafer LEDs, 14/2 Romex & Lutron Dimmers', est: 680, actual: 0 }],
+                labor: [
+                  { id: 'l4', role: 'Journeyman Electrician', estHrs: 9, estRate: 90, actHrs: 0, actRate: 90 },
+                  { id: 'l5', role: 'Electrical Apprentice', estHrs: 9, estRate: 48, actHrs: 0, actRate: 48 }
+                ],
+                subcontractors: [],
+                otherCosts: [],
+                changeOrders: [],
+                punchList: [{ id: 'p6', text: 'Verify 3000K vs 4000K color temp with client', done: false }]
+              }
+            ],
+            compliance: [
+              { id: 'cmp_el_1', subName: 'VoltLine Master Electrical License', trade: 'Electrical', docType: 'Trade License', policy: 'TECL-88410', expDate: isoDateOffset(19) },
+              { id: 'cmp_el_2', subName: 'VoltLine General Liability COI', trade: 'Electrical', docType: 'COI (Gen. Liability)', policy: 'GL-901244', expDate: isoDateOffset(42) }
+            ]
+          };
+        }
+
+        if (tradeKey === 'plumber') {
+          return {
+            ...base,
+            trade: 'plumber',
+            accentTheme: 'sage',
+            business: {
+              name: 'FlowRight Plumbing & Mechanical',
+              phone: '(555) 620-3381',
+              email: 'service@flowrightplumb.co',
+              license: 'MASTER PLUMBER #RMP-44902',
+              signature: '',
+              terms: '50% deposit on equipment/water heater installs. Balance due upon completion & pressure test. Quote valid 30 days.'
+            },
+            rateBook: [
+              { id: 'rb_1', role: 'Master Plumber', rate: 115 },
+              { id: 'rb_2', role: 'Journeyman Plumber', rate: 95 },
+              { id: 'rb_3', role: 'Plumbing Apprentice', rate: 48 },
+              { id: 'rb_4', role: 'Drain / Camera Tech', rate: 85 }
+            ],
+            templates: [
+              {
+                id: 'tpl_pl_1',
+                name: '50-Gal Gas Water Heater Replacement',
+                bidPrice: 2250,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                materials: [
+                  { id: 'tm1', name: 'Bradford White 50-Gal Gas Water Heater', est: 920, actual: 0 },
+                  { id: 'tm2', name: 'Expansion Tank, Pan, Ball Valve & Flex Lines', est: 165, actual: 0 }
+                ],
+                labor: [{ id: 'tl1', role: 'Journeyman Plumber', estHrs: 4, estRate: 95, actHrs: 0, actRate: 95 }],
+                subcontractors: [],
+                otherCosts: [{ id: 'to1', category: 'permits', name: 'City Water Heater Permit', est: 85, actual: 0 }],
+                punchList: [
+                  { id: 'tp1', text: 'Drain & haul away old tank', done: false },
+                  { id: 'tp2', text: 'Check gas leak & flue draft', done: false },
+                  { id: 'tp3', text: 'Verify 120°F temp & T&P relief discharge', done: false }
+                ]
+              },
+              {
+                id: 'tpl_pl_2',
+                name: 'Whole-Home PEX Repipe (2-Bath)',
+                bidPrice: 7400,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                materials: [{ id: 'tm3', name: 'Uponor PEX-A Pipe, Manifold, Brass Fittings & Stops', est: 1850, actual: 0 }],
+                labor: [
+                  { id: 'tl2', role: 'Master Plumber', estHrs: 18, estRate: 115, actHrs: 0, actRate: 115 },
+                  { id: 'tl3', role: 'Plumbing Apprentice', estHrs: 18, estRate: 48, actHrs: 0, actRate: 48 }
+                ],
+                subcontractors: [{ id: 'ts1', name: 'CleanPatch Drywall Repair', est: 650, actual: 0 }],
+                otherCosts: [{ id: 'to2', category: 'permits', name: 'Plumbing Repipe Permit', est: 160, actual: 0 }],
+                punchList: [
+                  { id: 'tp4', text: '60 PSI hydrostatic pressure test', done: false },
+                  { id: 'tp5', text: 'Flush all aerators & shower valves', done: false }
+                ]
+              }
+            ],
+            jobs: [
+              {
+                id: 'job_pl_1',
+                title: 'Tankless Gas Water Heater Conversion',
+                client: 'Sandra & Ray Ortiz',
+                clientPhone: '(555) 392-4410',
+                address: '118 Maplewood Ct — Install Navien NPE-240A2, 2" PVC venting & condensate drain',
+                status: 'in_progress',
+                bidPrice: 4650,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                mileage: 52,
+                startDate: isoDateOffset(-1),
+                dueDate: isoDateOffset(1),
+                draws: [
+                  { id: 'd1', label: 'Deposit (50%)', amount: 2325, dueDate: isoDateOffset(-2), paid: true },
+                  { id: 'd2', label: 'Completion (50%)', amount: 2325, dueDate: isoDateOffset(1), paid: false }
+                ],
+                materials: [
+                  { id: 'm1', name: 'Navien NPE-240A2 Tankless + Isolation Valve Kit', est: 1850, actual: 1920 },
+                  { id: 'm2', name: '2" Sch 40 PVC Venting, Gas Flex & Copper Fittings', est: 310, actual: 325 }
+                ],
+                labor: [
+                  { id: 'l1', role: 'Master Plumber', estHrs: 7, estRate: 115, actHrs: 7.5, actRate: 115 },
+                  { id: 'l2', role: 'Plumbing Apprentice', estHrs: 7, estRate: 48, actHrs: 7.5, actRate: 48 }
+                ],
+                subcontractors: [],
+                otherCosts: [{ id: 'o1', category: 'permits', name: 'City Mechanical/Plumbing Permit', est: 110, actual: 110 }],
+                changeOrders: [{ id: 'co1', name: 'Add whole-home scale filter cartridge', price: 340, cost: 115, approved: true }],
+                punchList: [
+                  { id: 'p1', text: 'Verify 3/4" gas line BTU capacity', done: true },
+                  { id: 'p2', text: 'Soap-test gas unions & flush heat exchanger', done: false }
+                ]
+              },
+              {
+                id: 'job_pl_2',
+                title: 'Main Sewer Line Hydro-Jet & Cleanout',
+                client: 'Devon Brooks',
+                clientPhone: '(555) 617-9023',
+                address: '409 Meadow Ln — Install 4" two-way PVC cleanout & hydro-jet 85ft to city tap',
+                status: 'completed',
+                bidPrice: 1850,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                mileage: 38,
+                startDate: isoDateOffset(-6),
+                dueDate: isoDateOffset(-6),
+                draws: [{ id: 'd3', label: 'Paid in Full', amount: 1850, dueDate: isoDateOffset(-6), paid: true }],
+                materials: [{ id: 'm3', name: '4" PVC Two-Way Cleanout, Fernco Couplings & Gravel', est: 160, actual: 155 }],
+                labor: [{ id: 'l3', role: 'Journeyman Plumber', estHrs: 5, estRate: 95, actHrs: 4.5, actRate: 95 }],
+                subcontractors: [],
+                otherCosts: [{ id: 'o2', category: 'equipment', name: 'Hydro-Jetter & Sewer Camera Usage', est: 180, actual: 180 }],
+                changeOrders: [],
+                punchList: [
+                  { id: 'p3', text: 'Camera inspect clear to city main', done: true },
+                  { id: 'p4', text: 'Backfill & tamp yard cleanout box', done: true }
+                ]
+              },
+              {
+                id: 'job_pl_3',
+                title: 'Whole-Home PEX-A Repipe (2.5 Bath)',
+                client: 'Marcus & Elena Vance',
+                clientPhone: '(555) 241-8890',
+                address: '742 Oakridge Dr — Replace galvanized supply lines with Uponor PEX-A',
+                status: 'bid',
+                bidPrice: 7800,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                mileage: 0,
+                startDate: isoDateOffset(8),
+                dueDate: isoDateOffset(11),
+                draws: [
+                  { id: 'd4', label: 'Deposit (40%)', amount: 3120, dueDate: isoDateOffset(7), paid: false },
+                  { id: 'd5', label: 'Pressure Test (40%)', amount: 3120, dueDate: isoDateOffset(10), paid: false },
+                  { id: 'd6', label: 'Final (20%)', amount: 1560, dueDate: isoDateOffset(11), paid: false }
+                ],
+                materials: [{ id: 'm4', name: 'Uponor PEX-A, Brass Valves & New Quarter-Turn Stops', est: 1950, actual: 0 }],
+                labor: [
+                  { id: 'l4', role: 'Master Plumber', estHrs: 18, estRate: 115, actHrs: 0, actRate: 115 },
+                  { id: 'l5', role: 'Plumbing Apprentice', estHrs: 18, estRate: 48, actHrs: 0, actRate: 48 }
+                ],
+                subcontractors: [{ id: 's1', name: 'CleanPatch Drywall Repair', est: 680, actual: 0 }],
+                otherCosts: [{ id: 'o3', category: 'permits', name: 'Plumbing Permit', est: 160, actual: 0 }],
+                changeOrders: [],
+                punchList: [{ id: 'p5', text: 'Confirm main shutoff location & PRV condition', done: false }]
+              }
+            ],
+            compliance: [
+              { id: 'cmp_pl_1', subName: 'FlowRight Master Plumber License', trade: 'Plumbing', docType: 'Trade License', policy: 'RMP-44902', expDate: isoDateOffset(24) },
+              { id: 'cmp_pl_2', subName: 'CleanPatch Drywall Repair', trade: 'Drywall', docType: 'COI (Gen. Liability)', policy: 'GL-339011', expDate: isoDateOffset(14) }
+            ]
+          };
+        }
+
+        if (tradeKey === 'hvac') {
+          return {
+            ...base,
+            trade: 'hvac',
+            accentTheme: 'slate',
+            business: {
+              name: 'ClearAir HVAC & Mechanical LLC',
+              phone: '(555) 845-2219',
+              email: 'estimates@clearairhvac.co',
+              license: 'HVAC LIC #TACLA-77210',
+              signature: '',
+              terms: '50% deposit upon equipment order. Balance due upon startup, static pressure check & commissioning. Quote valid 30 days.'
+            },
+            rateBook: [
+              { id: 'rb_1', role: 'Lead HVAC Installer', rate: 110 },
+              { id: 'rb_2', role: 'HVAC Service Tech', rate: 100 },
+              { id: 'rb_3', role: 'Install Helper', rate: 48 },
+              { id: 'rb_4', role: 'Duct / Sheet Metal Tech', rate: 85 }
+            ],
+            templates: [
+              {
+                id: 'tpl_hv_1',
+                name: '3.5-Ton Split System Changeout (16 SEER2)',
+                bidPrice: 9400,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                materials: [
+                  { id: 'tm1', name: '3.5-Ton Condenser, Variable Air Handler & Coil', est: 4350, actual: 0 },
+                  { id: 'tm2', name: 'Line Set, Pad, Whip, Disconnect, Float Switch & R-454B', est: 520, actual: 0 }
+                ],
+                labor: [
+                  { id: 'tl1', role: 'Lead HVAC Installer', estHrs: 10, estRate: 110, actHrs: 0, actRate: 110 },
+                  { id: 'tl2', role: 'Install Helper', estHrs: 10, estRate: 48, actHrs: 0, actRate: 48 }
+                ],
+                subcontractors: [],
+                otherCosts: [{ id: 'to1', category: 'permits', name: 'Mechanical Permit & EPA Recovery', est: 165, actual: 0 }],
+                punchList: [
+                  { id: 'tp1', text: 'Nitrogen pressure test @ 350 PSI', done: false },
+                  { id: 'tp2', text: 'Pull vacuum below 500 microns', done: false },
+                  { id: 'tp3', text: 'Check subcooling, superheat & delta-T', done: false }
+                ]
+              },
+              {
+                id: 'tpl_hv_2',
+                name: '18k BTU Mini-Split Heat Pump Install',
+                bidPrice: 4100,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                materials: [{ id: 'tm3', name: '18k BTU Inverter Mini-Split, Line Hide & Bracket', est: 1750, actual: 0 }],
+                labor: [{ id: 'tl3', role: 'Lead HVAC Installer', estHrs: 8, estRate: 110, actHrs: 0, actRate: 110 }],
+                subcontractors: [{ id: 'ts1', name: 'VoltPro Electric LLC', est: 450, actual: 0 }],
+                otherCosts: [],
+                punchList: [
+                  { id: 'tp4', text: 'Flare torque & micron decay test', done: false },
+                  { id: 'tp5', text: 'Verify condensate drain pitch', done: false }
+                ]
+              }
+            ],
+            jobs: [
+              {
+                id: 'job_hv_1',
+                title: '4-Ton Heat Pump System Changeout',
+                client: 'Marcus & Elena Vance',
+                clientPhone: '(555) 241-8890',
+                address: '742 Oakridge Dr — Replace 4-ton condenser & attic air handler + Ecobee smart stat',
+                status: 'in_progress',
+                bidPrice: 10800,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                mileage: 74,
+                startDate: isoDateOffset(-1),
+                dueDate: isoDateOffset(2),
+                draws: [
+                  { id: 'd1', label: 'Equipment Deposit (50%)', amount: 5400, dueDate: isoDateOffset(-3), paid: true },
+                  { id: 'd2', label: 'Startup & Commissioning (50%)', amount: 5400, dueDate: isoDateOffset(2), paid: false }
+                ],
+                materials: [
+                  { id: 'm1', name: '4-Ton 16 SEER2 Heat Pump & Air Handler', est: 4950, actual: 5120 },
+                  { id: 'm2', name: 'Plenum, Drain Pan, Float Switch, Ecobee & Refrigerant', est: 680, actual: 650 }
+                ],
+                labor: [
+                  { id: 'l1', role: 'Lead HVAC Installer', estHrs: 11, estRate: 110, actHrs: 11.5, actRate: 110 },
+                  { id: 'l2', role: 'Install Helper', estHrs: 11, estRate: 48, actHrs: 11.5, actRate: 48 }
+                ],
+                subcontractors: [],
+                otherCosts: [{ id: 'o1', category: 'permits', name: 'City Mechanical Permit', est: 175, actual: 175 }],
+                changeOrders: [{ id: 'co1', name: 'Add UV-C coil sanitizer & 4" media cabinet', price: 790, cost: 280, approved: true }],
+                punchList: [
+                  { id: 'p1', text: 'Recover old refrigerant & braze with nitrogen', done: true },
+                  { id: 'p2', text: 'Vacuum < 500 microns & weigh in charge', done: false },
+                  { id: 'p3', text: 'Register 10-year manufacturer warranty', done: false }
+                ]
+              },
+              {
+                id: 'job_hv_2',
+                title: 'Garage 18k BTU Mini-Split Install',
+                client: 'Devon Brooks',
+                clientPhone: '(555) 617-9023',
+                address: '409 Meadow Ln — Wall-mount inverter head + exterior line hide',
+                status: 'completed',
+                bidPrice: 4250,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'materials',
+                mileage: 42,
+                startDate: isoDateOffset(-7),
+                dueDate: isoDateOffset(-7),
+                draws: [{ id: 'd3', label: 'Paid in Full', amount: 4250, dueDate: isoDateOffset(-7), paid: true }],
+                materials: [{ id: 'm3', name: '18k BTU Mini-Split Kit, Wall Bracket & Line Hide', est: 1790, actual: 1760 }],
+                labor: [{ id: 'l3', role: 'Lead HVAC Installer', estHrs: 7, estRate: 110, actHrs: 6.5, actRate: 110 }],
+                subcontractors: [{ id: 's1', name: 'VoltPro Electric LLC', est: 450, actual: 450 }],
+                otherCosts: [],
+                changeOrders: [],
+                punchList: [
+                  { id: 'p4', text: 'Micron test passed (320 microns)', done: true },
+                  { id: 'p5', text: 'Tested cool & heat modes', done: true }
+                ]
+              },
+              {
+                id: 'job_hv_3',
+                title: 'Attic Ductwork Replacement (8 Runs)',
+                client: 'Summit Dental Group',
+                clientPhone: '(555) 774-3319',
+                address: '2200 Commerce Pkwy — Replace R-4 flex with R-8 insulated flex & new trunk plenum',
+                status: 'bid',
+                bidPrice: 5600,
+                overheadPct: 8,
+                contingencyPct: 5,
+                taxPct: 8.25,
+                taxMode: 'full',
+                mileage: 0,
+                startDate: isoDateOffset(9),
+                dueDate: isoDateOffset(11),
+                draws: [
+                  { id: 'd4', label: 'Deposit (50%)', amount: 2800, dueDate: isoDateOffset(8), paid: false },
+                  { id: 'd5', label: 'Final (50%)', amount: 2800, dueDate: isoDateOffset(11), paid: false }
+                ],
+                materials: [{ id: 'm4', name: 'R-8 Flex Ducts, Trunk Box, Mastic & Collars', est: 1450, actual: 0 }],
+                labor: [
+                  { id: 'l4', role: 'Duct / Sheet Metal Tech', estHrs: 16, estRate: 85, actHrs: 0, actRate: 85 },
+                  { id: 'l5', role: 'Install Helper', estHrs: 16, estRate: 48, actHrs: 0, actRate: 48 }
+                ],
+                subcontractors: [],
+                otherCosts: [{ id: 'o2', category: 'equipment', name: 'Old Duct Disposal', est: 140, actual: 0 }],
+                changeOrders: [],
+                punchList: [{ id: 'p6', text: 'Balance CFM airflow at each register', done: false }]
+              }
+            ],
+            compliance: [
+              { id: 'cmp_hv_1', subName: 'ClearAir HVAC License (TACLA)', trade: 'HVAC', docType: 'Trade License', policy: 'TACLA-77210', expDate: isoDateOffset(18) },
+              { id: 'cmp_hv_2', subName: 'VoltPro Electric LLC', trade: 'Electrical', docType: 'COI (Gen. Liability)', policy: 'GL-884120', expDate: isoDateOffset(11) }
+            ]
+          };
+        }
+
+        return { ...base, trade: 'gc' };
+      }
+
+      const TRADE_TAGLINES = {
+        gc: 'Contractor Job Costing & Bid Profit',
+        handyman: 'Handyman Job Costing & Estimate Profit',
+        electrician: 'Electrical Bid Costing & Job Profit',
+        plumber: 'Plumbing Bid Costing & Job Profit',
+        hvac: 'HVAC Job Costing & Bid Profit'
+      };
+
+      let state = getTradePresetState(ACTIVE_TRADE);
       let activeYear = new Date().getFullYear();
       let activeMonth = new Date().getMonth();
       let activeMainTab = 'jobs';
@@ -2250,7 +2911,7 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.jobs)) {
-              const sample = getSampleState();
+              const sample = getTradePresetState(ACTIVE_TRADE);
               state = {
                 ...sample,
                 ...parsed,
@@ -2268,11 +2929,11 @@
               return;
             }
           }
-          state = getSampleState();
+          state = getTradePresetState(ACTIVE_TRADE);
           saveState();
         } catch (err) {
           console.error('Load state error:', err);
-          state = getSampleState();
+          state = getTradePresetState(ACTIVE_TRADE);
         }
       }
 
@@ -4308,7 +4969,7 @@
             try {
               const parsed = JSON.parse(String(reader.result || ''));
               if (!parsed || !Array.isArray(parsed.jobs)) throw new Error('Invalid');
-              state = { ...getSampleState(), ...parsed, jobs: parsed.jobs.map(normalizeJob) };
+              state = { ...getTradePresetState(ACTIVE_TRADE), ...parsed, jobs: parsed.jobs.map(normalizeJob) };
               saveState(); renderAll(); showToast('Backup restored successfully');
             } catch (_) { showToast('Invalid BidCheck JSON backup', 'error'); }
           };
@@ -4318,7 +4979,7 @@
         document.getElementById('loadSampleBtn').addEventListener('click', () => {
           moreDrop.classList.add('hidden');
           openConfirm('Load Sample Jobs?', 'Replaces current jobs, templates, and reminders with sample data.', () => {
-            state = getSampleState(); saveState(); renderAll(); showToast('Sample contractor jobs loaded');
+            state = getTradePresetState(ACTIVE_TRADE); saveState(); renderAll(); showToast('Sample contractor jobs loaded');
           }, false);
         });
         document.getElementById('clearAllBtn').addEventListener('click', () => {
@@ -4354,6 +5015,11 @@
       }
 
       window.addEventListener('DOMContentLoaded', () => {
+        const tg = TRADE_TAGLINES[ACTIVE_TRADE] || TRADE_TAGLINES.gc;
+        const hdrTag = document.querySelector('header p.hidden.lg\\:block');
+        if (hdrTag) hdrTag.textContent = tg;
+        const welTag = document.querySelector('#welcomeModal .text-indigo-100');
+        if (welTag) welTag.textContent = 'Offline ' + tg;
         loadState();
         bindEvents();
         renderAll();
