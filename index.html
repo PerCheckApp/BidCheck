@@ -436,6 +436,44 @@
       display: block;
     }
 
+
+    .bc-logo-img {
+      max-height: 46px;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .bc-pay-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .bc-pay-box {
+      flex: 1;
+      min-width: 210px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 11px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+    }
+    .bc-qr-img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
     #sigCanvas {
       touch-action: none;
       cursor: crosshair;
@@ -662,6 +700,7 @@
             <button type="button" data-status-filter="all" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition">Active</button>
             <button type="button" data-status-filter="bid" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">Bids</button>
             <button type="button" data-status-filter="in_progress" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">In Progress</button>
+            <button type="button" data-status-filter="unpaid" id="unpaidFilterBtn" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-rose-600 dark:text-rose-400 transition">Unpaid</button>
             <button type="button" data-status-filter="completed" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">Completed</button>
             <button type="button" data-status-filter="lost" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">Lost</button>
           </div>
@@ -972,9 +1011,14 @@
 
         <!-- Section C: Materials -->
         <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Materials (Est vs. Actual)</h4>
-            <button type="button" id="addMaterialRowBtn" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 transition">+ Add Material</button>
+            <div class="flex items-center gap-1.5">
+              <select id="matPriceQuickPick" aria-label="Quick add from Materials Price Book" class="text-[11px] font-semibold rounded-lg border border-indigo-500/30 bg-indigo-500/5 text-indigo-700 dark:text-indigo-300 px-2 py-1 max-w-[165px]">
+                <option value="">+ From Parts Book...</option>
+              </select>
+              <button type="button" id="addMaterialRowBtn" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 transition">+ Add Material</button>
+            </div>
           </div>
           <div id="materialsRowsHost" class="space-y-2"></div>
         </div>
@@ -1122,6 +1166,19 @@
           <div id="rateBookListHost" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
         </div>
 
+        <!-- Saved Materials / Parts Price Book -->
+        <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Saved Materials &amp; Parts Price Book</h4>
+          <form id="addPartForm" class="flex flex-col sm:flex-row gap-2">
+            <input id="pbNameInput" type="text" required maxlength="50" placeholder="Part / Material (e.g., 50-Gal Water Heater)" class="w-full sm:flex-1 min-w-0 px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            <div class="flex gap-2 flex-shrink-0">
+              <input id="pbCostInput" type="number" step="0.01" min="0.01" required placeholder="Est $" class="flex-1 sm:w-24 min-w-0 px-3 py-2 text-xs sm:text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              <button type="submit" class="px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition whitespace-nowrap">+ Add</button>
+            </div>
+          </form>
+          <div id="partsBookListHost" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
         <!-- Job Templates -->
         <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
@@ -1194,7 +1251,7 @@
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
-      <form id="bizProfileForm" class="p-5 space-y-3.5">
+      <form id="bizProfileForm" class="p-5 space-y-3.5 max-h-[82vh] overflow-y-auto">
         <div>
           <label for="bizName" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Company / Contractor Name</label>
           <input id="bizName" type="text" maxlength="60" placeholder="Apex Craft Contracting LLC" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
@@ -1225,6 +1282,34 @@
           <div>
             <label for="defTaxPct" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Default Tax %</label>
             <input id="defTaxPct" type="number" step="0.05" min="0" max="25" class="w-full px-2.5 py-1.5 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+          </div>
+        </div>
+        <div>
+          <label for="bizPayInfo" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Invoice Payment Info (Zelle / Venmo / Cash App / Link)</label>
+          <input id="bizPayInfo" type="text" maxlength="100" placeholder="e.g., Zelle: pay@apexcraft.co · Venmo: @ApexCraft" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-0.5">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2.5 space-y-1.5">
+            <span class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Company Logo (PDFs)</span>
+            <img id="bizLogoPreview" alt="Logo preview" class="hidden h-10 max-w-full object-contain rounded bg-white p-0.5 border border-slate-200" />
+            <div class="flex items-center gap-1.5">
+              <label class="cursor-pointer px-2.5 py-1 text-[11px] font-bold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition">
+                Upload
+                <input id="bizLogoInput" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="clearBizLogoBtn" type="button" class="hidden px-2 py-1 text-[11px] font-semibold text-rose-500 hover:underline">Remove</button>
+            </div>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2.5 space-y-1.5">
+            <span class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Payment QR (Invoices)</span>
+            <img id="bizQrPreview" alt="QR preview" class="hidden h-10 w-10 object-contain rounded bg-white p-0.5 border border-slate-200" />
+            <div class="flex items-center gap-1.5">
+              <label class="cursor-pointer px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                Upload QR
+                <input id="bizQrInput" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="clearBizQrBtn" type="button" class="hidden px-2 py-1 text-[11px] font-semibold text-rose-500 hover:underline">Remove</button>
+            </div>
           </div>
         </div>
         <div>
@@ -1381,6 +1466,40 @@
           </div>
           <button id="saveSigBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition">Save Signature</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 10: JOBSITE PHOTOS (BEFORE / AFTER & RECEIPTS — INDEXEDDB)        -->
+  <!-- ======================================================================= -->
+  <div id="photosModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[88vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Jobsite Photos &amp; Receipts</h3>
+          <p id="photosModalJobName" class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5"></p>
+        </div>
+        <button id="closePhotosModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="photoTagSelect" class="px-2.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
+            <option value="Before">Before</option>
+            <option value="Progress">Progress / Rough-In</option>
+            <option value="After">After / Completed</option>
+            <option value="Receipt">Receipt</option>
+          </select>
+          <input id="photoNoteInput" type="text" maxlength="60" placeholder="Optional note (e.g., Pre-existing crack)" class="flex-1 min-w-[140px] px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+          <label class="cursor-pointer px-3.5 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition whitespace-nowrap">
+            + Add Photo
+            <input id="jobPhotoFileInput" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+        </div>
+        <div id="jobPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
       </div>
     </div>
   </div>
@@ -1760,6 +1879,9 @@
             email: 'estimates@apexcraft.co',
             license: 'LIC #GC-40921',
             signature: '',
+            logo: '',
+            payQr: '',
+            payInfo: '',
             terms: 'Draws due per schedule below. Quote valid for 30 days. Unforeseen structural or code issues handled via written Change Order.'
           },
           rateBook: [
@@ -1767,6 +1889,12 @@
             { id: 'rb_2', role: 'Helper / Demo', rate: 35 },
             { id: 'rb_3', role: 'Tile Setter', rate: 75 },
             { id: 'rb_4', role: 'Drywall & Paint Crew', rate: 60 }
+          ],
+          partsBook: [
+            { id: 'pb_1', name: 'Shaker Cabinet Set (Standard)', cost: 4800 },
+            { id: 'pb_2', name: 'Porcelain Tile & Thinset (100 sqft)', cost: 650 },
+            { id: 'pb_3', name: 'Frameless Shower Glass Panel', cost: 1200 },
+            { id: 'pb_4', name: 'Cedar Fence Pickets & Steel Posts (50 LF)', cost: 850 }
           ],
           templates: [
             {
@@ -2042,6 +2170,12 @@
               { id: 'rb_3', role: 'Drywall & Patch Tech', rate: 75 },
               { id: 'rb_4', role: 'Trim & Door Installer', rate: 80 }
             ],
+            partsBook: [
+              { id: 'pb_h1', name: 'Pre-Hung Interior Door + Casing', cost: 165 },
+              { id: 'pb_h2', name: 'Standard Bath Faucet & Supply Lines', cost: 115 },
+              { id: 'pb_h3', name: 'Drywall Sheet, Mud & Primer Kit', cost: 65 },
+              { id: 'pb_h4', name: 'Heavy-Duty TV Wall Mount + Cord Kit', cost: 75 }
+            ],
             templates: [
               {
                 id: 'tpl_hm_1',
@@ -2193,6 +2327,12 @@
               { id: 'rb_2', role: 'Journeyman Electrician', rate: 90 },
               { id: 'rb_3', role: 'Electrical Apprentice', rate: 48 },
               { id: 'rb_4', role: 'Service Call Tech', rate: 105 }
+            ],
+            partsBook: [
+              { id: 'pb_e1', name: '200A Main Breaker Panel + Breakers', cost: 1050 },
+              { id: 'pb_e2', name: 'Whole-Home Surge Protector (SPD)', cost: 185 },
+              { id: 'pb_e3', name: '60A EV Breaker + 6 AWG Wire Kit', cost: 260 },
+              { id: 'pb_e4', name: '6" Wafer LED Can Light (Box of 6)', cost: 95 }
             ],
             templates: [
               {
@@ -2356,6 +2496,12 @@
               { id: 'rb_3', role: 'Plumbing Apprentice', rate: 48 },
               { id: 'rb_4', role: 'Drain / Camera Tech', rate: 85 }
             ],
+            partsBook: [
+              { id: 'pb_p1', name: '50-Gal Gas Water Heater (Bradford White)', cost: 920 },
+              { id: 'pb_p2', name: 'Navien NPE-240A2 Tankless + Valve Kit', cost: 1850 },
+              { id: 'pb_p3', name: 'Expansion Tank, Pan & Ball Valve Kit', cost: 145 },
+              { id: 'pb_p4', name: '4" PVC Two-Way Sewer Cleanout Kit', cost: 120 }
+            ],
             templates: [
               {
                 id: 'tpl_pl_1',
@@ -2517,6 +2663,12 @@
               { id: 'rb_2', role: 'HVAC Service Tech', rate: 100 },
               { id: 'rb_3', role: 'Install Helper', rate: 48 },
               { id: 'rb_4', role: 'Duct / Sheet Metal Tech', rate: 85 }
+            ],
+            partsBook: [
+              { id: 'pb_v1', name: '3.5-Ton 16 SEER2 Split System', cost: 4350 },
+              { id: 'pb_v2', name: '18k BTU Inverter Mini-Split Kit', cost: 1750 },
+              { id: 'pb_v3', name: 'Ecobee Smart Thermostat', cost: 210 },
+              { id: 'pb_v4', name: 'UV-C Coil Sanitizer + Media Cabinet', cost: 280 }
             ],
             templates: [
               {
@@ -2918,6 +3070,7 @@
                 defaults: { ...sample.defaults, ...(parsed.defaults || {}) },
                 business: { ...sample.business, ...(parsed.business || {}) },
                 rateBook: Array.isArray(parsed.rateBook) ? parsed.rateBook : sample.rateBook,
+                partsBook: Array.isArray(parsed.partsBook) ? parsed.partsBook : sample.partsBook,
                 templates: Array.isArray(parsed.templates) ? parsed.templates : sample.templates,
                 jobs: parsed.jobs.map(normalizeJob),
                 compliance: Array.isArray(parsed.compliance) ? parsed.compliance : [],
@@ -2946,6 +3099,131 @@
         } catch (err) {
           console.error('Save state error:', err);
         }
+      }
+
+
+      // =========================================================================
+      // IMAGE COMPRESSOR & INDEXEDDB JOBSITE PHOTOS STORE
+      // =========================================================================
+      function compressImageFile(file, maxDim = 720, quality = 0.72) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Read failed'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Invalid image'));
+            img.onload = () => {
+              let w = img.width, h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const isPng = file.type === 'image/png' && maxDim <= 400;
+              resolve(c.toDataURL(isPng ? 'image/png' : 'image/jpeg', quality));
+            };
+            img.src = String(reader.result || '');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const PHOTO_DB_NAME = 'bidcheck_photos_db';
+      const PHOTO_STORE = 'photos';
+      function openPhotoDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(PHOTO_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(PHOTO_STORE)) {
+              const store = db.createObjectStore(PHOTO_STORE, { keyPath: 'id' });
+              store.createIndex('jobId', 'jobId', { unique: false });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function getPhotosForJob(jobId) {
+        try {
+          const db = await openPhotoDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(PHOTO_STORE, 'readonly');
+            const idx = tx.objectStore(PHOTO_STORE).index('jobId');
+            const req = idx.getAll(jobId);
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (_) { return []; }
+      }
+
+      async function savePhotoForJob(photoObj) {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).put(photoObj);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function deletePhotoById(photoId) {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).delete(photoId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      let activePhotosJobId = null;
+      async function renderJobPhotosGrid() {
+        const host = document.getElementById('jobPhotosGrid');
+        if (!host || !activePhotosJobId) return;
+        const photos = await getPhotosForJob(activePhotosJobId);
+        if (!photos.length) {
+          host.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-6 text-center">No photos attached yet. Tap "+ Add Photo" to snap a before/after shot or receipt.</p>';
+          return;
+        }
+        photos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        host.innerHTML = photos.map(p => `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden flex flex-col">
+            <a href="${p.dataUrl}" target="_blank" class="block aspect-[4/3] bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <img src="${p.dataUrl}" alt="${escapeHtml(p.tag)}" class="w-full h-full object-cover" />
+            </a>
+            <div class="p-2 flex items-start justify-between gap-1.5 text-[11px]">
+              <div class="min-w-0">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">${escapeHtml(p.tag)}</span>
+                ${p.note ? `<p class="text-slate-600 dark:text-slate-300 truncate mt-1">${escapeHtml(p.note)}</p>` : ''}
+                <p class="text-[10px] text-slate-400 mt-0.5">${new Date(p.createdAt || Date.now()).toLocaleDateString()}</p>
+              </div>
+              <button type="button" data-del-photo="${escapeHtml(p.id)}" class="text-slate-400 hover:text-rose-500 font-bold px-1">&times;</button>
+            </div>
+          </div>
+        `).join('');
+
+        host.querySelectorAll('[data-del-photo]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            await deletePhotoById(btn.getAttribute('data-del-photo'));
+            renderJobPhotosGrid();
+            showToast('Photo deleted', 'info');
+          });
+        });
+      }
+
+      function openPhotosModal(jobId) {
+        const job = state.jobs.find(j => j.id === jobId);
+        if (!job) return;
+        activePhotosJobId = jobId;
+        document.getElementById('photosModalJobName').textContent = `${job.title} — ${job.client}`;
+        document.getElementById('photoNoteInput').value = '';
+        document.getElementById('photosModal').classList.remove('hidden');
+        renderJobPhotosGrid();
       }
 
       // =========================================================================
@@ -3008,6 +3286,7 @@
           <div class="bc-sheet">
             <div class="bc-head">
               <div>
+                ${biz.logo ? `<img src="${biz.logo}" alt="Logo" class="bc-logo-img" />` : ''}
                 <h2>${escapeHtml(biz.name || 'BidCheck Contractor')}</h2>
                 <p>${escapeHtml([biz.phone, biz.email, biz.license].filter(Boolean).join(' · '))}</p>
               </div>
@@ -3039,13 +3318,24 @@
 
             ${drawsHtml}
 
-            <div class="bc-totals">
+            <div class="bc-pay-row">
+              ${(isInvoice && (biz.payQr || biz.payInfo)) ? `
+                <div class="bc-pay-box">
+                  ${biz.payQr ? `<img src="${biz.payQr}" alt="Payment QR" class="bc-qr-img" />` : ''}
+                  <div>
+                    <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#059669;margin-bottom:3px;">${getPdfLang() === 'es' ? 'Pagar Ahora / Escanear QR' : 'Pay Now / Scan QR'}</div>
+                    ${biz.payInfo ? `<div style="font-weight:700;color:#0f172a;word-break:break-word;">${escapeHtml(biz.payInfo)}</div>` : '<div style="color:#475569;">Scan QR code with your phone camera to pay.</div>'}
+                  </div>
+                </div>
+              ` : ''}
+              <div class="bc-totals" style="margin-bottom:0;">
               <div class="bc-totals-row"><span>${escapeHtml(tp('pdfBaseBid'))}</span><strong>${formatCurrency(m.baseBid)}</strong></div>
               ${m.coRevenue > 0 ? `<div class="bc-totals-row"><span>${escapeHtml(tp('pdfApprovedCos'))}</span><strong>+${formatCurrency(m.coRevenue)}</strong></div>` : ''}
               ${m.salesTax > 0 ? `<div class="bc-totals-row"><span>${escapeHtml(tp('pdfSalesTax'))} (${job.taxPct}% ${job.taxMode === 'materials' ? 'Mat.' : ''})</span><strong>+${formatCurrency(m.salesTax)}</strong></div>` : ''}
               <div class="bc-totals-row grand"><span>${escapeHtml(tp('pdfTotalContract'))}</span><span>${formatCurrency(m.grandClientTotal)}</span></div>
               ${m.paidDrawsTotal > 0 ? `<div class="bc-totals-row" style="color:#059669;"><span>${escapeHtml(tp('pdfPaymentsRec'))}</span><strong>-${formatCurrency(m.paidDrawsTotal)}</strong></div>` : ''}
               <div class="bc-totals-row" style="color:${m.balanceDue > 0.01 ? '#0f172a' : '#059669'};font-weight:800;font-size:13px;"><span>${escapeHtml(tp('pdfBalanceDue'))}</span><span>${formatCurrency(m.balanceDue)}</span></div>
+            </div>
             </div>
 
             <div style="font-size:10.5px;color:#475569;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;background:#f8fafc;">
@@ -3074,6 +3364,7 @@
           <div class="bc-sheet">
             <div class="bc-head">
               <div>
+                ${biz.logo ? `<img src="${biz.logo}" alt="Logo" class="bc-logo-img" />` : ''}
                 <h2>${escapeHtml(biz.name || 'BidCheck Contractor')}</h2>
                 <p>${escapeHtml([biz.phone, biz.email, biz.license].filter(Boolean).join(' · '))}</p>
               </div>
@@ -3627,10 +3918,16 @@
         });
 
         const allJobs = state.jobs || [];
+        const totalOwedAll = allJobs.filter(j => j.status !== 'lost').reduce((s, j) => s + calcJobMetrics(j).balanceDue, 0);
+        const unpaidBtn = document.getElementById('unpaidFilterBtn');
+        if (unpaidBtn) unpaidBtn.textContent = totalOwedAll > 0.01 ? `Unpaid (${formatCurrency(totalOwedAll)})` : 'Unpaid';
+
         const q = searchQuery.trim().toLowerCase();
         const filtered = allJobs.filter(j => {
           if (statusFilter === 'all' && j.status === 'lost') return false;
-          if (statusFilter !== 'all' && j.status !== statusFilter) return false;
+          else if (statusFilter === 'unpaid') {
+            if (j.status === 'lost' || calcJobMetrics(j).balanceDue <= 0.01) return false;
+          } else if (statusFilter !== 'all' && j.status !== statusFilter) return false;
           if (q) {
             const hay = `${j.title} ${j.client} ${j.address || ''}`.toLowerCase();
             if (!hay.includes(q)) return false;
@@ -3790,6 +4087,8 @@
                   <button type="button" data-quick-log="${escapeHtml(job.id)}" class="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-amber-500 hover:bg-amber-400 text-white transition">${escapeHtml(t('quickLog'))}</button>
                   <button type="button" data-edit-job="${escapeHtml(job.id)}" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">${escapeHtml(t('edit'))}</button>
                   <button type="button" data-print-quote="${escapeHtml(job.id)}" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">PDFs</button>
+                  <button type="button" data-job-photos="${escapeHtml(job.id)}" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Photos</button>
+                  <button type="button" data-sms-job="${escapeHtml(job.id)}" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition">Text</button>
                 </div>
                 <div class="flex items-center gap-1">
                   <button type="button" data-dup-job="${escapeHtml(job.id)}" title="Duplicate job" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
@@ -3824,6 +4123,30 @@
         });
         grid.querySelectorAll('[data-print-quote]').forEach(btn => {
           btn.addEventListener('click', () => openPrintPreview('job', btn.getAttribute('data-print-quote'), 'quote'));
+        });
+        grid.querySelectorAll('[data-job-photos]').forEach(btn => {
+          btn.addEventListener('click', () => openPhotosModal(btn.getAttribute('data-job-photos')));
+        });
+        grid.querySelectorAll('[data-sms-job]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const j = state.jobs.find(x => x.id === btn.getAttribute('data-sms-job'));
+            if (!j) return;
+            const m = calcJobMetrics(j);
+            const phone = (j.clientPhone || '').replace(/[^\d+]/g, '');
+            const nextDraw = (j.draws || []).find(d => !d.paid);
+            let body = '';
+            if (j.status === 'bid') {
+              body = `Hi ${j.client}, checking in on the ${formatCurrency(m.grandClientTotal)} quote for ${j.title}. Let me know if you have any questions or want to get on the schedule!`;
+            } else if (nextDraw) {
+              body = `Hi ${j.client}, friendly reminder that the ${nextDraw.label || 'progress'} draw of ${formatCurrency(nextDraw.amount)} for ${j.title} is due${nextDraw.dueDate ? ' on ' + formatDisplayDate(nextDraw.dueDate) : ''}.${state.business?.payInfo ? ' Pay via: ' + state.business.payInfo : ''}`;
+            } else if (m.balanceDue > 0.01) {
+              body = `Hi ${j.client}, your remaining balance for ${j.title} is ${formatCurrency(m.balanceDue)}.${state.business?.payInfo ? ' Pay via: ' + state.business.payInfo : ''} Thank you!`;
+            } else {
+              body = `Hi ${j.client}, thanks for your business on ${j.title}! Let me know if you ever need anything else.`;
+            }
+            const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
+            window.location.href = `sms:${phone}${sep}body=${encodeURIComponent(body)}`;
+          });
         });
         grid.querySelectorAll('[data-dup-job]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -4280,6 +4603,12 @@
         const rbSel = document.getElementById('laborRateQuickPick');
         rbSel.innerHTML = '<option value="">+ From Rate Book...</option>' +
           (state.rateBook || []).map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.role)} (${formatCurrency(r.rate)}/hr)</option>`).join('');
+
+        const pbSel = document.getElementById('matPriceQuickPick');
+        if (pbSel) {
+          pbSel.innerHTML = '<option value="">+ From Parts Book...</option>' +
+            (state.partsBook || []).map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${formatCurrency(p.cost)})</option>`).join('');
+        }
       }
 
       function renderModalLineItems() {
@@ -4557,6 +4886,29 @@
           });
         });
 
+        const pbHost = document.getElementById('partsBookListHost');
+        if (pbHost) {
+          const parts = state.partsBook || [];
+          pbHost.innerHTML = !parts.length
+            ? '<p class="text-xs text-slate-400 col-span-full">No saved materials or parts yet.</p>'
+            : parts.map(p => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+                  <span class="font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(p.name)}</span>
+                  <div class="flex items-center gap-2 flex-shrink-0">
+                    <strong class="text-emerald-600 dark:text-emerald-400">${formatCurrency(p.cost)}</strong>
+                    <button type="button" data-del-pb="${escapeHtml(p.id)}" class="text-slate-400 hover:text-rose-500 font-bold">&times;</button>
+                  </div>
+                </div>
+              `).join('');
+          pbHost.querySelectorAll('[data-del-pb]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.partsBook = (state.partsBook || []).filter(x => x.id !== btn.getAttribute('data-del-pb'));
+              saveState();
+              renderRateBookModal();
+            });
+          });
+        }
+
         const tplHost = document.getElementById('templatesListHost');
         const tpls = state.templates || [];
         tplHost.innerHTML = !tpls.length
@@ -4731,6 +5083,13 @@
           draftJob.labor.push({ id: 'l_' + Date.now(), role: '', estHrs: 0, estRate: 70, actHrs: 0, actRate: 70 });
           renderModalLineItems();
         });
+        document.getElementById('matPriceQuickPick').addEventListener('change', (e) => {
+          const p = (state.partsBook || []).find(x => x.id === e.target.value);
+          if (!p || !draftJob) return;
+          draftJob.materials.push({ id: 'm_' + Date.now(), name: p.name, est: p.cost, actual: 0 });
+          e.target.value = '';
+          renderModalLineItems();
+        });
         document.getElementById('laborRateQuickPick').addEventListener('change', (e) => {
           const r = (state.rateBook || []).find(x => x.id === e.target.value);
           if (!r || !draftJob) return;
@@ -4799,6 +5158,18 @@
         document.getElementById('openRateBookBtn').addEventListener('click', openRB);
         document.getElementById('openRateBookBtn2').addEventListener('click', openRB);
         document.getElementById('closeRateBookBtn').addEventListener('click', () => document.getElementById('rateBookModal').classList.add('hidden'));
+        document.getElementById('addPartForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('pbNameInput').value.trim();
+          const cost = parseFloat(document.getElementById('pbCostInput').value) || 0;
+          if (!name || cost <= 0) return;
+          if (!Array.isArray(state.partsBook)) state.partsBook = [];
+          state.partsBook.push({ id: 'pb_' + Date.now(), name, cost });
+          saveState();
+          document.getElementById('addPartForm').reset();
+          renderRateBookModal();
+          showToast('Material saved to Price Book');
+        });
         document.getElementById('addRateForm').addEventListener('submit', (e) => {
           e.preventDefault();
           const role = document.getElementById('rbRoleInput').value.trim();
@@ -4847,6 +5218,15 @@
           document.getElementById('bizEmail').value = b.email || '';
           document.getElementById('bizLicense').value = b.license || '';
           document.getElementById('bizTerms').value = b.terms || '';
+          document.getElementById('bizPayInfo').value = b.payInfo || '';
+          const lgPrev = document.getElementById('bizLogoPreview');
+          const lgClr = document.getElementById('clearBizLogoBtn');
+          if (b.logo) { lgPrev.src = b.logo; lgPrev.classList.remove('hidden'); lgClr.classList.remove('hidden'); }
+          else { lgPrev.classList.add('hidden'); lgClr.classList.add('hidden'); }
+          const qrPrev = document.getElementById('bizQrPreview');
+          const qrClr = document.getElementById('clearBizQrBtn');
+          if (b.payQr) { qrPrev.src = b.payQr; qrPrev.classList.remove('hidden'); qrClr.classList.remove('hidden'); }
+          else { qrPrev.classList.add('hidden'); qrClr.classList.add('hidden'); }
           document.getElementById('defOverhead').value = d.overheadPct ?? 8;
           document.getElementById('defContingency').value = d.contingencyPct ?? 5;
           document.getElementById('defTaxPct').value = d.taxPct ?? 8.25;
@@ -4857,10 +5237,12 @@
         document.getElementById('bizProfileForm').addEventListener('submit', (e) => {
           e.preventDefault();
           state.business = {
+            ...(state.business || {}),
             name: document.getElementById('bizName').value.trim(),
             phone: document.getElementById('bizPhone').value.trim(),
             email: document.getElementById('bizEmail').value.trim(),
             license: document.getElementById('bizLicense').value.trim(),
+            payInfo: document.getElementById('bizPayInfo').value.trim(),
             terms: document.getElementById('bizTerms').value.trim()
           };
           state.defaults = {
@@ -4895,6 +5277,72 @@
 
         // Touch Signature Pad
         bindSignaturePadEvents();
+        // Company Logo & Payment QR Uploads
+        document.getElementById('bizLogoInput').addEventListener('change', async (e) => {
+          const f = e.target.files?.[0]; if (!f) return;
+          try {
+            const url = await compressImageFile(f, 360, 0.85);
+            if (!state.business) state.business = {};
+            state.business.logo = url;
+            saveState();
+            const prev = document.getElementById('bizLogoPreview');
+            prev.src = url; prev.classList.remove('hidden');
+            document.getElementById('clearBizLogoBtn').classList.remove('hidden');
+            showToast('Company logo saved');
+          } catch (_) { showToast('Could not read logo image', 'error'); }
+          e.target.value = '';
+        });
+        document.getElementById('clearBizLogoBtn').addEventListener('click', () => {
+          if (state.business) state.business.logo = '';
+          saveState();
+          document.getElementById('bizLogoPreview').classList.add('hidden');
+          document.getElementById('clearBizLogoBtn').classList.add('hidden');
+          showToast('Logo removed', 'info');
+        });
+
+        document.getElementById('bizQrInput').addEventListener('change', async (e) => {
+          const f = e.target.files?.[0]; if (!f) return;
+          try {
+            const url = await compressImageFile(f, 360, 0.85);
+            if (!state.business) state.business = {};
+            state.business.payQr = url;
+            saveState();
+            const prev = document.getElementById('bizQrPreview');
+            prev.src = url; prev.classList.remove('hidden');
+            document.getElementById('clearBizQrBtn').classList.remove('hidden');
+            showToast('Payment QR saved for Invoices');
+          } catch (_) { showToast('Could not read QR image', 'error'); }
+          e.target.value = '';
+        });
+        document.getElementById('clearBizQrBtn').addEventListener('click', () => {
+          if (state.business) state.business.payQr = '';
+          saveState();
+          document.getElementById('bizQrPreview').classList.add('hidden');
+          document.getElementById('clearBizQrBtn').classList.add('hidden');
+          showToast('Payment QR removed', 'info');
+        });
+
+        // Jobsite Photos Modal Events
+        document.getElementById('closePhotosModalBtn').addEventListener('click', () => document.getElementById('photosModal').classList.add('hidden'));
+        document.getElementById('jobPhotoFileInput').addEventListener('change', async (e) => {
+          const f = e.target.files?.[0]; if (!f || !activePhotosJobId) return;
+          try {
+            const dataUrl = await compressImageFile(f, 800, 0.72);
+            await savePhotoForJob({
+              id: 'ph_' + Date.now(),
+              jobId: activePhotosJobId,
+              tag: document.getElementById('photoTagSelect').value || 'Progress',
+              note: document.getElementById('photoNoteInput').value.trim(),
+              dataUrl,
+              createdAt: Date.now()
+            });
+            document.getElementById('photoNoteInput').value = '';
+            renderJobPhotosGrid();
+            showToast('Photo saved to job');
+          } catch (_) { showToast('Could not save photo', 'error'); }
+          e.target.value = '';
+        });
+
 
         // Theme, Accent & Overflow Menu
         document.getElementById('themeToggleBtn').addEventListener('click', () => {
@@ -5008,7 +5456,7 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closeJobModal(); closeConfirm();
-            ['signatureModal', 'quickLogModal', 'rateBookModal', 'complianceModal', 'bizProfileModal', 'printModal', 'welcomeModal'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['photosModal', 'signatureModal', 'quickLogModal', 'rateBookModal', 'complianceModal', 'bizProfileModal', 'printModal', 'welcomeModal'].forEach(id => document.getElementById(id).classList.add('hidden'));
             moreDrop.classList.add('hidden');
           }
         });
