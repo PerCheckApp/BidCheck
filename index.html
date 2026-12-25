@@ -693,6 +693,7 @@
             <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 inline-flex items-center justify-center text-xs font-bold">1</span>
               Job Costing Overview
+              <button type="button" data-help-key="overview" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button>
             </h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Live Estimated vs. Actual costs (incl. Overhead &amp; Contingency), Net Profit, and Margin alerts.</p>
           </div>
@@ -740,6 +741,10 @@
           <button id="openRateBookBtn2" type="button" class="h-9 px-3 inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition">
             Rates &amp; Templates
           </button>
+          <button id="openTradeToolBtn" type="button" class="h-9 px-3 inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 text-xs font-bold transition">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span id="openTradeToolLabel">Takeoff Calc</span>
+          </button>
           <button id="openNewJobBtn2" type="button" class="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
             + Add Job
           </button>
@@ -763,7 +768,7 @@
       <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 id="calendarTabTitle" class="text-lg font-bold text-slate-900 dark:text-white">Job &amp; Payment Calendar</h2>
+            <div class="flex items-center gap-2"><h2 id="calendarTabTitle" class="text-lg font-bold text-slate-900 dark:text-white">Job &amp; Payment Calendar</h2><button type="button" data-help-key="calendar" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button></div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tap any day to inspect job start/due dates, draw payments, and COI expirations.</p>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
@@ -795,6 +800,7 @@
             <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <span class="w-6 h-6 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 inline-flex items-center justify-center text-xs font-bold">!</span>
               Subcontractor COI &amp; License Reminders
+              <button type="button" data-help-key="coi" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button>
             </h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Track General Liability COIs, Workers Comp, and trade licenses before they lapse.</p>
           </div>
@@ -821,7 +827,7 @@
         <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Costs by Category</h2>
+              <div class="flex items-center gap-2"><h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Costs by Category</h2><button type="button" data-help-key="breakdown" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button></div>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Materials, Labor, Subcontractors, Equipment, and Permits.</p>
             </div>
             <div id="breakdownCostModeGroup" class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex-shrink-0">
@@ -837,7 +843,7 @@
 
         <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Job Margin Health</h3>
+            <div class="flex items-center gap-2"><h3 class="text-base font-bold text-slate-900 dark:text-white">Job Margin Health</h3><button type="button" data-help-key="margins" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button></div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Profit margin % by active job (red flags jobs below target).</p>
           </div>
           <div id="breakdownJobMargins" class="space-y-4"></div>
@@ -847,7 +853,7 @@
       <!-- Estimated vs Actual Variance -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
         <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">Estimated vs. Actual Cost Variance</h3>
+          <div class="flex items-center gap-2"><h3 class="text-base font-bold text-slate-900 dark:text-white">Estimated vs. Actual Cost Variance</h3><button type="button" data-help-key="variance" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button></div>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Spot which cost categories are creeping over your original bids.</p>
         </div>
         <div id="breakdownVarianceGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
@@ -857,7 +863,7 @@
       <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Subcontractor 1099-NEC Tracker</h3>
+            <div class="flex items-center gap-2"><h3 class="text-base font-bold text-slate-900 dark:text-white">Subcontractor 1099-NEC Tracker</h3><button type="button" data-help-key="sub1099" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button></div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Automatically totals actual payments per subcontractor across all jobs and flags anyone &ge; $600.</p>
           </div>
           <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">IRS Threshold: $600</span>
@@ -915,7 +921,7 @@
         <!-- Section A: Client & Bid Details -->
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Client &amp; Bid Details</h4>
+            <div class="flex items-center gap-1.5"><h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Client &amp; Bid Details</h4><button type="button" data-help-key="bid_details" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button></div>
             <!-- Reverse Bid Calculator (Target Margin -> Bid Price) -->
             <div class="inline-flex items-center gap-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-xl px-2.5 py-1">
               <span class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">Target Margin:</span>
@@ -990,7 +996,7 @@
         <!-- Section B: Dates & Custom Draw Schedule -->
         <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Schedule &amp; Custom Draw Payments</h4>
+            <div class="flex items-center gap-1.5"><h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Schedule &amp; Custom Draw Payments</h4><button type="button" data-help-key="draws" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button></div>
             <div class="flex items-center gap-1.5">
               <button type="button" id="presetDrawsBtn" class="px-2 py-1 text-[11px] font-semibold rounded-lg border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 transition">30 / 40 / 30 Split</button>
               <button type="button" id="addDrawRowBtn" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25 transition">+ Add Draw</button>
@@ -1058,7 +1064,7 @@
         <!-- Section G: Change Orders -->
         <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Change Orders (+Client $ / +Cost $)</h4>
+            <div class="flex items-center gap-1.5"><h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Change Orders (+Client $ / +Cost $)</h4><button type="button" data-help-key="change_orders" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button></div>
             <button type="button" id="addCoRowBtn" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition">+ Add Change Order</button>
           </div>
           <div id="coRowsHost" class="space-y-2"></div>
@@ -1067,7 +1073,7 @@
         <!-- Section H: Jobsite Punch List -->
         <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Jobsite Punch List</h4>
+            <div class="flex items-center gap-1.5"><h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Jobsite Punch List</h4><button type="button" data-help-key="punch_list" aria-label="What does this do?" title="What does this do?" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button></div>
             <button type="button" id="addPunchRowBtn" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition">+ Add Task</button>
           </div>
           <div id="punchRowsHost" class="space-y-2"></div>
@@ -1345,7 +1351,7 @@
     <div class="w-full max-w-4xl max-h-[92vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
       <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <h3 id="printModalTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Printable PDF Preview</h3>
+          <div class="flex items-center gap-1.5"><h3 id="printModalTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Printable PDF Preview</h3><button type="button" data-help-key="customer_pdf" aria-label="How Customer PDFs work" title="How Customer PDFs work" class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 inline-flex items-center justify-center text-[11px] font-extrabold transition flex-shrink-0">?</button></div>
           <div id="printModeToggle" class="hidden inline-flex flex-wrap p-0.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
             <button type="button" data-pmode="quote" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white transition">Client Quote</button>
             <button type="button" data-pmode="invoice" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition">Invoice</button>
@@ -1455,8 +1461,13 @@
           <div class="pointer-events-none absolute left-4 right-4 bottom-6 border-b border-slate-300"></div>
         </div>
 
+        <label id="sigApplyAllWrap" class="hidden flex items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 cursor-pointer select-none">
+          <input id="sigApplyAllCheckbox" type="checkbox" class="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500" />
+          <span>Apply to all Quotes &amp; Change Orders</span>
+        </label>
+
         <p id="sigRoleHelp" class="text-[11px] text-slate-500 dark:text-slate-400">
-          Contractor signature saves to your Business Profile and auto-fills on all quotes &amp; change orders.
+          Saves only to this job's Quote or Change Order.
         </p>
 
         <div class="flex items-center justify-between gap-2 pt-1">
@@ -1500,6 +1511,84 @@
           </label>
         </div>
         <div id="jobPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 11: TRADE-SPECIFIC MINI-TOOL (ADAPTS AUTOMATICALLY TO ?trade=)    -->
+  <!-- ======================================================================= -->
+  <div id="tradeToolModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[90vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
+        <div class="min-w-0">
+          <h3 id="tradeToolTitle" class="text-base font-bold text-slate-900 dark:text-white truncate">Trade Calculator</h3>
+          <p id="tradeToolSub" class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5"></p>
+        </div>
+        <button id="closeTradeToolBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="px-5 py-2.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 flex-shrink-0">
+        <label for="ttJobSelect" class="text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">Apply to Job:</label>
+        <select id="ttJobSelect" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"></select>
+      </div>
+      <div id="tradeToolBody" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 12: SECTION HELP (?) EXPLAINER                                    -->
+  <!-- ======================================================================= -->
+  <div id="helpInfoModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-5 space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white inline-flex items-center justify-center text-xs font-extrabold flex-shrink-0">?</span>
+          <h3 id="helpInfoTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Section Guide</h3>
+        </div>
+        <button id="closeHelpInfoBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <p id="helpInfoBody" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="pt-1 flex justify-end">
+        <button id="okHelpInfoBtn" type="button" class="px-4 py-1.5 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 13: QUICK TEXT CLIENT (PROGRESS UPDATE / QUOTE / DRAW / OMW)      -->
+  <!-- ======================================================================= -->
+  <div id="smsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Quick Text Client</h3>
+          <p id="smsModalJobName" class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5"></p>
+        </div>
+        <button id="closeSmsModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <div id="smsTemplateGroup" class="grid grid-cols-2 gap-2">
+          <button type="button" data-sms-tpl="progress" class="px-3 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white transition">Progress Update</button>
+          <button type="button" data-sms-tpl="payment" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Draw / Balance</button>
+          <button type="button" data-sms-tpl="quote" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Quote Follow-Up</button>
+          <button type="button" data-sms-tpl="omw" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">On My Way</button>
+        </div>
+        <div>
+          <label for="smsMessageBox" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Message Preview (editable)</label>
+          <textarea id="smsMessageBox" rows="4" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"></textarea>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="copySmsBtn" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Copy Text</button>
+          <button id="sendSmsNowBtn" type="button" class="flex-1 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition">Open in Messages (SMS)</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1631,8 +1720,8 @@
           clientSigBtn: 'Client Signature',
           contractorSigBtn: 'Contractor Signature',
           sigPlaceholder: 'Sign here',
-          sigHelpClient: 'Client signature embeds directly on this job\'s Quote or Change Order PDF.',
-          sigHelpContractor: 'Contractor signature saves to your Business Profile and auto-fills on all Quotes & Change Orders.',
+          sigHelpClient: 'Client signature saves strictly to this document (Quote and Change Order stay separate).',
+          sigHelpContractor: 'Signs only this document unless you check "Apply to all" to auto-fill every Quote & Change Order.',
           clear: 'Clear',
           deleteSaved: 'Delete Saved',
           saveSig: 'Save Signature',
@@ -3359,6 +3448,22 @@
             </div>
             </div>
 
+            ${(job.hvacEquipment && (job.hvacEquipment.condModel || job.hvacEquipment.condSerial || job.hvacEquipment.ahModel || job.hvacEquipment.ahSerial)) ? `
+              <div style="font-size:10.5px;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#f8fafc;margin-bottom:10px;">
+                <div style="font-size:9.5px;font-weight:800;text-transform:uppercase;color:#0284c7;margin-bottom:4px;">${getPdfLang() === 'es' ? 'Registro de Equipo Instalado y Garantía' : 'Installed Equipment & Warranty Record'}</div>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
+                  ${(job.hvacEquipment.condModel || job.hvacEquipment.condSerial) ? `<div><strong>Condenser / Outdoor:</strong><br/>Model: ${escapeHtml(job.hvacEquipment.condModel || '—')} · S/N: ${escapeHtml(job.hvacEquipment.condSerial || '—')}</div>` : ''}
+                  ${(job.hvacEquipment.ahModel || job.hvacEquipment.ahSerial) ? `<div><strong>Air Handler / Furnace:</strong><br/>Model: ${escapeHtml(job.hvacEquipment.ahModel || '—')} · S/N: ${escapeHtml(job.hvacEquipment.ahSerial || '—')}</div>` : ''}
+                </div>
+              </div>
+            ` : ''}
+
+            ${job.tradeNote ? `
+              <div style="font-size:10.5px;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#f8fafc;margin-bottom:10px;">
+                <strong style="color:#4f46e5;">${getPdfLang() === 'es' ? 'Notas Técnicas / Circuito' : 'Technical / Job Notes'}:</strong> ${escapeHtml(job.tradeNote)}
+              </div>
+            ` : ''}
+
             <div style="font-size:10.5px;color:#475569;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;background:#f8fafc;">
               <strong style="color:#0f172a;">${escapeHtml(tp('pdfTerms'))}:</strong> ${escapeHtml(biz.terms || 'Payment due per draw schedule.')}
             </div>
@@ -3366,7 +3471,7 @@
             ${!isInvoice ? `
               <div class="bc-sig-grid">
                 ${renderSigLineHtml(job.clientSignature, job.clientSignedAt, `${escapeHtml(tp('pdfClientSig'))} (${escapeHtml(job.client)})`)}
-                ${renderSigLineHtml(biz.signature, biz.signedAt, `${escapeHtml(tp('pdfContractorSig'))} (${escapeHtml(biz.name || 'Contractor')})`)}
+                ${renderSigLineHtml(job.contractorQuoteSig || biz.signature, job.contractorQuoteSig ? job.contractorQuoteSignedAt : biz.signedAt, `${escapeHtml(tp('pdfContractorSig'))} (${escapeHtml(biz.name || 'Contractor')})`)}
               </div>
             ` : ''}
           </div>
@@ -3420,8 +3525,8 @@
               ${escapeHtml(tp('pdfCoLegal'))}
             </div>
             <div class="bc-sig-grid">
-              ${renderSigLineHtml(job.coSignature || job.clientSignature, job.coSignedAt || job.clientSignedAt, escapeHtml(tp('pdfCoAuthSig')))}
-              ${renderSigLineHtml(biz.signature, biz.signedAt, escapeHtml(tp('pdfContractorSig')))}
+              ${renderSigLineHtml(job.coSignature, job.coSignedAt, escapeHtml(tp('pdfCoAuthSig')))}
+              ${renderSigLineHtml(job.contractorCoSig || biz.signature, job.contractorCoSig ? job.contractorCoSignedAt : biz.signedAt, escapeHtml(tp('pdfContractorSig')))}
             </div>
           </div>
         `;
@@ -3561,7 +3666,7 @@
           sigBtn.classList.toggle('hidden', !canSign);
           if (canSign) {
             const jObj = state.jobs.find(j => j.id === jobId);
-            const hasSig = mode === 'changeorder' ? Boolean(jObj && (jObj.coSignature || jObj.clientSignature)) : Boolean(jObj && jObj.clientSignature);
+            const hasSig = mode === 'changeorder' ? Boolean(jObj && jObj.coSignature) : Boolean(jObj && jObj.clientSignature);
             if (sigBtnTxt) sigBtnTxt.textContent = hasSig ? t('signedCheck') : t('signOnScreen');
           }
         }
@@ -3723,11 +3828,17 @@
       }
 
       function getCurrentSavedSig() {
-        if (sigRole === 'contractor') return state.business?.signature || '';
         const job = state.jobs.find(j => j.id === activePrintContext.jobId);
+        if (sigRole === 'contractor') {
+          if (job) {
+            const docSig = activePrintContext.mode === 'changeorder' ? job.contractorCoSig : job.contractorQuoteSig;
+            if (docSig) return docSig;
+          }
+          return state.business?.signature || '';
+        }
         if (!job) return '';
         return activePrintContext.mode === 'changeorder'
-          ? (job.coSignature || job.clientSignature || '')
+          ? (job.coSignature || '')
           : (job.clientSignature || '');
       }
 
@@ -3739,6 +3850,14 @@
             ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white transition'
             : 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition';
         });
+        const applyWrap = document.getElementById('sigApplyAllWrap');
+        const applyCb = document.getElementById('sigApplyAllCheckbox');
+        if (applyWrap) applyWrap.classList.toggle('hidden', sigRole !== 'contractor');
+        if (applyCb && sigRole === 'contractor') {
+          const job = state.jobs.find(j => j.id === activePrintContext.jobId);
+          const hasDocSig = Boolean(job && (activePrintContext.mode === 'changeorder' ? job.contractorCoSig : job.contractorQuoteSig));
+          applyCb.checked = Boolean(!hasDocSig && state.business?.signature);
+        }
         const helpEl = document.getElementById('sigRoleHelp');
         if (helpEl) helpEl.textContent = sigRole === 'contractor' ? t('sigHelpContractor') : t('sigHelpClient');
 
@@ -3823,48 +3942,71 @@
         });
 
         document.getElementById('removeSavedSigBtn').addEventListener('click', () => {
+          const job = state.jobs.find(j => j.id === activePrintContext.jobId);
           if (sigRole === 'contractor') {
-            if (state.business) { state.business.signature = ''; state.business.signedAt = ''; }
-          } else {
-            const job = state.jobs.find(j => j.id === activePrintContext.jobId);
+            const applyAll = Boolean(document.getElementById('sigApplyAllCheckbox')?.checked);
+            const hadDocSig = Boolean(job && (activePrintContext.mode === 'changeorder' ? job.contractorCoSig : job.contractorQuoteSig));
             if (job) {
-              if (activePrintContext.mode === 'changeorder') { job.coSignature = ''; job.coSignedAt = ''; }
-              else { job.clientSignature = ''; job.clientSignedAt = ''; }
+              if (activePrintContext.mode === 'changeorder') { job.contractorCoSig = ''; job.contractorCoSignedAt = ''; }
+              else { job.contractorQuoteSig = ''; job.contractorQuoteSignedAt = ''; }
             }
+            if ((applyAll || !hadDocSig) && state.business) {
+              state.business.signature = '';
+              state.business.signedAt = '';
+            }
+          } else if (job) {
+            if (activePrintContext.mode === 'changeorder') { job.coSignature = ''; job.coSignedAt = ''; }
+            else { job.clientSignature = ''; job.clientSignedAt = ''; }
           }
           saveState();
           setSigRoleUI(sigRole);
           openPrintPreview('job', activePrintContext.jobId, activePrintContext.mode);
-          showToast(getLang() === 'es' ? 'Firma eliminada' : 'Signature removed', 'info');
+          showToast('Signature removed', 'info');
         });
 
         document.getElementById('saveSigBtn').addEventListener('click', () => {
           if (!sigHasStroke) {
-            showToast(getLang() === 'es' ? 'Por favor firme primero.' : 'Please sign first.', 'error');
+            showToast('Please sign first.', 'error');
             return;
           }
           const dataUrl = canvas.toDataURL('image/png');
           const todayStr = new Date().toLocaleDateString();
+          const job = state.jobs.find(j => j.id === activePrintContext.jobId);
+          let msg = 'Signature embedded on PDF';
           if (sigRole === 'contractor') {
-            if (!state.business) state.business = {};
-            state.business.signature = dataUrl;
-            state.business.signedAt = todayStr;
-          } else {
-            const job = state.jobs.find(j => j.id === activePrintContext.jobId);
-            if (job) {
-              if (activePrintContext.mode === 'changeorder') {
-                job.coSignature = dataUrl;
-                job.coSignedAt = todayStr;
-              } else {
-                job.clientSignature = dataUrl;
-                job.clientSignedAt = todayStr;
+            const applyAll = Boolean(document.getElementById('sigApplyAllCheckbox')?.checked);
+            if (applyAll) {
+              if (!state.business) state.business = {};
+              state.business.signature = dataUrl;
+              state.business.signedAt = todayStr;
+              if (job) {
+                if (activePrintContext.mode === 'changeorder') { job.contractorCoSig = ''; job.contractorCoSignedAt = ''; }
+                else { job.contractorQuoteSig = ''; job.contractorQuoteSignedAt = ''; }
               }
+              msg = 'Contractor signature applied to all documents';
+            } else if (job) {
+              if (activePrintContext.mode === 'changeorder') {
+                job.contractorCoSig = dataUrl;
+                job.contractorCoSignedAt = todayStr;
+              } else {
+                job.contractorQuoteSig = dataUrl;
+                job.contractorQuoteSignedAt = todayStr;
+              }
+              msg = 'Contractor signature saved to this document';
+            }
+          } else if (job) {
+            if (activePrintContext.mode === 'changeorder') {
+              job.coSignature = dataUrl;
+              job.coSignedAt = todayStr;
+            } else {
+              job.clientSignature = dataUrl;
+              job.clientSignedAt = todayStr;
             }
           }
           saveState();
           document.getElementById('signatureModal').classList.add('hidden');
           openPrintPreview('job', activePrintContext.jobId, activePrintContext.mode);
-          showToast(getLang() === 'es' ? 'Firma guardada en el PDF' : 'Signature embedded on PDF');
+          showToast(msg);
         });
       }
 
@@ -4149,25 +4291,7 @@
           btn.addEventListener('click', () => openPhotosModal(btn.getAttribute('data-job-photos')));
         });
         grid.querySelectorAll('[data-sms-job]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const j = state.jobs.find(x => x.id === btn.getAttribute('data-sms-job'));
-            if (!j) return;
-            const m = calcJobMetrics(j);
-            const phone = (j.clientPhone || '').replace(/[^\d+]/g, '');
-            const nextDraw = (j.draws || []).find(d => !d.paid);
-            let body = '';
-            if (j.status === 'bid') {
-              body = `Hi ${j.client}, checking in on the ${formatCurrency(m.grandClientTotal)} quote for ${j.title}. Let me know if you have any questions or want to get on the schedule!`;
-            } else if (nextDraw) {
-              body = `Hi ${j.client}, friendly reminder that the ${nextDraw.label || 'progress'} draw of ${formatCurrency(nextDraw.amount)} for ${j.title} is due${nextDraw.dueDate ? ' on ' + formatDisplayDate(nextDraw.dueDate) : ''}.${state.business?.payInfo ? ' Pay via: ' + state.business.payInfo : ''}`;
-            } else if (m.balanceDue > 0.01) {
-              body = `Hi ${j.client}, your remaining balance for ${j.title} is ${formatCurrency(m.balanceDue)}.${state.business?.payInfo ? ' Pay via: ' + state.business.payInfo : ''} Thank you!`;
-            } else {
-              body = `Hi ${j.client}, thanks for your business on ${j.title}! Let me know if you ever need anything else.`;
-            }
-            const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
-            window.location.href = `sms:${phone}${sep}body=${encodeURIComponent(body)}`;
-          });
+          btn.addEventListener('click', () => openSmsModal(btn.getAttribute('data-sms-job')));
         });
         grid.querySelectorAll('[data-dup-job]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -4177,6 +4301,10 @@
             copy.id = 'job_' + Date.now();
             copy.title = `${orig.title} (Copy)`;
             copy.status = 'bid';
+            copy.clientSignature = ''; copy.clientSignedAt = '';
+            copy.coSignature = ''; copy.coSignedAt = '';
+            copy.contractorQuoteSig = ''; copy.contractorQuoteSignedAt = '';
+            copy.contractorCoSig = ''; copy.contractorCoSignedAt = '';
             state.jobs.unshift(copy);
             saveState();
             renderAll();
@@ -4981,6 +5109,531 @@
         }
       }
 
+
+      // =========================================================================
+      // TRADE-SPECIFIC MINI-TOOLS ENGINE (?trade=gc|handyman|electrician|plumber|hvac)
+      // =========================================================================
+      const TRADE_TOOL_META = {
+        gc: { btn: 'Takeoff Calc', title: 'Sq. Ft. + Waste % Takeoff Calculator', sub: 'Calculate tile, flooring, drywall, or paint with waste cushion and drop straight into Materials.' },
+        handyman: { btn: 'Trip Fee Calc', title: 'Minimum Service Call & Trip Fee', sub: 'Protect margins on quick 1-hour repairs with a standard trip charge & minimum bid.' },
+        electrician: { btn: 'Wire & NEC', title: 'NEC Wire Gauge & Breaker Lookup', sub: 'Quick copper/aluminum ampacity sizing + panel circuit notes that print on PDFs.' },
+        plumber: { btn: 'Fixture Calc', title: 'Dispatch Fee & Fixture Estimator', sub: 'Price repipes by fixture count and toggle your diagnostic/camera dispatch fee.' },
+        hvac: { btn: 'BTU & Serial #', title: 'BTU / Tonnage & Equipment Serial #', sub: 'Estimate system tonnage from sq. ft. and save Model/Serial #s onto Client Invoices.' }
+      };
+
+      const NEC_WIRE_TABLE = {
+        15:  { cu: '14 AWG', al: '12 AWG', gnd: '14 AWG Cu', note: 'Lighting / standard 15A receptacles' },
+        20:  { cu: '12 AWG', al: '10 AWG', gnd: '12 AWG Cu', note: 'Kitchen, bath, garage & general 20A circuits' },
+        30:  { cu: '10 AWG', al: '8 AWG',  gnd: '10 AWG Cu', note: 'Electric dryer, water heater, 30A RV' },
+        40:  { cu: '8 AWG',  al: '6 AWG',  gnd: '10 AWG Cu', note: 'Electric range / cooktop, small AC' },
+        50:  { cu: '6 AWG',  al: '4 AWG',  gnd: '10 AWG Cu', note: '50A range, welder, NEMA 14-50 EV outlet' },
+        60:  { cu: '6 AWG THHN / 4 NM-B', al: '4 AWG', gnd: '10 AWG Cu', note: 'Hardwired 48A EV charger (125% continuous)' },
+        100: { cu: '3 AWG (4 AWG res. svc)', al: '1 AWG (2 AWG res. svc)', gnd: '8 AWG Cu', note: '100A subpanel or residential feeder' },
+        125: { cu: '1 AWG',  al: '2/0 AWG', gnd: '6 AWG Cu', note: '125A feeder / subpanel' },
+        150: { cu: '1/0 AWG', al: '3/0 AWG', gnd: '6 AWG Cu', note: '150A residential service' },
+        200: { cu: '2/0 AWG', al: '4/0 AWG', gnd: '4 AWG Cu', note: '200A residential main service upgrade' }
+      };
+
+      function getSelectedTradeToolJob() {
+        const sel = document.getElementById('ttJobSelect');
+        if (!sel || !sel.value) return null;
+        return (state.jobs || []).find(j => j.id === sel.value) || null;
+      }
+
+      function populateTradeToolJobSelect() {
+        const sel = document.getElementById('ttJobSelect');
+        if (!sel) return;
+        const activeJobs = (state.jobs || []).filter(j => j.status !== 'lost');
+        sel.innerHTML = activeJobs.length
+          ? activeJobs.map(j => `<option value="${escapeHtml(j.id)}">${escapeHtml(j.title)} — ${escapeHtml(j.client)}</option>`).join('')
+          : '<option value="">No active jobs (create a job first)</option>';
+      }
+
+      function renderTradeToolBody() {
+        const body = document.getElementById('tradeToolBody');
+        if (!body) return;
+        const job = getSelectedTradeToolJob();
+
+        if (ACTIVE_TRADE === 'handyman') {
+          body.innerHTML = `
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Trip / Dispatch Fee ($)</label>
+                <input id="ttHmTrip" type="number" step="5" min="0" value="95" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">1st-Hour Minimum ($)</label>
+                <input id="ttHmMin" type="number" step="5" min="0" value="85" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Extra Hours</label>
+                <input id="ttHmHrs" type="number" step="0.5" min="0" value="0" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Hourly Rate ($/hr)</label>
+                <input id="ttHmRate" type="number" step="5" min="0" value="85" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+              <input id="ttHmAfter" type="checkbox" class="w-4 h-4 rounded text-indigo-600" />
+              <span>After-Hours / Same-Day Emergency (+$50)</span>
+            </label>
+            <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3.5 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-300 block">Minimum Service Call Total</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Protects drive time &amp; setup on small jobs</span>
+              </div>
+              <strong id="ttHmTotal" class="text-xl font-extrabold text-amber-700 dark:text-amber-300">$180.00</strong>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="ttHmAddTripBtn" class="flex-1 py-2.5 px-3 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">Add Trip Fee to Job Bid</button>
+              <button type="button" id="ttHmSetMinBtn" class="flex-1 py-2.5 px-3 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Set Bid to Minimum</button>
+            </div>
+          `;
+          const calcHm = () => {
+            const trip = parseFloat(document.getElementById('ttHmTrip').value) || 0;
+            const min1 = parseFloat(document.getElementById('ttHmMin').value) || 0;
+            const hrs = parseFloat(document.getElementById('ttHmHrs').value) || 0;
+            const rate = parseFloat(document.getElementById('ttHmRate').value) || 0;
+            const after = document.getElementById('ttHmAfter').checked ? 50 : 0;
+            const tot = trip + min1 + (hrs * rate) + after;
+            document.getElementById('ttHmTotal').textContent = formatCurrency(tot);
+            return { trip, tot, after };
+          };
+          ['ttHmTrip', 'ttHmMin', 'ttHmHrs', 'ttHmRate', 'ttHmAfter'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcHm);
+            document.getElementById(id).addEventListener('change', calcHm);
+          });
+          calcHm();
+          document.getElementById('ttHmAddTripBtn').addEventListener('click', () => {
+            const j = getSelectedTradeToolJob(); if (!j) return showToast('Create a job first', 'error');
+            const { trip, after } = calcHm();
+            const addAmt = trip + after;
+            j.bidPrice = (Number(j.bidPrice) || 0) + addAmt;
+            j.tradeNote = `Includes ${formatCurrency(addAmt)} Trip / Service Call Fee.`;
+            saveState(); renderAll();
+            document.getElementById('tradeToolModal').classList.add('hidden');
+            showToast(`Added ${formatCurrency(addAmt)} trip fee to ${j.title}`);
+          });
+          document.getElementById('ttHmSetMinBtn').addEventListener('click', () => {
+            const j = getSelectedTradeToolJob(); if (!j) return showToast('Create a job first', 'error');
+            const { tot } = calcHm();
+            j.bidPrice = tot;
+            j.tradeNote = `Minimum Service Call / Trip Fee pricing applied (${formatCurrency(tot)}).`;
+            saveState(); renderAll();
+            document.getElementById('tradeToolModal').classList.add('hidden');
+            showToast(`Bid set to ${formatCurrency(tot)}`);
+          });
+          return;
+        }
+
+        if (ACTIVE_TRADE === 'electrician') {
+          body.innerHTML = `
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Breaker Amps</label>
+                <select id="ttElAmps" class="w-full px-2.5 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
+                  ${Object.keys(NEC_WIRE_TABLE).map(a => `<option value="${a}" ${a === '60' ? 'selected' : ''}>${a}A</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Conductor</label>
+                <select id="ttElMat" class="w-full px-2.5 py-2 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
+                  <option value="cu">Copper</option>
+                  <option value="al">Aluminum</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Run Dist (ft)</label>
+                <input id="ttElDist" type="number" step="5" min="5" value="50" class="w-full px-2.5 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <div id="ttElResult" class="rounded-xl bg-indigo-500/10 border border-indigo-500/25 p-3.5 space-y-1 text-xs"></div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Panel Circuit / Technical Note (Prints on Quote &amp; Invoice PDF)</label>
+              <textarea id="ttElNote" rows="2" maxlength="200" placeholder="e.g., 60A 2-pole breaker in Slot 14/16, 6 AWG Cu THHN in 3/4&quot; EMT" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">${escapeHtml(job?.tradeNote || '')}</textarea>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="ttElInsertBtn" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Fill Spec into Note</button>
+              <button type="button" id="ttElSaveBtn" class="flex-1 py-2 px-3 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">Save Note to Job PDF</button>
+            </div>
+          `;
+          const calcEl = () => {
+            const amps = document.getElementById('ttElAmps').value;
+            const mat = document.getElementById('ttElMat').value;
+            const dist = parseFloat(document.getElementById('ttElDist').value) || 0;
+            const row = NEC_WIRE_TABLE[amps] || NEC_WIRE_TABLE[20];
+            const wire = mat === 'al' ? row.al : row.cu;
+            const vdWarn = dist > 100 ? '<div class="text-amber-600 dark:text-amber-400 font-bold mt-1">⚠ Run &gt; 100 ft: Consider upsizing 1 gauge for 3% voltage drop.</div>' : '';
+            document.getElementById('ttElResult').innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-600 dark:text-slate-300">Recommended Wire (${amps}A ${mat === 'al' ? 'Al' : 'Cu'})</span>
+                <strong class="text-base text-indigo-700 dark:text-indigo-300">${wire}</strong>
+              </div>
+              <div class="text-slate-500 dark:text-slate-400">Equipment Ground: <strong>${row.gnd}</strong> · ${row.note}</div>
+              ${vdWarn}
+            `;
+            return `${amps}A circuit: ${wire} (${mat === 'al' ? 'Aluminum' : 'Copper'}), ${row.gnd} ground, ${dist}ft run.`;
+          };
+          ['ttElAmps', 'ttElMat', 'ttElDist'].forEach(id => {
+            document.getElementById(id).addEventListener('change', calcEl);
+            document.getElementById(id).addEventListener('input', calcEl);
+          });
+          calcEl();
+          document.getElementById('ttElInsertBtn').addEventListener('click', () => {
+            document.getElementById('ttElNote').value = calcEl();
+          });
+          document.getElementById('ttElSaveBtn').addEventListener('click', () => {
+            const j = getSelectedTradeToolJob(); if (!j) return showToast('Create a job first', 'error');
+            j.tradeNote = document.getElementById('ttElNote').value.trim();
+            saveState(); renderAll();
+            document.getElementById('tradeToolModal').classList.add('hidden');
+            showToast('Circuit note saved to Job PDF');
+          });
+          return;
+        }
+
+        if (ACTIVE_TRADE === 'plumber') {
+          body.innerHTML = `
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Dispatch / Camera Fee ($)</label>
+                <input id="ttPlDisp" type="number" step="5" min="0" value="89" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Rate per Fixture ($)</label>
+                <input id="ttPlFixRate" type="number" step="25" min="0" value="650" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+              <input id="ttPlWaive" type="checkbox" checked class="w-4 h-4 rounded text-emerald-600" />
+              <span>Waive dispatch fee if client approves job</span>
+            </label>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Toilets</label>
+                <input id="ttPlToil" type="number" min="0" value="2" class="w-full px-2 py-1.5 text-sm font-bold text-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Sinks</label>
+                <input id="ttPlSink" type="number" min="0" value="3" class="w-full px-2 py-1.5 text-sm font-bold text-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Showers</label>
+                <input id="ttPlShow" type="number" min="0" value="2" class="w-full px-2 py-1.5 text-sm font-bold text-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Hose/WH</label>
+                <input id="ttPlMisc" type="number" min="0" value="2" class="w-full px-2 py-1.5 text-sm font-bold text-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/25 p-3.5 flex items-center justify-between">
+              <div>
+                <span id="ttPlSummary" class="text-xs font-bold text-emerald-700 dark:text-emerald-300 block">9 Fixtures × $650</span>
+                <span id="ttPlDispNote" class="text-[11px] text-slate-500 dark:text-slate-400">Dispatch fee waived upon approval</span>
+              </div>
+              <strong id="ttPlTotal" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300">$5,850.00</strong>
+            </div>
+            <button type="button" id="ttPlApplyBtn" class="w-full py-2.5 px-4 text-xs sm:text-sm font-bold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition">Add Fixture Estimate to Job Materials</button>
+          `;
+          const calcPl = () => {
+            const disp = parseFloat(document.getElementById('ttPlDisp').value) || 0;
+            const rate = parseFloat(document.getElementById('ttPlFixRate').value) || 0;
+            const waive = document.getElementById('ttPlWaive').checked;
+            const cnt = (parseInt(document.getElementById('ttPlToil').value)||0)
+              + (parseInt(document.getElementById('ttPlSink').value)||0)
+              + (parseInt(document.getElementById('ttPlShow').value)||0)
+              + (parseInt(document.getElementById('ttPlMisc').value)||0);
+            const tot = (cnt * rate) + (waive ? 0 : disp);
+            document.getElementById('ttPlSummary').textContent = `${cnt} Fixtures × ${formatCurrency(rate)}`;
+            document.getElementById('ttPlDispNote').textContent = waive ? `Includes ${formatCurrency(disp)} dispatch fee (waived if hired)` : `Includes +${formatCurrency(disp)} dispatch / diagnostic fee`;
+            document.getElementById('ttPlTotal').textContent = formatCurrency(tot);
+            return { cnt, tot, disp, waive };
+          };
+          ['ttPlDisp', 'ttPlFixRate', 'ttPlWaive', 'ttPlToil', 'ttPlSink', 'ttPlShow', 'ttPlMisc'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcPl);
+            document.getElementById(id).addEventListener('change', calcPl);
+          });
+          calcPl();
+          document.getElementById('ttPlApplyBtn').addEventListener('click', () => {
+            const j = getSelectedTradeToolJob(); if (!j) return showToast('Create a job first', 'error');
+            const { cnt, tot, disp, waive } = calcPl();
+            j.materials.push({ id: 'm_' + Date.now(), name: `Fixture Repipe / Rough-In (${cnt} fixtures)`, est: tot, actual: 0 });
+            j.tradeNote = waive ? `${formatCurrency(disp)} diagnostic/dispatch fee waived with job approval.` : `Includes ${formatCurrency(disp)} diagnostic/dispatch fee.`;
+            saveState(); renderAll();
+            document.getElementById('tradeToolModal').classList.add('hidden');
+            showToast(`Added ${cnt}-fixture estimate to ${j.title}`);
+          });
+          return;
+        }
+
+        if (ACTIVE_TRADE === 'hvac') {
+          const eq = job?.hvacEquipment || {};
+          body.innerHTML = `
+            <div class="space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Home Sq. Ft.</label>
+                  <input id="ttHvSqft" type="number" step="100" min="400" value="2100" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Climate Load</label>
+                  <select id="ttHvZone" class="w-full px-2.5 py-2 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
+                    <option value="18">Mild / North (18 BTU/sf)</option>
+                    <option value="22" selected>Moderate (22 BTU/sf)</option>
+                    <option value="26">Hot / South (26 BTU/sf)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="rounded-xl bg-sky-500/10 border border-sky-500/25 p-3 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-sky-700 dark:text-sky-300 block">Quick Ballpark Sizing</span>
+                  <span id="ttHvBtu" class="text-xs text-slate-500 dark:text-slate-400">46,200 BTU/hr (verify w/ Manual J)</span>
+                </div>
+                <strong id="ttHvTons" class="text-xl font-extrabold text-sky-700 dark:text-sky-300">4.0 Ton</strong>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Installed Equipment Model &amp; Serial # (Prints on Invoice)</h4>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Condenser Model #</label>
+                  <input id="ttHvCM" type="text" maxlength="40" value="${escapeHtml(eq.condModel || '')}" placeholder="e.g., 25SCA548A003" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Condenser Serial #</label>
+                  <input id="ttHvCS" type="text" maxlength="40" value="${escapeHtml(eq.condSerial || '')}" placeholder="e.g., 3426E88210" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Air Handler / Furnace Model</label>
+                  <input id="ttHvAM" type="text" maxlength="40" value="${escapeHtml(eq.ahModel || '')}" placeholder="e.g., FJ4DNXB48L00" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Air Handler / Furnace Serial</label>
+                  <input id="ttHvAS" type="text" maxlength="40" value="${escapeHtml(eq.ahSerial || '')}" placeholder="e.g., 1926A44109" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+                </div>
+              </div>
+              <button type="button" id="ttHvSaveBtn" class="w-full py-2.5 px-4 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">Save Model &amp; Serial # to Job Invoice</button>
+            </div>
+          `;
+          const calcHv = () => {
+            const sf = parseFloat(document.getElementById('ttHvSqft').value) || 0;
+            const mult = parseFloat(document.getElementById('ttHvZone').value) || 22;
+            const btu = sf * mult;
+            const tons = Math.max(1.5, Math.round((btu / 12000) * 2) / 2);
+            document.getElementById('ttHvBtu').textContent = `${Math.round(btu).toLocaleString()} BTU/hr (verify w/ Manual J)`;
+            document.getElementById('ttHvTons').textContent = `${tons.toFixed(1)} Ton`;
+          };
+          ['ttHvSqft', 'ttHvZone'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcHv);
+            document.getElementById(id).addEventListener('change', calcHv);
+          });
+          calcHv();
+          document.getElementById('ttHvSaveBtn').addEventListener('click', () => {
+            const j = getSelectedTradeToolJob(); if (!j) return showToast('Create a job first', 'error');
+            j.hvacEquipment = {
+              condModel: document.getElementById('ttHvCM').value.trim(),
+              condSerial: document.getElementById('ttHvCS').value.trim(),
+              ahModel: document.getElementById('ttHvAM').value.trim(),
+              ahSerial: document.getElementById('ttHvAS').value.trim()
+            };
+            saveState(); renderAll();
+            document.getElementById('tradeToolModal').classList.add('hidden');
+            showToast('Equipment Model & Serial # saved to Invoice PDF');
+          });
+          return;
+        }
+
+        // Default: General Contractor (gc) — Sq. Ft. + Waste % Takeoff Calculator
+        body.innerHTML = `
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Material Name</label>
+            <input id="ttGcName" type="text" maxlength="50" value="Porcelain Tile & Thinset" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Length (ft)</label>
+              <input id="ttGcLen" type="number" step="0.5" min="0" value="14" class="w-full px-2.5 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Width (ft)</label>
+              <input id="ttGcWid" type="number" step="0.5" min="0" value="12" class="w-full px-2.5 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Waste (%)</label>
+              <input id="ttGcWaste" type="number" step="1" min="0" max="50" value="12" class="w-full px-2.5 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">$/Sq. Ft.</label>
+              <input id="ttGcUnit" type="number" step="0.25" min="0" value="5.50" class="w-full px-2.5 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white" />
+            </div>
+          </div>
+          <div class="rounded-xl bg-indigo-500/10 border border-indigo-500/25 p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <span id="ttGcSqftOut" class="text-xs font-bold text-indigo-700 dark:text-indigo-300 block">188.2 sq. ft. total (168 base + 12% waste)</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Drops straight into your job's Materials list</span>
+            </div>
+            <strong id="ttGcCostOut" class="text-xl font-extrabold text-indigo-700 dark:text-indigo-300">$1,034.88</strong>
+          </div>
+          <button type="button" id="ttGcAddBtn" class="w-full py-2.5 px-4 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">+ Add to Job Materials</button>
+        `;
+        const calcGc = () => {
+          const l = parseFloat(document.getElementById('ttGcLen').value) || 0;
+          const w = parseFloat(document.getElementById('ttGcWid').value) || 0;
+          const waste = parseFloat(document.getElementById('ttGcWaste').value) || 0;
+          const unit = parseFloat(document.getElementById('ttGcUnit').value) || 0;
+          const baseSq = l * w;
+          const totSq = baseSq * (1 + waste / 100);
+          const cost = Math.round(totSq * unit * 100) / 100;
+          document.getElementById('ttGcSqftOut').textContent = `${totSq.toFixed(1)} sq. ft. total (${baseSq.toFixed(0)} base + ${waste}% waste)`;
+          document.getElementById('ttGcCostOut').textContent = formatCurrency(cost);
+          return { totSq, waste, cost };
+        };
+        ['ttGcLen', 'ttGcWid', 'ttGcWaste', 'ttGcUnit'].forEach(id => {
+          document.getElementById(id).addEventListener('input', calcGc);
+        });
+        calcGc();
+        document.getElementById('ttGcAddBtn').addEventListener('click', () => {
+          const j = getSelectedTradeToolJob(); if (!j) return showToast('Create a job first', 'error');
+          const { totSq, waste, cost } = calcGc();
+          const name = (document.getElementById('ttGcName').value.trim() || 'Takeoff Material') + ` (${Math.ceil(totSq)} sf incl. ${waste}% waste)`;
+          j.materials.push({ id: 'm_' + Date.now(), name, est: cost, actual: 0 });
+          saveState(); renderAll();
+          document.getElementById('tradeToolModal').classList.add('hidden');
+          showToast(`Added ${formatCurrency(cost)} takeoff to ${j.title}`);
+        });
+      }
+
+      function openTradeToolModal() {
+        const meta = TRADE_TOOL_META[ACTIVE_TRADE] || TRADE_TOOL_META.gc;
+        document.getElementById('tradeToolTitle').textContent = meta.title;
+        document.getElementById('tradeToolSub').textContent = meta.sub;
+        populateTradeToolJobSelect();
+        renderTradeToolBody();
+        document.getElementById('tradeToolModal').classList.remove('hidden');
+      }
+
+
+      // =========================================================================
+      // SECTION HELP (?) EXPLAINERS & QUICK TEXT CLIENT MODAL
+      // =========================================================================
+      const SECTION_HELP_COPY = {
+        overview: {
+          title: 'Job Costing Overview',
+          body: 'Shows your live revenue, actual vs. estimated costs (including overhead & contingency), net profit, and average margin. Use the Unpaid pill to immediately see who owes you money, and tap + Log Receipt on any card to enter receipts or crew hours on-site.'
+        },
+        calendar: {
+          title: 'Job & Payment Calendar',
+          body: 'Plots every job Start Date, Finish/Due Date, custom Draw Payment due date, and Subcontractor COI/License expiration on one monthly calendar. Tap any day to see the full list of events and dollar amounts due.'
+        },
+        coi: {
+          title: 'Subcontractor COI & License Reminders',
+          body: 'Track General Liability COIs, Workers Comp, and trade licenses so you never get caught with an uninsured sub on-site. Items automatically turn amber within 30 days of expiration and red once expired.'
+        },
+        breakdown: {
+          title: 'Costs by Category',
+          body: 'Visualizes where your money is going across Materials, Labor, Subcontractors, Equipment, and Permits. Toggle between Actual and Estimated costs to compare your bids against real spending.'
+        },
+        margins: {
+          title: 'Job Margin Health',
+          body: 'Ranks each active job by its live profit margin %. Any job that drops below your Minimum Margin Alert (set in the ⋮ menu) is flagged in red so you can catch scope creep early.'
+        },
+        variance: {
+          title: 'Estimated vs. Actual Variance',
+          body: 'Compares what you bid vs. what you actually spent in each cost category across all jobs—helping you spot whether materials or labor hours are consistently running over.'
+        },
+        sub1099: {
+          title: 'Subcontractor 1099-NEC Tracker',
+          body: 'Automatically adds up actual payments made to each subcontractor across all jobs and flags anyone paid $600 or more so you are ready for year-end 1099-NEC filing.'
+        },
+        bid_details: {
+          title: 'Client, Bid & Reverse Margin Calc',
+          body: 'Enter your estimated costs below, type your Target Margin % (e.g., 30%), and click Calc Bid to automatically set the exact Bid Price needed to hit that profit margin—never confusing markup with margin.'
+        },
+        draws: {
+          title: 'Schedule & Custom Draw Payments',
+          body: 'Break large jobs into milestone payments (like 30% Deposit, 40% Progress, 30% Final). Check the box when a draw is paid to update your Unpaid filter and Client Invoice balance automatically.'
+        },
+        change_orders: {
+          title: 'Change Orders (Scope Creep)',
+          body: 'Log client extras with both the Client Price (+Client $) and your internal Cost (+Cost $). Approved Change Orders automatically update your Total Bid, Net Profit, and printable Change Order Sign-Off PDF.'
+        },
+        punch_list: {
+          title: 'Jobsite Punch List',
+          body: 'Add step-by-step tasks or inspection items for this job. You can check them off right from the main job card, and the Quick Text Progress Update automatically lists your completed and upcoming tasks for the client.'
+        },
+        customer_pdf: {
+          title: 'Customer PDFs & Internal P&L',
+          body: 'Switch between Client Quote, Invoice (with your Payment QR code), Change Order Sign-Off, and Internal P&L. Client-facing PDFs automatically hide your internal costs, wage rates, and profit margins. Use EN | ES to translate client printouts to Spanish, and tap Sign on Screen to capture touch signatures.'
+        }
+      };
+
+      function openHelpInfo(key) {
+        const info = SECTION_HELP_COPY[key];
+        if (!info) return;
+        document.getElementById('helpInfoTitle').textContent = info.title;
+        document.getElementById('helpInfoBody').textContent = info.body;
+        document.getElementById('helpInfoModal').classList.remove('hidden');
+      }
+
+      let activeSmsJobId = null;
+      let activeSmsTpl = 'progress';
+
+      function buildSmsTextForJob(job, tplKey) {
+        const m = calcJobMetrics(job);
+        const payNote = state.business?.payInfo ? ` Pay via: ${state.business.payInfo}` : '';
+        if (tplKey === 'progress') {
+          const punch = job.punchList || [];
+          const done = punch.filter(p => p.done);
+          const left = punch.filter(p => !p.done);
+          if (punch.length) {
+            const doneStr = done.length ? ` Completed: ${done.slice(-2).map(p => p.text).join(', ')}.` : '';
+            const nextStr = left.length ? ` Next up: ${left[0].text}.` : ' All punch list items are complete!';
+            return `Hi ${job.client}, quick progress update on ${job.title}: ${done.length}/${punch.length} tasks done.${doneStr}${nextStr}${job.dueDate ? ` Target finish: ${formatDisplayDate(job.dueDate)}.` : ''}`;
+          }
+          return `Hi ${job.client}, quick progress update on ${job.title} — work is moving along on schedule${job.dueDate ? ` (target finish: ${formatDisplayDate(job.dueDate)})` : ''}. Let me know if you have any questions!`;
+        }
+        if (tplKey === 'quote') {
+          return `Hi ${job.client}, checking in on the ${formatCurrency(m.grandClientTotal)} quote for ${job.title}. Let me know if you have any questions or want to get on the schedule!`;
+        }
+        if (tplKey === 'omw') {
+          return `Hi ${job.client}, this is ${state.business?.name || 'your contractor'} — I'm on my way to ${job.address ? job.address.split('—')[0].trim() : 'the jobsite'} for ${job.title}. See you shortly!`;
+        }
+        // payment / draw reminder
+        const nextDraw = (job.draws || []).find(d => !d.paid);
+        if (nextDraw) {
+          return `Hi ${job.client}, friendly reminder that the ${nextDraw.label || 'progress'} draw of ${formatCurrency(nextDraw.amount)} for ${job.title} is due${nextDraw.dueDate ? ' on ' + formatDisplayDate(nextDraw.dueDate) : ''}.${payNote}`;
+        }
+        if (m.balanceDue > 0.01) {
+          return `Hi ${job.client}, your remaining balance for ${job.title} is ${formatCurrency(m.balanceDue)}.${payNote} Thank you!`;
+        }
+        return `Hi ${job.client}, thanks for your payment and business on ${job.title}! Let me know if you ever need anything else.`;
+      }
+
+      function setSmsTemplateUI(tplKey) {
+        activeSmsTpl = tplKey || 'progress';
+        const job = state.jobs.find(j => j.id === activeSmsJobId);
+        if (!job) return;
+        document.querySelectorAll('#smsTemplateGroup [data-sms-tpl]').forEach(btn => {
+          const act = btn.getAttribute('data-sms-tpl') === activeSmsTpl;
+          btn.className = act
+            ? 'px-3 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white transition'
+            : 'px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition';
+        });
+        document.getElementById('smsMessageBox').value = buildSmsTextForJob(job, activeSmsTpl);
+      }
+
+      function openSmsModal(jobId) {
+        const job = state.jobs.find(j => j.id === jobId);
+        if (!job) return;
+        activeSmsJobId = jobId;
+        document.getElementById('smsModalJobName').textContent = `${job.client}${job.clientPhone ? ' · ' + job.clientPhone : ''} — ${job.title}`;
+        const defaultTpl = job.status === 'bid' ? 'quote' : 'progress';
+        setSmsTemplateUI(defaultTpl);
+        document.getElementById('smsModal').classList.remove('hidden');
+      }
+
       // =========================================================================
       // EVENT BINDINGS
       // =========================================================================
@@ -5178,6 +5831,9 @@
         };
         document.getElementById('openRateBookBtn').addEventListener('click', openRB);
         document.getElementById('openRateBookBtn2').addEventListener('click', openRB);
+        document.getElementById('openTradeToolBtn').addEventListener('click', openTradeToolModal);
+        document.getElementById('closeTradeToolBtn').addEventListener('click', () => document.getElementById('tradeToolModal').classList.add('hidden'));
+        document.getElementById('ttJobSelect').addEventListener('change', renderTradeToolBody);
         document.getElementById('closeRateBookBtn').addEventListener('click', () => document.getElementById('rateBookModal').classList.add('hidden'));
         document.getElementById('addPartForm').addEventListener('submit', (e) => {
           e.preventDefault();
@@ -5298,6 +5954,43 @@
 
         // Touch Signature Pad
         bindSignaturePadEvents();
+        // Section Help (?) Explainer Buttons
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-help-key]');
+          if (btn) {
+            e.preventDefault();
+            e.stopPropagation();
+            openHelpInfo(btn.getAttribute('data-help-key'));
+          }
+        });
+        document.getElementById('closeHelpInfoBtn').addEventListener('click', () => document.getElementById('helpInfoModal').classList.add('hidden'));
+        document.getElementById('okHelpInfoBtn').addEventListener('click', () => document.getElementById('helpInfoModal').classList.add('hidden'));
+
+        // Quick Text Client Modal
+        document.getElementById('closeSmsModalBtn').addEventListener('click', () => document.getElementById('smsModal').classList.add('hidden'));
+        document.querySelectorAll('#smsTemplateGroup [data-sms-tpl]').forEach(btn => {
+          btn.addEventListener('click', () => setSmsTemplateUI(btn.getAttribute('data-sms-tpl')));
+        });
+        document.getElementById('copySmsBtn').addEventListener('click', async () => {
+          const txt = document.getElementById('smsMessageBox').value;
+          try {
+            await navigator.clipboard.writeText(txt);
+            showToast('Text copied to clipboard');
+          } catch (_) {
+            document.getElementById('smsMessageBox').select();
+            document.execCommand('copy');
+            showToast('Text copied');
+          }
+        });
+        document.getElementById('sendSmsNowBtn').addEventListener('click', () => {
+          const j = state.jobs.find(x => x.id === activeSmsJobId);
+          const phone = ((j && j.clientPhone) || '').replace(/[^\d+]/g, '');
+          const body = document.getElementById('smsMessageBox').value.trim();
+          const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
+          window.location.href = `sms:${phone}${sep}body=${encodeURIComponent(body)}`;
+          document.getElementById('smsModal').classList.add('hidden');
+        });
+
         // Company Logo & Payment QR Uploads
         document.getElementById('bizLogoInput').addEventListener('change', async (e) => {
           const f = e.target.files?.[0]; if (!f) return;
@@ -5477,7 +6170,7 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closeJobModal(); closeConfirm();
-            ['photosModal', 'signatureModal', 'quickLogModal', 'rateBookModal', 'complianceModal', 'bizProfileModal', 'printModal', 'welcomeModal'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['helpInfoModal', 'smsModal', 'tradeToolModal', 'photosModal', 'signatureModal', 'quickLogModal', 'rateBookModal', 'complianceModal', 'bizProfileModal', 'printModal', 'welcomeModal'].forEach(id => document.getElementById(id).classList.add('hidden'));
             moreDrop.classList.add('hidden');
           }
         });
@@ -5489,6 +6182,9 @@
         if (hdrTag) hdrTag.textContent = tg;
         const welTag = document.querySelector('#welcomeModal .text-indigo-100');
         if (welTag) welTag.textContent = 'Offline ' + tg;
+        const ttMeta = TRADE_TOOL_META[ACTIVE_TRADE] || TRADE_TOOL_META.gc;
+        const ttLbl = document.getElementById('openTradeToolLabel');
+        if (ttLbl) ttLbl.textContent = ttMeta.btn;
         loadState();
         bindEvents();
         renderAll();

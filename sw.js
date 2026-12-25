@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bidcheck-v2-5';
+const CACHE_NAME = 'bidcheck-v2-8';
 const CORE_ASSETS = [
   './',
   './index.html',
