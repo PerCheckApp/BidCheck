@@ -474,6 +474,83 @@
       flex-shrink: 0;
     }
 
+
+    .bc-cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+    .bc-cal-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .bc-cal-dow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 4px;
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+    }
+    .bc-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .bc-cal-cell {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 5px;
+      min-height: 68px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow: hidden;
+    }
+    .bc-cal-cell.empty {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
+    .bc-cal-num {
+      font-size: 10px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 1px;
+    }
+    .bc-cal-ev {
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 2px 4px;
+      border-radius: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bc-cal-ev.job { background: #eef2ff; color: #3730a3; }
+    .bc-cal-ev.payment { background: #ecfdf5; color: #065f46; }
+    .bc-cal-ev.coi { background: #fff1f2; color: #be123c; }
+    .bc-cal-more {
+      font-size: 8px;
+      font-weight: 700;
+      color: #64748b;
+      padding-left: 2px;
+    }
+
     #sigCanvas {
       touch-action: none;
       cursor: crosshair;
@@ -775,6 +852,10 @@
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>Job Start/Due</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Draw Payment</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>COI / License Exp</span>
+            <button id="printCalendarBtn" type="button" class="ml-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Print Calendar
+            </button>
           </div>
         </div>
 
@@ -3619,6 +3700,111 @@
         `;
       }
 
+
+      function buildPrintableCalendarHtml() {
+        const lang = getPdfLang();
+        const monthLabel = (MONTH_NAMES_BY_LANG[lang] || MONTH_NAMES_BY_LANG.en)[activeMonth] || getMonthName(activeMonth);
+        const dows = DOW_BY_LANG[lang] || DOW_BY_LANG.en;
+        const biz = state.business || {};
+        const firstDow = new Date(activeYear, activeMonth, 1).getDay();
+        const daysInMonth = new Date(activeYear, activeMonth + 1, 0).getDate();
+
+        const eventsByDay = {};
+        const flatEvents = [];
+        const addEv = (iso, ev) => {
+          if (!iso) return;
+          const p = iso.split('-').map(Number);
+          if (p.length !== 3 || p[0] !== activeYear || (p[1] - 1) !== activeMonth) return;
+          const d = p[2];
+          if (!eventsByDay[d]) eventsByDay[d] = [];
+          eventsByDay[d].push(ev);
+          flatEvents.push({ day: d, iso, ...ev });
+        };
+
+        (state.jobs || []).filter(j => j.status !== 'lost').forEach(job => {
+          addEv(job.startDate, { kind: 'job', tag: lang === 'es' ? 'Inicio' : 'Start', title: job.title, sub: job.client, amt: null });
+          addEv(job.dueDate, { kind: 'job', tag: lang === 'es' ? 'Entrega' : 'Due', title: job.title, sub: job.client, amt: null });
+          (job.draws || []).forEach(dr => {
+            if (dr.dueDate) {
+              addEv(dr.dueDate, {
+                kind: 'payment',
+                tag: dr.paid ? `${dr.label || 'Draw'} (${lang === 'es' ? 'Pagado' : 'Paid'})` : (dr.label || (lang === 'es' ? 'Pago' : 'Draw')),
+                title: job.client,
+                sub: job.title,
+                amt: Number(dr.amount) || 0
+              });
+            }
+          });
+        });
+
+        (state.compliance || []).forEach(c => {
+          addEv(c.expDate, { kind: 'coi', tag: 'COI / Lic', title: c.subName, sub: `${c.docType}${c.policy ? ` (#${c.policy})` : ''}`, amt: null });
+        });
+
+        flatEvents.sort((a, b) => a.day - b.day);
+        const totalDrawsMonth = flatEvents.filter(e => e.kind === 'payment').reduce((s, e) => s + (e.amt || 0), 0);
+
+        const cells = [];
+        for (let i = 0; i < firstDow; i++) {
+          cells.push('<div class="bc-cal-cell empty"></div>');
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const evs = eventsByDay[d] || [];
+          const itemsHtml = evs.slice(0, 3).map(ev => {
+            const label = ev.kind === 'payment' && ev.amt !== null
+              ? `${ev.title} (${formatCurrency(ev.amt)})`
+              : `${ev.tag}: ${ev.title}`;
+            return `<div class="bc-cal-ev ${ev.kind}">${escapeHtml(label)}</div>`;
+          }).join('');
+          const moreHtml = evs.length > 3 ? `<div class="bc-cal-more">+${evs.length - 3} more</div>` : '';
+          cells.push(`<div class="bc-cal-cell"><div class="bc-cal-num">${d}</div>${itemsHtml}${moreHtml}</div>`);
+        }
+
+        const summaryRows = flatEvents.length
+          ? flatEvents.map(ev => {
+              const color = ev.kind === 'coi' ? '#be123c' : ev.kind === 'payment' ? '#059669' : '#4f46e5';
+              return `
+                <tr>
+                  <td style="white-space:nowrap;font-weight:700;">${formatDisplayDate(ev.iso, true)}</td>
+                  <td style="font-weight:700;color:${color};">${escapeHtml(ev.tag)}</td>
+                  <td><strong>${escapeHtml(ev.title)}</strong><div style="font-size:10px;color:#64748b;">${escapeHtml(ev.sub)}</div></td>
+                  <td class="num" style="font-weight:700;color:${ev.amt !== null ? '#059669' : '#64748b'};">${ev.amt !== null ? formatCurrency(ev.amt) : '—'}</td>
+                </tr>
+              `;
+            }).join('')
+          : `<tr><td colspan="4" style="text-align:center;color:#64748b;">${lang === 'es' ? 'No hay eventos programados este mes.' : 'No jobs, draw payments, or COI reminders scheduled this month.'}</td></tr>`;
+
+        return `
+          <div class="bc-sheet">
+            <div class="bc-head">
+              <div>
+                ${biz.logo ? `<img src="${biz.logo}" alt="Logo" class="bc-logo-img" />` : ''}
+                <h2>${escapeHtml(monthLabel)} ${activeYear} — ${lang === 'es' ? 'Calendario de Obras y Pagos' : 'Job & Payment Calendar'}</h2>
+                <p>${escapeHtml(biz.name || 'BidCheck Contractor')} · ${flatEvents.length} ${lang === 'es' ? 'eventos' : 'events'}${totalDrawsMonth > 0 ? ` · ${lang === 'es' ? 'Pagos programados' : 'Scheduled Draws'}: ${formatCurrency(totalDrawsMonth)}` : ''}</p>
+              </div>
+              <div style="text-align:right;font-size:10.5px;color:#475569;">
+                <div>${lang === 'es' ? 'Impreso' : 'Printed'} ${new Date().toLocaleDateString()}</div>
+              </div>
+            </div>
+
+            <div class="bc-cal-legend">
+              <span><span class="bc-cal-dot" style="background:#4f46e5;"></span>${lang === 'es' ? 'Inicio / Entrega de Obra' : 'Job Start / Due'}</span>
+              <span><span class="bc-cal-dot" style="background:#059669;"></span>${lang === 'es' ? 'Pago Parcial (Draw)' : 'Draw Payment'}</span>
+              <span><span class="bc-cal-dot" style="background:#e11d48;"></span>${lang === 'es' ? 'Vencimiento COI / Licencia' : 'COI / License Exp'}</span>
+            </div>
+
+            <div class="bc-cal-dow">${dows.map(d => `<div>${escapeHtml(d)}</div>`).join('')}</div>
+            <div class="bc-cal-grid">${cells.join('')}</div>
+
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#475569;margin-bottom:5px;">${lang === 'es' ? 'Resumen Cronológico del Mes' : 'Monthly Schedule Summary'}</div>
+            <div class="bc-table-wrap"><table class="bc-table">
+              <thead><tr><th>${lang === 'es' ? 'Fecha' : 'Date'}</th><th>${lang === 'es' ? 'Tipo' : 'Type'}</th><th>${lang === 'es' ? 'Obra / Detalle' : 'Job / Details'}</th><th class="num">${lang === 'es' ? 'Monto' : 'Amount'}</th></tr></thead>
+              <tbody>${summaryRows}</tbody>
+            </table></div>
+          </div>
+        `;
+      }
+
       function openPrintPreview(type = 'portfolio', jobId = null, mode = 'quote') {
         activePrintContext = { type, jobId, mode };
         const toggleEl = document.getElementById('printModeToggle');
@@ -3647,6 +3833,10 @@
               ? 'px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white transition'
               : 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 transition';
           });
+        } else if (type === 'calendar') {
+          toggleEl.classList.add('hidden');
+          titleEl.textContent = `${getMonthName(activeMonth)} ${activeYear} — Printable Calendar`;
+          html = buildPrintableCalendarHtml();
         } else {
           toggleEl.classList.add('hidden');
           titleEl.textContent = 'Portfolio Job Costing Summary PDF';
@@ -5934,7 +6124,8 @@
         });
 
         // Print Modal
-        document.getElementById('headerPrintBtn').addEventListener('click', () => openPrintPreview('portfolio'));
+        document.getElementById('headerPrintBtn').addEventListener('click', () => openPrintPreview(activeMainTab === 'calendar' ? 'calendar' : 'portfolio'));
+        document.getElementById('printCalendarBtn').addEventListener('click', () => openPrintPreview('calendar'));
         document.getElementById('triggerPrintBtn').addEventListener('click', () => window.print());
         document.getElementById('closePrintModalBtn').addEventListener('click', () => document.getElementById('printModal').classList.add('hidden'));
         document.querySelectorAll('#printModeToggle [data-pmode]').forEach(btn => {
