@@ -475,46 +475,145 @@
     }
 
 
+    .bc-cal-sheet {
+      padding: 14px 18px !important;
+    }
+    .bc-cal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .bc-cal-top-meta {
+      text-align: right;
+      font-size: 9px;
+      color: #64748b;
+      line-height: 1.45;
+    }
+    .bc-cal-kicker {
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+    .bc-cal-title {
+      margin: 0 0 10px;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+    .bc-cal-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .bc-cal-kpi {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .bc-cal-kpi-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bc-cal-kpi-ico.green { background: #dcfce7; color: #059669; }
+    .bc-cal-kpi-ico.blue { background: #dbeafe; color: #1d4ed8; }
+    .bc-cal-kpi-ico.slate { background: #e2e8f0; color: #334155; }
+    .bc-cal-kpi-lbl {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .bc-cal-kpi-val {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .bc-cal-kpi-val.green { color: #059669; }
+    .bc-cal-kpi-sub {
+      display: block;
+      font-size: 8px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 145px;
+    }
     .bc-cal-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 10px;
-      font-weight: 700;
-      color: #475569;
-      margin-bottom: 10px;
+      gap: 7px;
+      margin-bottom: 8px;
     }
+    .bc-cal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .bc-cal-pill.job { border-color: #93c5fd; background: #eff6ff; color: #1e40af; }
+    .bc-cal-pill.payment { border-color: #86efac; background: #f0fdf4; color: #047857; }
+    .bc-cal-pill.coi { border-color: #fda4af; background: #fff1f2; color: #be123c; }
     .bc-cal-dot {
       display: inline-block;
-      width: 8px;
-      height: 8px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 999px;
-      margin-right: 4px;
-      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .bc-cal-frame {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 11px;
     }
     .bc-cal-dow {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
-      margin-bottom: 4px;
+      background: #1e3a5f;
+      color: #ffffff;
       text-align: center;
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #475569;
+      letter-spacing: 0.05em;
     }
+    .bc-cal-dow > div {
+      padding: 5.5px 4px;
+      border-right: 1px solid rgba(255,255,255,0.14);
+    }
+    .bc-cal-dow > div:last-child { border-right: 0; }
     .bc-cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
-      margin-bottom: 14px;
+      background: #cbd5e1;
+      gap: 1px;
     }
     .bc-cal-cell {
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 4px 5px;
-      min-height: 68px;
+      padding: 3.5px 4.5px;
+      min-height: 54px;
       background: #ffffff;
       display: flex;
       flex-direction: column;
@@ -523,32 +622,106 @@
     }
     .bc-cal-cell.empty {
       background: #f8fafc;
-      border-color: #e2e8f0;
     }
     .bc-cal-num {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
       color: #0f172a;
+      line-height: 1.1;
       margin-bottom: 1px;
     }
     .bc-cal-ev {
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 700;
-      line-height: 1.2;
-      padding: 2px 4px;
-      border-radius: 4px;
+      line-height: 1.18;
+      padding: 2px 3.5px;
+      border-radius: 3.5px;
+      border: 1px solid transparent;
       overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-word;
     }
-    .bc-cal-ev.job { background: #eef2ff; color: #3730a3; }
-    .bc-cal-ev.payment { background: #ecfdf5; color: #065f46; }
-    .bc-cal-ev.coi { background: #fff1f2; color: #be123c; }
+    .bc-cal-ev.job { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+    .bc-cal-ev.payment { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .bc-cal-ev.coi { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
     .bc-cal-more {
-      font-size: 8px;
+      font-size: 7px;
       font-weight: 700;
       color: #64748b;
       padding-left: 2px;
+    }
+    .bc-cal-sec-title {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f172a;
+      margin: 0 0 5px;
+    }
+    .bc-cal-sum-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.2px;
+      margin-bottom: 0;
+    }
+    .bc-cal-sum-table th {
+      text-align: left;
+      font-size: 8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      background: #f8fafc;
+      border-top: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #94a3b8;
+      padding: 4.5px 6px;
+    }
+    .bc-cal-sum-table td {
+      padding: 3.5px 6px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #0f172a;
+      vertical-align: middle;
+    }
+    .bc-cal-sum-table .num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .bc-cal-sum-table tr.total-row td {
+      background: #f1f5f9;
+      border-top: 1.5px solid #94a3b8;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 5.5px 6px;
+      font-weight: 800;
+    }
+    .bc-cal-badge {
+      display: inline-block;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 8px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .bc-cal-badge.job { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .bc-cal-badge.payment { background: #ecfdf5; border-color: #86efac; color: #047857; }
+    .bc-cal-badge.coi { background: #fff1f2; border-color: #fda4af; color: #be123c; }
+    .bc-cal-foot {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8px;
+      color: #64748b;
+    }
+    @media screen and (max-width: 640px) {
+      .bc-cal-kpis { grid-template-columns: 1fr; }
+      .bc-cal-top { flex-direction: column; }
+      .bc-cal-top-meta { text-align: left; }
     }
 
     #sigCanvas {
@@ -3711,6 +3884,9 @@
 
         const eventsByDay = {};
         const flatEvents = [];
+        const involvedClients = new Set();
+        const involvedJobIds = new Set();
+
         const addEv = (iso, ev) => {
           if (!iso) return;
           const p = iso.split('-').map(Number);
@@ -3722,10 +3898,23 @@
         };
 
         (state.jobs || []).filter(j => j.status !== 'lost').forEach(job => {
-          addEv(job.startDate, { kind: 'job', tag: lang === 'es' ? 'Inicio' : 'Start', title: job.title, sub: job.client, amt: null });
-          addEv(job.dueDate, { kind: 'job', tag: lang === 'es' ? 'Entrega' : 'Due', title: job.title, sub: job.client, amt: null });
+          const checkInMonth = (iso) => {
+            if (!iso) return false;
+            const p = iso.split('-').map(Number);
+            return p.length === 3 && p[0] === activeYear && (p[1] - 1) === activeMonth;
+          };
+          let jobInMonth = false;
+          if (checkInMonth(job.startDate)) {
+            jobInMonth = true;
+            addEv(job.startDate, { kind: 'job', tag: lang === 'es' ? 'Inicio' : 'Start', title: job.title, sub: job.client, amt: null });
+          }
+          if (checkInMonth(job.dueDate)) {
+            jobInMonth = true;
+            addEv(job.dueDate, { kind: 'job', tag: lang === 'es' ? 'Entrega' : 'Due', title: job.title, sub: job.client, amt: null });
+          }
           (job.draws || []).forEach(dr => {
-            if (dr.dueDate) {
+            if (checkInMonth(dr.dueDate)) {
+              jobInMonth = true;
               addEv(dr.dueDate, {
                 kind: 'payment',
                 tag: dr.paid ? `${dr.label || 'Draw'} (${lang === 'es' ? 'Pagado' : 'Paid'})` : (dr.label || (lang === 'es' ? 'Pago' : 'Draw')),
@@ -3735,6 +3924,12 @@
               });
             }
           });
+          if (jobInMonth) {
+            involvedJobIds.add(job.id);
+            const parts = String(job.client || '').trim().split(/\s+/);
+            const shortName = parts.length ? parts[parts.length - 1] : '';
+            if (shortName) involvedClients.add(shortName);
+          }
         });
 
         (state.compliance || []).forEach(c => {
@@ -3743,6 +3938,10 @@
 
         flatEvents.sort((a, b) => a.day - b.day);
         const totalDrawsMonth = flatEvents.filter(e => e.kind === 'payment').reduce((s, e) => s + (e.amt || 0), 0);
+        const activeProjCount = involvedJobIds.size;
+        const clientsSub = Array.from(involvedClients).slice(0, 4).join(' · ') || (lang === 'es' ? 'Sin proyectos este mes' : 'No projects this month');
+        const docRef = `${monthLabel} ${activeYear} — ${lang === 'es' ? 'Calendario de Obras y Pagos' : 'Job & Payment Calendar'}`;
+        const docId = `BC-${activeYear}-${String(activeMonth + 1).padStart(2, '0')}-CAL`;
 
         const cells = [];
         for (let i = 0; i < firstDow; i++) {
@@ -3750,57 +3949,116 @@
         }
         for (let d = 1; d <= daysInMonth; d++) {
           const evs = eventsByDay[d] || [];
-          const itemsHtml = evs.slice(0, 3).map(ev => {
+          const itemsHtml = evs.slice(0, 2).map(ev => {
+            const amtShort = ev.amt !== null ? formatCurrency(ev.amt).replace(/\.00$/, '') : '';
             const label = ev.kind === 'payment' && ev.amt !== null
-              ? `${ev.title} (${formatCurrency(ev.amt)})`
+              ? `${ev.tag} · ${amtShort}`
               : `${ev.tag}: ${ev.title}`;
             return `<div class="bc-cal-ev ${ev.kind}">${escapeHtml(label)}</div>`;
           }).join('');
-          const moreHtml = evs.length > 3 ? `<div class="bc-cal-more">+${evs.length - 3} more</div>` : '';
+          const moreHtml = evs.length > 2 ? `<div class="bc-cal-more">+${evs.length - 2} ${lang === 'es' ? 'más' : 'more'}</div>` : '';
           cells.push(`<div class="bc-cal-cell"><div class="bc-cal-num">${d}</div>${itemsHtml}${moreHtml}</div>`);
+        }
+        const rem = (firstDow + daysInMonth) % 7;
+        if (rem !== 0) {
+          for (let i = 0; i < (7 - rem); i++) {
+            cells.push('<div class="bc-cal-cell empty"></div>');
+          }
         }
 
         const summaryRows = flatEvents.length
           ? flatEvents.map(ev => {
-              const color = ev.kind === 'coi' ? '#be123c' : ev.kind === 'payment' ? '#059669' : '#4f46e5';
+              const detailLine = ev.sub ? `${ev.title} — ${ev.sub}` : ev.title;
               return `
                 <tr>
                   <td style="white-space:nowrap;font-weight:700;">${formatDisplayDate(ev.iso, true)}</td>
-                  <td style="font-weight:700;color:${color};">${escapeHtml(ev.tag)}</td>
-                  <td><strong>${escapeHtml(ev.title)}</strong><div style="font-size:10px;color:#64748b;">${escapeHtml(ev.sub)}</div></td>
+                  <td><span class="bc-cal-badge ${ev.kind}">${escapeHtml(ev.tag)}</span></td>
+                  <td style="font-weight:500;">${escapeHtml(detailLine)}</td>
                   <td class="num" style="font-weight:700;color:${ev.amt !== null ? '#059669' : '#64748b'};">${ev.amt !== null ? formatCurrency(ev.amt) : '—'}</td>
                 </tr>
               `;
             }).join('')
-          : `<tr><td colspan="4" style="text-align:center;color:#64748b;">${lang === 'es' ? 'No hay eventos programados este mes.' : 'No jobs, draw payments, or COI reminders scheduled this month.'}</td></tr>`;
+          : `<tr><td colspan="4" style="text-align:center;color:#64748b;padding:10px;">${lang === 'es' ? 'No hay eventos programados este mes.' : 'No jobs, draw payments, or COI reminders scheduled this month.'}</td></tr>`;
 
         return `
-          <div class="bc-sheet">
-            <div class="bc-head">
+          <div class="bc-sheet bc-cal-sheet">
+            <div class="bc-cal-top">
               <div>
-                ${biz.logo ? `<img src="${biz.logo}" alt="Logo" class="bc-logo-img" />` : ''}
-                <h2>${escapeHtml(monthLabel)} ${activeYear} — ${lang === 'es' ? 'Calendario de Obras y Pagos' : 'Job & Payment Calendar'}</h2>
-                <p>${escapeHtml(biz.name || 'BidCheck Contractor')} · ${flatEvents.length} ${lang === 'es' ? 'eventos' : 'events'}${totalDrawsMonth > 0 ? ` · ${lang === 'es' ? 'Pagos programados' : 'Scheduled Draws'}: ${formatCurrency(totalDrawsMonth)}` : ''}</p>
+                ${biz.logo ? `<img src="${biz.logo}" alt="Logo" class="bc-logo-img" style="max-height:38px;margin-bottom:2px;" />` : `<div style="font-size:15px;font-weight:800;color:#0f172a;">${escapeHtml(biz.name || 'BidCheck Contractor')}</div>`}
               </div>
-              <div style="text-align:right;font-size:10.5px;color:#475569;">
-                <div>${lang === 'es' ? 'Impreso' : 'Printed'} ${new Date().toLocaleDateString()}</div>
+              <div class="bc-cal-top-meta">
+                <div><strong>${lang === 'es' ? 'Impreso' : 'Printed'}:</strong> ${new Date().toLocaleDateString()}</div>
+                <div><strong>${lang === 'es' ? 'Ref' : 'Document Ref'}:</strong> ${escapeHtml(docRef)}</div>
+              </div>
+            </div>
+
+            <div class="bc-cal-kicker">${escapeHtml([biz.name || 'BidCheck Contractor', biz.license].filter(Boolean).join(' · '))}</div>
+            <h2 class="bc-cal-title">${escapeHtml(docRef)}</h2>
+
+            <div class="bc-cal-kpis">
+              <div class="bc-cal-kpi">
+                <div class="bc-cal-kpi-ico green">
+                  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <span class="bc-cal-kpi-lbl">${lang === 'es' ? 'Pagos Programados' : 'Total Scheduled Draws'}</span>
+                  <span class="bc-cal-kpi-val green">${formatCurrency(totalDrawsMonth)}</span>
+                </div>
+              </div>
+              <div class="bc-cal-kpi">
+                <div class="bc-cal-kpi-ico blue">
+                  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <span class="bc-cal-kpi-lbl">${lang === 'es' ? 'Eventos Programados' : 'Scheduled Events'}</span>
+                  <span class="bc-cal-kpi-val">${flatEvents.length} ${lang === 'es' ? (flatEvents.length === 1 ? 'Evento' : 'Eventos') : (flatEvents.length === 1 ? 'Event' : 'Events')}</span>
+                </div>
+              </div>
+              <div class="bc-cal-kpi">
+                <div class="bc-cal-kpi-ico slate">
+                  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <span class="bc-cal-kpi-lbl">${lang === 'es' ? 'Obras Activas' : 'Active Jobs'}</span>
+                  <span class="bc-cal-kpi-val">${activeProjCount} ${lang === 'es' ? (activeProjCount === 1 ? 'Proyecto' : 'Proyectos') : (activeProjCount === 1 ? 'Project' : 'Projects')}</span>
+                  <span class="bc-cal-kpi-sub">${escapeHtml(clientsSub)}</span>
+                </div>
               </div>
             </div>
 
             <div class="bc-cal-legend">
-              <span><span class="bc-cal-dot" style="background:#4f46e5;"></span>${lang === 'es' ? 'Inicio / Entrega de Obra' : 'Job Start / Due'}</span>
-              <span><span class="bc-cal-dot" style="background:#059669;"></span>${lang === 'es' ? 'Pago Parcial (Draw)' : 'Draw Payment'}</span>
-              <span><span class="bc-cal-dot" style="background:#e11d48;"></span>${lang === 'es' ? 'Vencimiento COI / Licencia' : 'COI / License Exp'}</span>
+              <span class="bc-cal-pill job"><span class="bc-cal-dot" style="background:#2563eb;"></span>${lang === 'es' ? 'Inicio / Entrega de Obra' : 'Job Start / Due'}</span>
+              <span class="bc-cal-pill payment"><span class="bc-cal-dot" style="background:#059669;"></span>${lang === 'es' ? 'Pago Parcial (Draw)' : 'Draw Payment'}</span>
+              <span class="bc-cal-pill coi"><span class="bc-cal-dot" style="background:#e11d48;"></span>${lang === 'es' ? 'Vencimiento COI / Licencia' : 'COI / License Exp.'}</span>
             </div>
 
-            <div class="bc-cal-dow">${dows.map(d => `<div>${escapeHtml(d)}</div>`).join('')}</div>
-            <div class="bc-cal-grid">${cells.join('')}</div>
+            <div class="bc-cal-frame">
+              <div class="bc-cal-dow">${dows.map(d => `<div>${escapeHtml(d)}</div>`).join('')}</div>
+              <div class="bc-cal-grid">${cells.join('')}</div>
+            </div>
 
-            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#475569;margin-bottom:5px;">${lang === 'es' ? 'Resumen Cronológico del Mes' : 'Monthly Schedule Summary'}</div>
-            <div class="bc-table-wrap"><table class="bc-table">
-              <thead><tr><th>${lang === 'es' ? 'Fecha' : 'Date'}</th><th>${lang === 'es' ? 'Tipo' : 'Type'}</th><th>${lang === 'es' ? 'Obra / Detalle' : 'Job / Details'}</th><th class="num">${lang === 'es' ? 'Monto' : 'Amount'}</th></tr></thead>
-              <tbody>${summaryRows}</tbody>
+            <div class="bc-cal-sec-title">${lang === 'es' ? 'Resumen Cronológico del Mes' : 'Monthly Schedule Summary'}</div>
+            <div class="bc-table-wrap" style="margin-bottom:0;"><table class="bc-cal-sum-table">
+              <thead><tr>
+                <th style="width:82px;">${lang === 'es' ? 'Fecha' : 'Date'}</th>
+                <th style="width:140px;">${lang === 'es' ? 'Tipo' : 'Type'}</th>
+                <th>${lang === 'es' ? 'Obra / Detalle' : 'Job / Details'}</th>
+                <th class="num" style="width:85px;">${lang === 'es' ? 'Monto' : 'Amount'}</th>
+              </tr></thead>
+              <tbody>
+                ${summaryRows}
+                <tr class="total-row">
+                  <td colspan="2">${lang === 'es' ? 'TOTAL PAGOS PROGRAMADOS' : 'TOTAL SCHEDULED DRAWS'}</td>
+                  <td style="color:#059669;">${flatEvents.length} ${lang === 'es' ? 'Eventos' : 'Events'}</td>
+                  <td class="num" style="color:#059669;">${formatCurrency(totalDrawsMonth)}</td>
+                </tr>
+              </tbody>
             </table></div>
+
+            <div class="bc-cal-foot">
+              <div>${escapeHtml(biz.name || 'BidCheck Contractor')} · ${flatEvents.length} ${lang === 'es' ? 'Eventos' : 'Scheduled Events'} · ${lang === 'es' ? 'Pagos' : 'Scheduled Draws'}: ${formatCurrency(totalDrawsMonth)} · ID: ${docId}</div>
+              <div>BidCheck</div>
+            </div>
           </div>
         `;
       }
